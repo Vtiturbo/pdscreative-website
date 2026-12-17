@@ -23,15 +23,15 @@ SRC = {
 
 FREE_CHECK = {
     "name": "Free AI Opportunity Check",
-    "desc": "A 30-minute video call about how your business runs, then a one-page list of three quick wins you could automate.",
+    "desc": "A 30-minute video call, a snapshot of what ChatGPT and Google say about your business, and a one-page list of three quick wins.",
 }
 
 AUDIT = {
-    "small": {"name": "AI Audit & Roadmap", "size": "Up to 10 staff", "price": 695, "days": "About 1 week",
-              "desc": "We map how your business runs, find where hours and money leak, and hand over a written plan with costs and a 90-day order of work.",
+    "small": {"name": "AI Growth Audit", "size": "Up to 10 staff", "price": 695, "days": "About 1 week",
+              "desc": "How you're found on Google and in AI answers like ChatGPT, what happens to every enquiry, and where admin hours leak. You get a written plan with costs and a 90-day order of work.",
               "uk": (750, 2500, "lilach")},
-    "team": {"name": "AI Audit & Roadmap", "size": "11 to 50 staff", "price": 1295, "days": "About 2 weeks",
-             "desc": "The same audit for larger teams, with interviews across each department and a roadmap for each.",
+    "team": {"name": "AI Growth Audit", "size": "11 to 50 staff", "price": 1295, "days": "About 2 weeks",
+             "desc": "The same audit for larger teams: marketing, sales and operations, with interviews across each department and a roadmap for each.",
              "uk": (2500, 2500, "lilach")},
 }
 
@@ -80,14 +80,14 @@ CARE_ROWS = [
 PACKAGES = {
     "starter": {"name": "AI Starter", "price": 3495, "best": "Small teams starting with AI", "days": "Live in about 3 weeks",
                 "parts": [("AUDIT", "small"), ("AUTOMATION", "pack"), ("AGENTS", "chatbot")], "care": None,
-                "lines": ["AI Audit & Roadmap", "Automation Pack (3 workflows)", "Website Chatbot"]},
+                "lines": ["AI Growth Audit", "Automation Pack (3 workflows)", "Website Chatbot"]},
     "growth": {"name": "AI Growth", "price": 5495, "best": "Businesses ready to save real hours", "days": "Live in about 4 weeks",
                "popular": True,
                "parts": [("AUDIT", "small"), ("AUTOMATION", "pack"), ("AGENTS", "assistant")], "care": ("grow", 3),
-               "lines": ["AI Audit & Roadmap", "Automation Pack (3 workflows)", "AI Assistant for one job", "3 months of the Grow care plan"]},
+               "lines": ["AI Growth Audit", "Automation Pack (3 workflows)", "AI Assistant for one job", "3 months of the Grow care plan"]},
     "scale": {"name": "AI Scale", "price": 12995, "from": True, "best": "Teams of 11 to 50", "days": "Live in 6 to 8 weeks",
               "parts": [("AUDIT", "team"), ("AUTOMATION", "dept"), ("AGENTS", "custom")], "care": ("scale", 3),
-              "lines": ["AI Audit & Roadmap for teams", "Department Build (up to 8 workflows)", "Custom AI Agent", "3 months of the Scale care plan"]},
+              "lines": ["AI Growth Audit for teams", "Department Build (up to 8 workflows)", "Custom AI Agent", "3 months of the Scale care plan"]},
 }
 
 TERMS = [

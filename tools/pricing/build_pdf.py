@@ -127,10 +127,10 @@ h3{{font:600 11pt 'Instrument Sans';margin:0 0 2.5mm;color:#0E1015}}
   <div class="top"><div class="brand">{LOGO}PDS Creative</div><span class="ed">Pricing &amp; packages · {e(P.EDITION)}</span></div>
   <div class="hero">
     <h1>Put AI to work in your business. <span>Get your hours back.</span></h1>
-    <p>We find the repetitive work eating your week, then hand it to AI: automated workflows, AI assistants and chatbots that work with the tools you already use. Fixed prices, below typical UK agency rates.</p>
+    <p>We find the repetitive work eating your week, then hand it to AI: automated workflows, AI assistants and chatbots that work with the tools you already use. Fixed prices, below typical UK agency prices.</p>
     <div class="tiles">
       <div><span>Start here</span><b>Free</b><span>30-minute AI check</span></div>
-      <div><span>AI audit &amp; roadmap</span><b>from {gbp(lo(P.AUDIT))}</b><span>Written plan with costs</span></div>
+      <div><span>AI Growth Audit</span><b>from {gbp(lo(P.AUDIT))}</b><span>Written plan with costs</span></div>
       <div><span>Workflow automation</span><b>from {gbp(lo(P.AUTOMATION))}</b><span>Live in 5 working days</span></div>
       <div><span>Care plans</span><b>from {gbp(lo(P.CARE))}</b><span>per month</span></div>
     </div>
@@ -143,7 +143,7 @@ h3{{font:600 11pt 'Instrument Sans';margin:0 0 2.5mm;color:#0E1015}}
 
 <section class="page">
   <div class="top"><div class="brand">{LOGO}PDS Creative</div><span class="ed">Services</span></div>
-  <span class="eb">Step 1</span><h2>AI Audit &amp; Roadmap</h2><p class="sub">Find out exactly what to automate first, what it will cost and how many hours it should save.</p>
+  <span class="eb">Step 1</span><h2>AI Growth Audit</h2><p class="sub">How customers find you on Google and in AI answers, what happens to every enquiry, and what to automate first.</p>
   {table(P.AUDIT)}
   <span class="eb">Step 2</span><h2>Workflow automation</h2><p class="sub">We connect the tools you already use so repetitive work runs on its own.</p>
   {table(P.AUTOMATION)}
