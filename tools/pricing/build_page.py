@@ -136,36 +136,9 @@ PAGE_HTML = f"""<!doctype html>
   </div>
 </section>
 
-<section class="sec" id="growth-autopilot" style="padding-top:0">
+<section class="sec" id="audit" style="padding-top:0">
   <div class="wrap">
-    <div class="head"><span class="eyebrow">Growth Autopilot</span><h2>Monthly AI SEO and local SEO</h2><p class="lede">Done for you and checked by a person. You never have to open Google Analytics.</p></div>
-    <div class="grid2">
-      {card(core)}
-      {card(plus)}
-    </div>
-    <ul class="terms" style="margin-top:18px">{terms}</ul>
-  </div>
-</section>
-
-<section class="sec band alt" id="vs-marketer">
-  <div class="wrap">
-    <div class="head"><span class="eyebrow">Compared with hiring</span><h2>Growth Autopilot vs a marketer on the payroll</h2><p class="lede">What a year costs you, before pension, holidays, training and tools.</p></div>
-    <div class="panel vs">
-      <div class="vs-row"><span>Marketing executive (salary + employer National Insurance)</span><div class="vs-bar"><i style="width:{bar(cost)}"></i></div><b>{gbp(cost)}</b></div>
-      <div class="vs-row us"><span>{e(plus['name'])}</span><div class="vs-bar"><i style="width:{bar(plus['price'] * 12)}"></i></div><b>{gbp(plus['price'] * 12)}</b></div>
-      <div class="vs-row us"><span>{e(core['name'])}</span><div class="vs-bar"><i style="width:{bar(core['price'] * 12)}"></i></div><b>{gbp(core['price'] * 12)}</b></div>
-    </div>
-    <div class="saving">
-      <div><b>{gbp(save_core)} a year</b><span>less than hiring, with {e(core['name'])}</span></div>
-      <div><b>{gbp(save_plus)} a year</b><span>less than hiring, with {e(plus['name'])}</span></div>
-    </div>
-    <p class="src" style="margin-top:16px">{e(P.MARKETER['label'])}: {gbp(sal)} a year, about {gbp(sal_m)} a month (<a href="{P.MARKETER['source'][1]}" target="_blank" rel="noopener">{e(P.MARKETER['source'][0])}</a>). Employer National Insurance: 15% of pay above £5,000 a year, {gbp(ni)} at that salary (<a href="{P.EMPLOYER_NI['source'][1]}" target="_blank" rel="noopener">{e(P.EMPLOYER_NI['source'][0])}</a>), before any Employment Allowance. Total {gbp(cost)} a year, about {gbp(cost_m)} a month. To be fair: a full-time marketer can do far more than search, such as social media, events and adverts. Growth Autopilot does one job, getting you found on Google and AI search, every month.</p>
-  </div>
-</section>
-
-<section class="sec" id="audit">
-  <div class="wrap">
-    <div class="head"><span class="eyebrow">Before Autopilot</span><h2>The free check and the AI Growth Audit</h2></div>
+    <div class="head"><span class="eyebrow">Start here</span><h2>1. Free AI check, then 2. the AI Growth Audit</h2></div>
     <div class="steps2">
       <article class="panel">
         <h3>Free AI check</h3>
@@ -181,9 +154,37 @@ PAGE_HTML = f"""<!doctype html>
         <a href="/ai-growth-audit" style="color:var(--mint);font-size:.92rem;margin-top:auto">What the audit covers →</a>
       </article>
     </div>
-    <p class="small" style="margin-top:22px">Need something built, like a website chatbot, an AI assistant or an automated workflow? See <a href="/what-we-can-build" style="color:var(--mint)">what we can build</a>, with fixed prices in our <a href="/{P.PDF}" style="color:var(--mint)">full price list (PDF)</a>.</p>
   </div>
 </section>
+
+<section class="sec band alt" id="growth-autopilot">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">Then every month</span><h2>3. Growth Autopilot: monthly AI SEO and local SEO</h2><p class="lede">Done for you and checked by a person. You never have to open Google Analytics.</p></div>
+    <div class="grid2">
+      {card(core)}
+      {card(plus)}
+    </div>
+    <ul class="terms" style="margin-top:18px">{terms}</ul>
+  </div>
+</section>
+
+<section class="sec" id="vs-marketer">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">Compared with hiring</span><h2>Growth Autopilot vs a marketer on the payroll</h2><p class="lede">What a year costs you, before pension, holidays, training and tools.</p></div>
+    <div class="panel vs">
+      <div class="vs-row"><span>Marketing executive (salary + employer National Insurance)</span><div class="vs-bar"><i style="width:{bar(cost)}"></i></div><b>{gbp(cost)}</b></div>
+      <div class="vs-row us"><span>{e(plus['name'])}</span><div class="vs-bar"><i style="width:{bar(plus['price'] * 12)}"></i></div><b>{gbp(plus['price'] * 12)}</b></div>
+      <div class="vs-row us"><span>{e(core['name'])}</span><div class="vs-bar"><i style="width:{bar(core['price'] * 12)}"></i></div><b>{gbp(core['price'] * 12)}</b></div>
+    </div>
+    <div class="saving">
+      <div><b>{gbp(save_core)} a year</b><span>less than hiring, with {e(core['name'])}</span></div>
+      <div><b>{gbp(save_plus)} a year</b><span>less than hiring, with {e(plus['name'])}</span></div>
+    </div>
+    <p class="src" style="margin-top:16px">{e(P.MARKETER['label'])}: {gbp(sal)} a year, about {gbp(sal_m)} a month (<a href="{P.MARKETER['source'][1]}" target="_blank" rel="noopener">{e(P.MARKETER['source'][0])}</a>). Employer National Insurance: 15% of pay above £5,000 a year, {gbp(ni)} at that salary (<a href="{P.EMPLOYER_NI['source'][1]}" target="_blank" rel="noopener">{e(P.EMPLOYER_NI['source'][0])}</a>), before any Employment Allowance. Total {gbp(cost)} a year, about {gbp(cost_m)} a month. To be fair: a full-time marketer can do far more than search, such as social media, events and adverts. Growth Autopilot does one job, getting you found on Google and AI search, every month.</p>
+      <p class="small" style="margin-top:22px">Need something built, like a website chatbot, an AI assistant or an automated workflow? See <a href="/what-we-can-build" style="color:var(--mint)">what we can build</a>, with fixed prices in our <a href="/{P.PDF}" style="color:var(--mint)">full price list (PDF)</a>.</p>
+  </div>
+</section>
+
 </main>
 
 <footer>
