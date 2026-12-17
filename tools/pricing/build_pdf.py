@@ -68,6 +68,8 @@ body{{margin:0;font:10pt/1.45 'Hanken Grotesk',sans-serif;color:#1A2236;-webkit-
 .page:last-child{{page-break-after:auto}}
 .top{{display:flex;justify-content:space-between;align-items:center;margin-bottom:6mm}}
 .brand{{display:flex;align-items:center;gap:9px;font:600 15pt 'Instrument Sans';letter-spacing:-.02em;color:#0E1015}}
+.brand .bt{{display:flex;flex-direction:column;line-height:1.05}}
+.brand .tag{{font:600 6.5pt 'Hanken Grotesk';letter-spacing:.14em;text-transform:uppercase;color:#5F6B82;margin-top:2px}}
 .ed{{font:500 7.5pt 'JetBrains Mono';letter-spacing:.12em;text-transform:uppercase;color:#5F6B82}}
 .hero{{background:#0E1015;color:#EAF0FA;border-radius:14px;padding:9mm 10mm;margin-bottom:7mm;background-image:radial-gradient(60% 120% at 100% 0,rgba(157,177,255,.22),transparent 60%)}}
 .hero h1{{font:600 25pt/1.04 'Instrument Sans';letter-spacing:-.03em;margin:0 0 4mm}}
@@ -127,7 +129,7 @@ h3{{font:600 11pt 'Instrument Sans';margin:0 0 2.5mm;color:#0E1015}}
 </style></head><body>
 
 <section class="page">
-  <div class="top"><div class="brand">{LOGO}PDS Creative</div><span class="ed">Pricing &amp; packages · {e(P.EDITION)}</span></div>
+  <div class="top"><div class="brand">{LOGO}<span class="bt"><span>PDS Creative</span><span class="tag">AI Automation Agency</span></span></div><span class="ed">Pricing &amp; packages · {e(P.EDITION)}</span></div>
   <div class="hero">
     <h1>Put AI to work in your business. <span>Get your hours back.</span></h1>
     <p>We find the repetitive work eating your week, then hand it to AI: automated workflows, AI assistants and chatbots that work with the tools you already use. Fixed, published prices, shown next to what UK agencies charge.</p>
@@ -145,7 +147,7 @@ h3{{font:600 11pt 'Instrument Sans';margin:0 0 2.5mm;color:#0E1015}}
 </section>
 
 <section class="page">
-  <div class="top"><div class="brand">{LOGO}PDS Creative</div><span class="ed">Services</span></div>
+  <div class="top"><div class="brand">{LOGO}<span class="bt"><span>PDS Creative</span><span class="tag">AI Automation Agency</span></span></div><span class="ed">Services</span></div>
   <span class="eb">Step 1</span><h2>AI Growth Audit</h2><p class="sub">How customers find you on Google and in AI answers, what happens to every enquiry, and what to automate first.</p>
   {table(P.AUDIT)}
   <span class="eb">Step 2</span><h2>Workflow automation</h2><p class="sub">We connect the tools you already use so repetitive work runs on its own.</p>
@@ -157,7 +159,7 @@ h3{{font:600 11pt 'Instrument Sans';margin:0 0 2.5mm;color:#0E1015}}
 </section>
 
 <section class="page">
-  <div class="top"><div class="brand">{LOGO}PDS Creative</div><span class="ed">Care plans &amp; terms</span></div>
+  <div class="top"><div class="brand">{LOGO}<span class="bt"><span>PDS Creative</span><span class="tag">AI Automation Agency</span></span></div><span class="ed">Care plans &amp; terms</span></div>
   <span class="eb">Step 4</span><h2>Care plans</h2><p class="sub">We watch over everything we build, fix problems fast and keep adding automations as you grow.</p>
   <table><thead><tr><th>Monthly</th>{care_head}</tr></thead><tbody>{care_body}</tbody></table>
   <p class="note">UK agencies' support plans start at £{c0['uk'][0]:,}–£{c0['uk'][1]:,} a month ({e(', '.join(n for n, _ in P.uk_links(c0)))}). 3-month minimum, then 30 days' notice.</p>

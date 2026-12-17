@@ -42,6 +42,8 @@ p{margin:0}
 .nav .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 1.2rem var(--f-display);letter-spacing:-.02em}
 .logo svg{width:34px;height:34px;flex:none}
+.logo-text{display:flex;flex-direction:column;line-height:1.05}
+.logo-tag{font:600 .62rem/1.2 var(--f-body,inherit);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:3px;white-space:nowrap}
 .nav-links{display:flex;gap:4px;margin-left:auto;list-style:none;padding:0;margin-block:0}
 .nav-links a{display:block;padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--muted);font-size:.93rem}
 .nav-links a:hover,.nav-links a[aria-current]{color:var(--fg);background:rgba(150,180,240,.07)}
