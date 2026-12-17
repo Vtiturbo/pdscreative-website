@@ -75,7 +75,7 @@ PAGE_HTML = f"""<!doctype html>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/site.css?v=20261217b">
 <style>
 .p-hero{{padding-block:clamp(48px,7vw,88px) clamp(24px,4vw,40px)}}
 .p-hero h1{{margin:16px 0 18px;font-size:clamp(2.2rem,5vw,4rem)}}
@@ -207,7 +207,7 @@ PAGE_HTML = f"""<!doctype html>
   $('links').addEventListener('click', e => {{ if(e.target.tagName === 'A'){{ nav.classList.remove('open'); burger.setAttribute('aria-expanded', false); }} }});
 }})();
 </script>
-<script src="/chat.js" defer></script>
+<script src="/chat.js?v=20261217b" defer></script>
 </body>
 </html>
 """
