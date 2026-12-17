@@ -118,6 +118,7 @@ def page(slug, title, desc, body, faqs, schema_extra=None):
   b.addEventListener('click', () => {{ const o = nav.classList.toggle('open'); b.setAttribute('aria-expanded', o); }});
 }})();
 </script>
+<script src="/chat.js" defer></script>
 </body>
 </html>
 """

@@ -207,6 +207,7 @@ PAGE_HTML = f"""<!doctype html>
   $('links').addEventListener('click', e => {{ if(e.target.tagName === 'A'){{ nav.classList.remove('open'); burger.setAttribute('aria-expanded', false); }} }});
 }})();
 </script>
+<script src="/chat.js" defer></script>
 </body>
 </html>
 """

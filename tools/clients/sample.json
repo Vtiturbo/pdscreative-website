@@ -1,0 +1,552 @@
+{
+  "code": "PREVIEW-2026",
+  "sample": true,
+  "client": {
+    "business": "Northgate Accountancy",
+    "contact": "Sarah",
+    "email": "",
+    "town": "St Albans",
+    "sector": "Accountants",
+    "website": "northgate-accountancy.co.uk"
+  },
+  "plan": {
+    "name": "Growth Autopilot Plus",
+    "price": 495,
+    "since": "1 October 2026",
+    "renews": "1 January 2027",
+    "includes": [
+      "Monthly AI search and Google check",
+      "Fixes and new content published every month",
+      "Google Business Profile posts and review replies",
+      "Tracking against 3 named competitors",
+      "Monthly report and a 20-minute call"
+    ]
+  },
+  "updated": "16 December 2026",
+  "kpis": [
+    {
+      "label": "AI answers that name you",
+      "value": "9",
+      "of": "of 20",
+      "change": "+3",
+      "good": true,
+      "note": "Across ChatGPT, Gemini, Perplexity and Google AI"
+    },
+    {
+      "label": "Keywords in Google's top 3",
+      "value": "5",
+      "of": "of 12",
+      "change": "+2",
+      "good": true,
+      "note": "Tracked searches in St Albans and Hertfordshire"
+    },
+    {
+      "label": "Google reviews",
+      "value": "4.8★",
+      "of": "63 reviews",
+      "change": "+9",
+      "good": true,
+      "note": "New reviews since you joined"
+    },
+    {
+      "label": "Enquiries from search",
+      "value": "31",
+      "of": "this month",
+      "change": "+12",
+      "good": true,
+      "note": "Calls, forms and emails from Google and AI"
+    }
+  ],
+  "trend": {
+    "months": [
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "series": [
+      {
+        "name": "Northgate Accountancy",
+        "you": true,
+        "values": [
+          2,
+          4,
+          6,
+          9
+        ]
+      },
+      {
+        "name": "Verulam Tax & Accounts",
+        "values": [
+          8,
+          8,
+          9,
+          8
+        ]
+      },
+      {
+        "name": "Abbey Bookkeeping",
+        "values": [
+          5,
+          6,
+          5,
+          6
+        ]
+      },
+      {
+        "name": "Hatfield Road Accountants",
+        "values": [
+          3,
+          3,
+          4,
+          4
+        ]
+      }
+    ],
+    "max": 20,
+    "note": "Number of answers, out of 20, that name each firm. Sep is the starting point from your audit."
+  },
+  "engines": [
+    {
+      "name": "ChatGPT",
+      "named": 3,
+      "of": 5,
+      "prev": 2
+    },
+    {
+      "name": "Google AI Overviews",
+      "named": 3,
+      "of": 5,
+      "prev": 2
+    },
+    {
+      "name": "Perplexity",
+      "named": 2,
+      "of": 5,
+      "prev": 1
+    },
+    {
+      "name": "Gemini",
+      "named": 1,
+      "of": 5,
+      "prev": 1
+    }
+  ],
+  "questions": [
+    {
+      "q": "Best accountant in St Albans",
+      "r": [
+        "#2",
+        "#1",
+        "#3",
+        "-"
+      ]
+    },
+    {
+      "q": "Accountant for small businesses near St Albans",
+      "r": [
+        "#3",
+        "#2",
+        "#2",
+        "#4"
+      ]
+    },
+    {
+      "q": "Who can help with my self-assessment tax return in Hertfordshire?",
+      "r": [
+        "#1",
+        "-",
+        "-",
+        "-"
+      ]
+    },
+    {
+      "q": "Recommend an accountant for a limited company in Hertfordshire",
+      "r": [
+        "-",
+        "#4",
+        "-",
+        "-"
+      ]
+    },
+    {
+      "q": "Cheap accountant for sole traders St Albans",
+      "r": [
+        "-",
+        "-",
+        "-",
+        "-"
+      ]
+    }
+  ],
+  "keywords": [
+    {
+      "kw": "accountant st albans",
+      "vol": 880,
+      "pos": 2,
+      "prev": 6,
+      "map": true
+    },
+    {
+      "kw": "accountants in st albans",
+      "vol": 390,
+      "pos": 3,
+      "prev": 7,
+      "map": true
+    },
+    {
+      "kw": "small business accountant st albans",
+      "vol": 110,
+      "pos": 1,
+      "prev": 4,
+      "map": true
+    },
+    {
+      "kw": "self assessment accountant hertfordshire",
+      "vol": 90,
+      "pos": 3,
+      "prev": 9,
+      "map": false
+    },
+    {
+      "kw": "bookkeeping st albans",
+      "vol": 170,
+      "pos": 3,
+      "prev": 3,
+      "map": true
+    },
+    {
+      "kw": "tax advisor st albans",
+      "vol": 140,
+      "pos": 5,
+      "prev": 11,
+      "map": false
+    },
+    {
+      "kw": "limited company accountant hertfordshire",
+      "vol": 70,
+      "pos": 6,
+      "prev": 14,
+      "map": false
+    },
+    {
+      "kw": "payroll services st albans",
+      "vol": 50,
+      "pos": 4,
+      "prev": 8,
+      "map": false
+    },
+    {
+      "kw": "vat return help st albans",
+      "vol": 40,
+      "pos": 7,
+      "prev": null,
+      "map": false
+    },
+    {
+      "kw": "accountant harpenden",
+      "vol": 320,
+      "pos": 9,
+      "prev": 18,
+      "map": false
+    },
+    {
+      "kw": "xero accountant hertfordshire",
+      "vol": 50,
+      "pos": 12,
+      "prev": 25,
+      "map": false
+    },
+    {
+      "kw": "cheap accountant st albans",
+      "vol": 70,
+      "pos": 15,
+      "prev": 21,
+      "map": false
+    }
+  ],
+  "profile": [
+    {
+      "label": "Profile views",
+      "value": "2,140",
+      "change": "+38%"
+    },
+    {
+      "label": "Calls from Google",
+      "value": "24",
+      "change": "+9"
+    },
+    {
+      "label": "Direction requests",
+      "value": "17",
+      "change": "+5"
+    },
+    {
+      "label": "Website clicks",
+      "value": "96",
+      "change": "+31"
+    }
+  ],
+  "reports": [
+    {
+      "month": "December 2026",
+      "date": "16 Dec 2026",
+      "headline": "You're now named by ChatGPT for \"best accountant in St Albans\", up from not named in September.",
+      "checked": [
+        "All 20 AI questions on 4 engines",
+        "12 Google keywords and the map pack",
+        "Your 3 competitors' new pages and reviews"
+      ],
+      "fixed": [
+        "Added FAQ structured data to 6 service pages",
+        "Fixed 2 broken links from the old fees page",
+        "Corrected your opening hours on Bing Places and Apple Maps"
+      ],
+      "published": [
+        "Guide: \"Self-assessment deadline 2027: what St Albans sole traders need to know\"",
+        "4 Google Business Profile posts",
+        "Replies to 7 new reviews"
+      ],
+      "next": [
+        "Harpenden service page (320 searches a month, you're 9th)",
+        "Ask your last 20 clients for a review",
+        "Push Gemini: it names you once out of 5"
+      ],
+      "pdf": null
+    },
+    {
+      "month": "November 2026",
+      "date": "14 Nov 2026",
+      "headline": "First time in Google's map pack for \"accountant st albans\".",
+      "checked": [
+        "All 20 AI questions on 4 engines",
+        "12 Google keywords and the map pack"
+      ],
+      "fixed": [
+        "Rewrote your homepage title and opening paragraph",
+        "Added an llms.txt file",
+        "Merged a duplicate Google Business Profile"
+      ],
+      "published": [
+        "Page: \"Accountants for small businesses in St Albans\"",
+        "4 Google Business Profile posts",
+        "Replies to 5 new reviews"
+      ],
+      "next": [
+        "Self-assessment guide before the January deadline",
+        "Fix listings on Bing and Apple Maps"
+      ],
+      "pdf": null
+    },
+    {
+      "month": "October 2026",
+      "date": "15 Oct 2026",
+      "headline": "Foundations in place: Growth Autopilot started.",
+      "checked": [
+        "Starting point taken from your AI Growth Audit"
+      ],
+      "fixed": [
+        "Added LocalBusiness structured data",
+        "Fixed slow page speed on mobile (4.8s to 1.9s)",
+        "Filled in every section of your Google Business Profile"
+      ],
+      "published": [
+        "Review request email to past clients",
+        "2 Google Business Profile posts"
+      ],
+      "next": [
+        "Small-business service page",
+        "llms.txt and homepage rewrite"
+      ],
+      "pdf": null
+    }
+  ],
+  "audit": {
+    "date": "22 September 2026",
+    "hours": 9.5,
+    "summary": "Customers searching for an accountant in St Albans mostly found your competitors, and enquiries waited up to 2 days for a reply. Admin around document chasing took about 6 hours a week.",
+    "findings": [
+      {
+        "area": "AI search",
+        "finding": "Named in only 2 of 20 AI answers; Verulam Tax named in 8.",
+        "status": "In progress",
+        "before": "2 of 20 AI answers",
+        "now": "9 of 20"
+      },
+      {
+        "area": "Google",
+        "finding": "Not in the map pack for any of your main searches.",
+        "status": "Done",
+        "before": "0 searches in the map pack",
+        "now": "4 searches"
+      },
+      {
+        "area": "Website",
+        "finding": "No structured data, slow on mobile, no page for small businesses.",
+        "status": "Done",
+        "before": "4.8s on phones, 14 broken links",
+        "now": "1.9s, 0 broken links"
+      },
+      {
+        "area": "Reviews",
+        "finding": "54 reviews, 11 with no reply; no system for asking new clients.",
+        "status": "Done",
+        "before": "11 unanswered",
+        "now": "0 unanswered"
+      },
+      {
+        "area": "Enquiries",
+        "finding": "Web enquiries waited up to 2 days; about 2 hours a week lost to follow-ups.",
+        "status": "Planned",
+        "before": "Up to 2 days to reply",
+        "now": "Up to 2 days"
+      },
+      {
+        "area": "Admin",
+        "finding": "About 6 hours a week chasing documents from clients by email.",
+        "status": "Planned",
+        "before": "About 6 hours a week",
+        "now": "About 6 hours a week"
+      }
+    ],
+    "roadmap": [
+      {
+        "when": "Oct to Dec 2026",
+        "what": "Growth Autopilot: Google, map pack and AI search",
+        "status": "In progress"
+      },
+      {
+        "when": "January 2027",
+        "what": "Instant enquiry replies and booking (Quick Win)",
+        "status": "Planned"
+      },
+      {
+        "when": "February 2027",
+        "what": "Automatic document chasing for tax season",
+        "status": "Planned"
+      }
+    ]
+  },
+  "invoices": [
+    {
+      "no": "PDS-1024",
+      "date": "1 Dec 2026",
+      "desc": "Growth Autopilot Plus, December",
+      "amount": 495,
+      "status": "Paid"
+    },
+    {
+      "no": "PDS-1017",
+      "date": "1 Nov 2026",
+      "desc": "Growth Autopilot Plus, November",
+      "amount": 495,
+      "status": "Paid"
+    },
+    {
+      "no": "PDS-1009",
+      "date": "1 Oct 2026",
+      "desc": "Growth Autopilot Plus, October",
+      "amount": 495,
+      "status": "Paid"
+    },
+    {
+      "no": "PDS-1003",
+      "date": "15 Sep 2026",
+      "desc": "AI Growth Audit (up to 10 staff)",
+      "amount": 695,
+      "status": "Paid"
+    }
+  ],
+  "results": {
+    "from": "Sep 2026",
+    "fromNote": "your AI Growth Audit",
+    "to": "Dec 2026",
+    "rows": [
+      {
+        "label": "AI answers that name you",
+        "before": "2 of 20",
+        "after": "9 of 20",
+        "better": true
+      },
+      {
+        "label": "Searches where you're in Google's top 3",
+        "before": "0 of 12",
+        "after": "5 of 12",
+        "better": true
+      },
+      {
+        "label": "Searches where you're in the map pack",
+        "before": "0",
+        "after": "4",
+        "better": true
+      },
+      {
+        "label": "Google rating",
+        "before": "4.6★ (54 reviews)",
+        "after": "4.8★ (63 reviews)",
+        "better": true
+      },
+      {
+        "label": "Reviews with no reply",
+        "before": "11",
+        "after": "0",
+        "better": true
+      },
+      {
+        "label": "Homepage load time on phones",
+        "before": "4.8s",
+        "after": "1.9s",
+        "better": true
+      },
+      {
+        "label": "Broken links on your website",
+        "before": "14",
+        "after": "0",
+        "better": true
+      },
+      {
+        "label": "Enquiries from search a month",
+        "before": "14",
+        "after": "31",
+        "better": true
+      },
+      {
+        "label": "Time to reply to a web enquiry",
+        "before": "Up to 2 days",
+        "after": "Up to 2 days",
+        "better": null,
+        "note": "Not fixed yet: see What we can build"
+      }
+    ]
+  },
+  "recommendations": [
+    {
+      "area": "Website",
+      "issue": "Your website's page builder is holding it back",
+      "detail": "We fixed the speed and broken links we could, but your site's old page builder still adds 3 pages that fail Google's mobile checks, and it can't take structured data on every page or an online booking form.",
+      "source": "Found in your December check",
+      "options": [
+        "website",
+        "rebuild"
+      ]
+    },
+    {
+      "area": "Enquiries",
+      "issue": "Web enquiries wait up to 2 days for a reply",
+      "detail": "Most people contact two or three firms. The first to reply usually wins, and your enquiries that come in after 6pm or at weekends wait the longest.",
+      "source": "Found in your AI Growth Audit",
+      "options": [
+        "chatbot"
+      ]
+    },
+    {
+      "area": "Admin",
+      "issue": "About 6 hours a week chasing documents",
+      "detail": "Your team emails clients one by one for bank statements and receipts. With tax season coming, that grows.",
+      "source": "Found in your AI Growth Audit",
+      "options": [
+        "automation"
+      ]
+    }
+  ]
+}
