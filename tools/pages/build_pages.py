@@ -119,7 +119,7 @@ def page(slug, title, desc, body, faqs, schema_extra=None):
   b.addEventListener('click', () => {{ const o = nav.classList.toggle('open'); b.setAttribute('aria-expanded', o); }});
 }})();
 </script>
-<script src="/chat.js?v=20261217b" defer></script>
+<!-- Chatbot paused until it is fully working. To turn it back on, remove this comment wrapper: <script src="/chat.js?v=20261217b" defer></script> -->
 </body>
 </html>
 """

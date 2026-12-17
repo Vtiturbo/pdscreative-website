@@ -207,7 +207,7 @@ PAGE_HTML = f"""<!doctype html>
   $('links').addEventListener('click', e => {{ if(e.target.tagName === 'A'){{ nav.classList.remove('open'); burger.setAttribute('aria-expanded', false); }} }});
 }})();
 </script>
-<script src="/chat.js?v=20261217b" defer></script>
+<!-- Chatbot paused until it is fully working. To turn it back on, remove this comment wrapper: <script src="/chat.js?v=20261217b" defer></script> -->
 </body>
 </html>
 """
