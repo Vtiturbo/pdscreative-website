@@ -148,7 +148,7 @@ h3{{font:600 11pt 'Instrument Sans';margin:0 0 2.5mm;color:#0E1015}}
 
 <section class="page">
   <div class="top"><div class="brand">{LOGO}<span class="bt"><span>PDS Creative</span><span class="tag">AI Search &amp; Growth</span></span></div><span class="ed">Services</span></div>
-  <span class="eb">Step 1</span><h2>AI Growth Audit</h2><p class="sub">How customers find you on Google and in AI answers, what happens to every enquiry, and what to automate first.</p>
+  <span class="eb">Step 1</span><h2>AI Growth Audit</h2><p class="sub">Whether Google and AI tools recommend you, what customers ask, and why competitors get picked instead.</p>
   {table(P.AUDIT)}
   <span class="eb">Step 2</span><h2>Workflow automation</h2><p class="sub">We connect the tools you already use so repetitive work runs on its own.</p>
   {table(P.AUTOMATION)}

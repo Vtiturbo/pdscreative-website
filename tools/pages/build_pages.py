@@ -154,7 +154,7 @@ audit_body = f"""
     <div class="num">
       <div class="panel"><h3>Found: do Google and AI recommend you?</h3><p>We ask ChatGPT, Gemini, Perplexity and Google's AI Overviews the questions your customers ask, and record who they name and how they describe you. We also check your Google Business Profile, reviews and the information AI tools read about you.</p></div>
       <div class="panel"><h3>Asked: what customers want to know</h3><p>We find the questions people ask most about your kind of business on Google and AI tools, with how often they're searched, then check whether your website and Google profile answer them. AI tools quote the businesses that do.</p></div>
-      <div class="panel"><h3>Compared: why competitors get picked</h3><p>We put you side by side with the businesses that get recommended instead: reviews, Google profile, the questions they answer, their service pages and where they're listed. You see exactly where the gap is.</p></div>
+      <div class="panel"><h3>Compared: why competitors get picked</h3><p>We put you side by side with the businesses that get recommended instead: reviews, Google profile, the questions they answer, their service pages and their backlinks, meaning the other websites that link to them. AI tools trust businesses that other sites mention, so you get a list of the sites that link to your competitors and not to you.</p></div>
     </div>
   </div>
 </section>
@@ -163,7 +163,8 @@ audit_body = f"""
     <div><div class="head"><span class="eyebrow">What you get</span><h2>A plan you can act on</h2></div>
     {ticks(["<b>AI visibility scorecard:</b> you against three local competitors in ChatGPT, Gemini, Perplexity and Google",
             "<b>Question map:</b> the questions customers ask most, and which ones you answer",
-            "<b>Competitor comparison:</b> reviews, Google profile, listings and pages, side by side",
+            "<b>Competitor comparison:</b> reviews, Google profile, pages and backlinks, side by side",
+            "<b>Backlink gap list:</b> websites that link to your competitors but not to you, so you know where to get mentioned",
             "<b>90-day plan</b> with fixed prices for each step, whether you build it with us or not",
             "<b>A walkthrough call</b> to go through it together"])}</div>
     <div class="panel"><h3 style="margin-bottom:10px">Price</h3>
