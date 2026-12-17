@@ -1,4 +1,32 @@
+# PDS Creative welcomes search engines and AI assistants.
+# AI crawlers are named so they know they may read and cite the public pages.
+
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: DuckAssistBot
+User-agent: Amazonbot
+User-agent: meta-externalagent
+User-agent: CCBot
+Allow: /
+Disallow: /client-login
+Disallow: /client-login.html
+Disallow: /demos/
+Disallow: /functions/
+
 User-agent: *
+Allow: /
+Disallow: /client-login
 Disallow: /client-login.html
 Disallow: /demos/
 Disallow: /functions/

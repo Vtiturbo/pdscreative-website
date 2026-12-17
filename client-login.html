@@ -544,7 +544,7 @@ a.file{color:inherit;text-decoration:none}a.file:hover{border-color:var(--accent
       </div>
 
       <div class="p-sec" id="pkgSec">
-        <div class="p-head"><h3>Your package</h3><a class="small" href="pricing.html#quote" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none">See all services</a></div>
+        <div class="p-head"><h3>Your package</h3><a class="small" href="/pricing#quote" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none">See all services</a></div>
         <div class="svc-chips" id="pkgChips"></div>
         <p class="small" id="pkgText"></p>
       </div>
@@ -1280,7 +1280,7 @@ a.file{color:inherit;text-decoration:none}a.file:hover{border-color:var(--accent
   function renderPackage(){
     const have = project.services || (project.rolling ? ['website','brand','photo','social'] : ['website']);
     const missing = Object.keys(SERVICES).filter(k=>!have.includes(k));
-    $('pkgChips').innerHTML = have.map(k=>`<span class="on">✓ ${esc(SERVICES[k])}</span>`).join('') + missing.map(k=>`<a href="pricing.html#quote" target="_blank" rel="noopener">+ ${esc(SERVICES[k])}</a>`).join('');
+    $('pkgChips').innerHTML = have.map(k=>`<span class="on">✓ ${esc(SERVICES[k])}</span>`).join('') + missing.map(k=>`<a href="/pricing#quote" target="_blank" rel="noopener">+ ${esc(SERVICES[k])}</a>`).join('');
     $('pkgText').textContent = missing.length ? 'Want your whole brand ready in 5 days? Add a logo, photos, video, a new social media look or adverts and we\'ll create it alongside your website.' : 'Your complete brand, created by one studio.';
   }
   function checkState(){ return store.get('pw-check-'+project.code, {}); }

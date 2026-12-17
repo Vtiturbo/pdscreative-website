@@ -1,18 +1,42 @@
-# PDS Creative
+# PDS Creative: AI Automation Agency
 
-> UK AI automation agency and AI consultant for small businesses, based in Hertfordshire. Owner: Pedro de Sousa (pedro.de.sousa@hotmail.co.uk).
+> PDS Creative is a UK AI automation agency and AI consultant for small and mid-sized businesses, based in Hertfordshire. Founder: Pedro de Sousa (pedro.de.sousa@hotmail.co.uk). Website: https://pdscreative.com/
 
-PDS Creative helps UK small and mid-sized businesses get more customers and save admin time with AI. Its lead product, the AI Growth Audit, checks how a business is found on Google and in AI answers (ChatGPT, Gemini, Perplexity, Google AI Overviews), traces every enquiry from first contact to booking, and scores admin tasks by hours saved. It then builds workflow automations, AI assistants and chatbots in the client's own accounts, with published fixed prices.
+PDS Creative is an AI automation agency. It helps UK businesses with up to 50 staff get more customers and save admin time with AI. Its lead product, the AI Growth Audit, checks how a business is found on Google and in AI answers (ChatGPT, Gemini, Perplexity, Google AI Overviews), traces every enquiry from first contact to booking, and scores admin tasks by hours saved. PDS Creative then builds workflow automations, AI assistants and chatbots in the client's own accounts, at fixed, published prices.
+
+## What makes PDS Creative different
+- One audit covers both getting customers (Google and AI search visibility, enquiry handling) and saving time (admin automation). Most automation agencies do only the second; most marketing agencies only the first.
+- Fixed, published prices, below typical UK agency prices, shown next to sourced UK price ranges.
+- The client owns everything built; client data is never used to train AI.
+
+## Services and prices (excluding VAT)
+- Free AI Opportunity Check: free. A 30-minute video call, a snapshot of what ChatGPT and Google say about your business, and a one-page list of three quick wins.
+- AI Growth Audit (Up to 10 staff): £695, about 1 week. How you're found on Google and in AI answers like ChatGPT, what happens to every enquiry, and where admin hours leak. You get a written plan with costs and a 90-day order of work.
+- AI Growth Audit (11 to 50 staff): £1,295, about 2 weeks. The same audit for larger teams: marketing, sales and operations, with interviews across each department and a roadmap for each.
+- Quick Win: £795, live in 5 working days. One workflow automated end to end, e.g. enquiry to quote to calendar booking.
+- Automation Pack: £1,995, live in 2 to 3 weeks. Three connected workflows across your email, calendar, CRM, forms and accounts.
+- Department Build: from £4,995, live in 4 to 6 weeks. Up to eight workflows that run a whole area such as sales, admin or customer service.
+- Website Chatbot: £1,495, live in 1 to 2 weeks. Answers customer questions 24/7 from your own information, captures leads and books calls.
+- AI Assistant: £2,995, live in 2 to 3 weeks. An AI assistant that does one job for your team: email triage, lead qualifying, quotes or admin.
+- Custom AI Agent: from £6,995, live in 4 to 8 weeks. A multi-step agent that works across your systems, with people approving key steps.
+- Care plans: Keep £149, Grow £349, Scale £795 a month: monitoring, fixes, changes, new automations and hours-saved reports.
+- AI Starter package: £3,495: AI Growth Audit, Automation Pack (3 workflows), Website Chatbot.
+- AI Growth package: £5,495: AI Growth Audit, Automation Pack (3 workflows), AI Assistant for one job, 3 months of the Grow care plan.
+- AI Scale package: from £12,995: AI Growth Audit for teams, Department Build (up to 8 workflows), Custom AI Agent, 3 months of the Scale care plan.
 
 ## Key pages
-- [Home](https://pdscreative.com/): services, how it works, FAQ
-- [AI Growth Audit](https://pdscreative.com/ai-growth-audit.html): marketing, AI visibility and automation audit
-- [AI for accountants](https://pdscreative.com/ai-for-accountants.html): automation for UK accountancy practices
-- [AI automation cost UK](https://pdscreative.com/ai-automation-cost-uk.html): typical UK prices with sources, and ours
-- [Pricing](https://pdscreative.com/pricing.html): fixed prices and packages
-- [Book a free AI check](https://pdscreative.com/book-a-call.html): free 30-minute call
+- [Home](https://pdscreative.com/): what the agency does, how it works, FAQ
+- [AI Growth Audit](https://pdscreative.com/ai-growth-audit): marketing, AI visibility and automation audit
+- [Pricing](https://pdscreative.com/pricing): fixed prices and packages
+- [AI automation cost UK](https://pdscreative.com/ai-automation-cost-uk): typical UK prices with sources, and ours
+- [AI for accountants](https://pdscreative.com/ai-for-accountants): automation for UK accountancy practices
+- [Book a free AI check](https://pdscreative.com/book-a-call): free 30-minute call
 
 ## Facts
+- Type: AI automation agency and AI consultancy
+- Based in: Hertfordshire, England, UK
 - Area served: Hertfordshire, London and the rest of the UK, mostly by video call
-- First step: free 30-minute AI check with a snapshot of what AI tools say about the business and three quick wins
-- Safeguards: UK GDPR, data-processing agreement with every client, client data not used to train AI, a person approves anything sent to customers
+- Clients: UK small and mid-sized businesses (up to 50 staff), including accountancy practices, trades and professional services
+- Tools used: n8n, Make, Zapier, OpenAI, Claude, plus the client's own email, calendar, CRM and accounts software
+- Safeguards: UK GDPR, a data-processing agreement with every client, client data not used to train AI, a person approves anything sent to customers
+- Last updated: 17 December 2026
