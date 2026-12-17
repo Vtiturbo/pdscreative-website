@@ -1,9 +1,9 @@
-/* Loopwise shared styles: index.html and pricing.html. Deep navy, one mint accent, quiet bordered panels. */
+/* PDS Creative shared styles: index.html and pricing.html. Deep navy, one mint accent, quiet bordered panels. */
 :root{
-  --bg:#0A0F1C;--panel:#0F1626;--panel-2:#131B2E;
+  --bg:#0E1015;--panel:#0F1626;--panel-2:#131B2E;
   --line:rgba(150,180,240,.12);--line-strong:rgba(150,180,240,.24);
   --fg:#EAF0FA;--muted:#97A3BA;--dim:#5F6B82;
-  --mint:#3EE6C1;--mint-soft:rgba(62,230,193,.12);--blue:#7A93FF;--warn:#F2B36B;
+  --mint:#9DB1FF;--mint-soft:rgba(157,177,255,.12);--blue:#C9B8FF;--warn:#F2B36B;
   --f-display:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
@@ -32,7 +32,7 @@ p{margin:0}
 .btn:hover{border-color:var(--mint);transform:translateY(-1px)}
 .btn svg{width:18px;height:18px}
 .btn-prime{background:var(--mint);border-color:var(--mint);color:#04120E}
-.btn-prime:hover{background:#6CF0D2}
+.btn-prime:hover{background:#B9C7FF}
 .btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .small{font-size:.86rem;color:var(--muted)}
 .src{font-size:.78rem;color:var(--dim)}
@@ -64,10 +64,10 @@ p{margin:0}
 .card{display:flex;flex-direction:column;gap:12px}
 .card p{color:var(--muted);font-size:.96rem}
 .card ul{margin:0;padding-left:18px;color:var(--muted);font-size:.94rem;display:grid;gap:4px}
-.ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--mint-soft);color:var(--mint);border:1px solid rgba(62,230,193,.25)}
+.ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--mint-soft);color:var(--mint);border:1px solid rgba(157,177,255,.25)}
 .ico svg{width:22px;height:22px}
 .tag{display:inline-block;padding:3px 10px;border:1px solid var(--line-strong);border-radius:999px;font:500 .7rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
-.tag.mint{border-color:rgba(62,230,193,.4);color:var(--mint)}
+.tag.mint{border-color:rgba(157,177,255,.4);color:var(--mint)}
 /* Tables */
 .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--panel)}
 table{width:100%;border-collapse:collapse;font-size:.95rem}

@@ -1,15 +1,15 @@
-"""Single source of truth for every Loopwise price.
+"""Single source of truth for every PDS Creative price.
 
-Each service has Loopwise's own price and, where a published figure exists, the typical UK price range
+Each service has PDS Creative's own price and, where a published figure exists, the typical UK price range
 for the same kind of work (with its source), shown for comparison. Run `python3 prices.py` to check them.
 Prices exclude VAT. Software and AI usage are paid by the client at cost, on the client's own accounts.
 """
 
-BRAND = "Loopwise"
+BRAND = "PDS Creative"
 EDITION = "January 2027"
 EMAIL = "pedro.de.sousa@hotmail.co.uk"
 SITE = "pdscreative.com"
-PDF = "Loopwise-Pricing.pdf"
+PDF = "PDS-Pricing-and-Packages.pdf"
 
 # Typical UK prices: (low, high, source name, url). Only figures from pages we have read.
 SRC = {

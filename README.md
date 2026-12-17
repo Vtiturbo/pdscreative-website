@@ -1,6 +1,6 @@
-# Loopwise website
+# PDS Creative website
 
-The website for **Loopwise**, Pedro de Sousa's AI automation business (AI audits, workflow automation, AI agents and chatbots), served at pdscreative.com until the Loopwise domain is connected.
+The website for **PDS Creative**, Pedro de Sousa's AI automation business (AI audits, workflow automation, AI agents and chatbots), served at pdscreative.com until the PDS Creative domain is connected.
 
 - Hosted on Cloudflare Pages, connected to this repository.
 - Every push to `main` goes live automatically.
@@ -18,7 +18,7 @@ The website for **Loopwise**, Pedro de Sousa's AI automation business (AI audits
   - Codes: INK-7K3Q (Knifeline tattoo studio, 3 variants, locks 20 Nov 2026 6:15pm), NORTH-2026 (example project), VERVE-48K7 (Verve Display, expired 5 Nov 2026), VERVE-RV11 (Verve Display reopened, locks 8 Nov 2026 1:15pm).
   - On phones (820px wide or less) the demo fills the screen; a floating timer button opens a slide-out panel with variants, approval, comments, timeline and the how-to video. Desktop is unchanged.
   - Real client codes show the Demo Viewing & Copyright Agreement first; acceptance is emailed to pds.creativedesign@gmail.com.
-- `Loopwise-Pricing.pdf` is the downloadable price list.
+- `PDS-Pricing-and-Packages.pdf` is the downloadable price list.
 
 ## Forms
 The enquiry form (homepage) and the quote form (pricing) send through Formspree.
