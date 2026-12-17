@@ -80,7 +80,7 @@ def page(slug, title, desc, body, faqs, schema_extra=None):
 <body>
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="logo" href="/" aria-label="PDS Creative home">{LOGO}<span class="logo-text"><span class="logo-name">PDS&nbsp;<span style="color:var(--muted);font-weight:500">Creative</span></span><span class="logo-tag">AI Automation Agency</span></span></a>
+    <a class="logo" href="/" aria-label="PDS Creative home">{LOGO}<span class="logo-text"><span class="logo-name">PDS&nbsp;<span style="color:var(--muted);font-weight:500">Creative</span></span><span class="logo-tag">AI Search &amp; Growth</span></span></a>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <ul class="nav-links" id="links">
       <li><a href="/ai-growth-audit"{' aria-current="page"' if slug == 'ai-growth-audit.html' else ''}>AI Growth Audit</a></li>
