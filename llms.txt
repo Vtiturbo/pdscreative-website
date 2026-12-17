@@ -6,6 +6,7 @@ PDS Creative is an AI automation agency. It helps UK businesses with up to 50 st
 
 ## Growth Autopilot
 - A monthly service: every month PDS Creative checks how the business shows up on Google and AI search (ChatGPT, Gemini, Perplexity, Google AI Overviews), fixes what's weak, publishes updates and sends a plain-English report. No rankings are guaranteed.
+- Growth Autopilot: £295 a month. Growth Autopilot Plus: £495 a month (adds tracking against up to 3 competitors, two new pieces of content a month and a quarterly call). 3-month minimum, then rolling.
 
 ## What makes PDS Creative different
 - One audit covers both getting customers (Google and AI search visibility, enquiry handling) and saving time (admin automation). Most automation agencies do only the second; most marketing agencies only the first.
@@ -31,7 +32,8 @@ PDS Creative is an AI automation agency. It helps UK businesses with up to 50 st
 - [Home](https://pdscreative.com/): the AI Growth Audit and Growth Autopilot, how they work, FAQ
 - [What we can build](https://pdscreative.com/what-we-can-build): workflow automation, chatbots, AI assistants, AI agents and care plans
 - [AI Growth Audit](https://pdscreative.com/ai-growth-audit): marketing, AI visibility and automation audit
-- [Pricing](https://pdscreative.com/pricing): fixed prices and packages
+- [Pricing](https://pdscreative.com/pricing): Growth Autopilot tiers, the AI Growth Audit and a comparison with hiring a marketer
+- [Full price list (PDF)](https://pdscreative.com/PDS-Pricing-and-Packages.pdf): build prices and care plans
 - [AI automation cost UK](https://pdscreative.com/ai-automation-cost-uk): typical UK prices with sources, and ours
 - [AI for accountants](https://pdscreative.com/ai-for-accountants): automation for UK accountancy practices
 - [Book a free AI check](https://pdscreative.com/book-a-call): free 30-minute call

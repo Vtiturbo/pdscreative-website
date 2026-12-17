@@ -94,6 +94,35 @@ PACKAGES = {
               "lines": ["AI Growth Audit for teams", "Department Build (up to 8 workflows)", "Custom AI Agent", "3 months of the Scale care plan"]},
 }
 
+# Growth Autopilot: monthly AI SEO and local SEO (added 17 Dec 2026).
+AUTOPILOT = {
+    "core": {"name": "Growth Autopilot", "price": 295, "best": "Most small businesses",
+             "lines": ["A monthly check of how Google, ChatGPT, Gemini and Perplexity answer the questions your customers ask",
+                       "Google Business Profile optimisation: posts, photos and details kept fresh",
+                       "Review requests sent and replies drafted for you",
+                       "One website or local-page update a month, on the things Google and AI tools read",
+                       "A one-page, plain-English report: what changed and what's next"]},
+    "plus": {"name": "Growth Autopilot Plus", "price": 495, "best": "Busy markets with strong competitors", "popular": True,
+             "lines": ["Everything in Growth Autopilot",
+                       "Monthly tracking against up to 3 named competitors",
+                       "Two new pieces of content a month: service pages, local pages or posts",
+                       "A quarterly strategy call"]},
+}
+AUTOPILOT_TERMS = [
+    "Prices are per month and exclude VAT.",
+    "3-month minimum, then rolling. Cancel any time with 30 days' notice.",
+    "No one can guarantee a Google ranking, and we never will. We guarantee the work, and show you the real numbers every month.",
+]
+
+# For comparison with hiring: average UK Marketing Executive base salary (Payscale, 2026).
+MARKETER = {"salary": 26173, "label": "Average UK marketing executive salary",
+            "source": ("Payscale, 2026", "https://www.payscale.com/research/UK/Job=Marketing_Executive/Salary")}
+EMPLOYER_NI = {"rate": 0.15, "threshold": 5000,
+               "source": ("GOV.UK, 2026 to 2027", "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027")}
+
+AUDIT_PROMISE = "If your audit doesn't show at least 5 hours a week you could save, you get your £695 back."
+AUDIT_CREDIT = "Buy a build within 90 days and the £695 comes off its price."
+
 TERMS = [
     "Prices exclude VAT where applicable.",
     "Projects: 50% to start, 50% when it goes live.",
