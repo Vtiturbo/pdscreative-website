@@ -192,7 +192,7 @@ def dashboard():
 <section class="dash-sec" aria-labelledby="dash-h">
   <div class="wrap">
     <div class="head" style="margin-bottom:22px"><span class="eyebrow">Your results</span><h2 id="dash-h">Every finding, in one dashboard</h2><p class="lede">All five parts of the audit come back as one clear dashboard, not a 60-page PDF. Here's what yours looks like.</p></div>
-    <div class="dash" role="img" aria-label="Example AI Growth Audit dashboard showing an AI visibility score, Google Maps ranking grid, customer questions, website health and a competitor comparison">
+    <div class="dash" role="img" aria-label="Example AI Growth Audit dashboard showing a summary, an AI visibility score, a competitor comparison, Google rankings, backlinks and a 90-day plan">
       <div class="d-side"><span class="d-logo">{LOGO}</span>{side}</div>
       <div class="d-main">
         <div class="d-top"><h3>Audit dashboard</h3><span class="d-search">{I['search']}Search your audit</span><span class="d-av">YB</span></div>
@@ -219,23 +219,8 @@ def dashboard():
           {kpi("Search Console clicks", "last 90 days", "1,240", "38,900 impressions", "+12%")}
           {kpi("Google profile", "completeness", "71%", "no replies to 9 reviews", "Fix", "amb")}
           {kpi("Sites linking to you", "backlinks", "6", "Competitor A: 48", "−42", "red", "red")}
-          {kpi("AI crawlers", "allowed to read your site", "3 / 4", "1 blocked", "Fix", "amb")}
+          {kpi("Your 90-day plan", "ranked by payback", "6 steps", "first: fix 4 critical issues", "Ready")}
         </div>
-        <div class="d-row">
-          <div class="d-card d-grid"><h4>Google Maps grid <small>“dentist” · 25 points</small></h4>{mapgrid()}
-            <div class="d-legend"><span><i style="background:#9DB1FF"></i>Top 3</span><span><i style="background:#F2B36B"></i>4–10</span><span><i style="background:#FF8F7E"></i>11+</span></div></div>
-          <div class="d-card"><h4>Customer questions <small>Do you answer?</small></h4><div class="d-q">{qhtml}</div></div>
-          <div class="d-card wide"><h4>Website health <small>117 checks</small></h4>
-            <div class="d-hl"><strong>72</strong><span>site health score, out of 100</span></div>
-            <div class="d-bar"><span>Critical</span><div><i style="width:15%;background:#FF8F7E"></i></div><b>4</b></div>
-            <div class="d-bar"><span>Warnings</span><div><i style="width:56%;background:var(--warn)"></i></div><b>15</b></div>
-            <div class="d-bar"><span>Notices</span><div><i style="width:30%;background:var(--mint)"></i></div><b>8</b></div>
-            <div class="d-speed"><div><b>54</b>Speed, mobile</div><div><b>88</b>Speed, desktop</div></div></div>
-        </div>
-        <div class="d-card"><h4>Your 90-day plan <small>ranked by payback</small></h4><div class="d-plan">
-          <div><b>Weeks 1–2</b><ul><li>Let the blocked AI crawler in</li><li>Fix the 4 critical website issues</li></ul></div>
-          <div><b>Weeks 3–6</b><ul><li>Answer the 11 missing questions</li><li>Complete your Google profile and reply to reviews</li></ul></div>
-          <div><b>Weeks 7–12</b><ul><li>Get listed on 8 sites from the backlink gap</li><li>Pages for the 3 easy-win phrases</li></ul></div></div></div>
       </div>
     </div>
     <p class="src dash-cap">Example data for an imaginary dental practice. Your dashboard shows your own business, your town and your real competitors.</p>
