@@ -13,8 +13,11 @@ def price(v, unit=""):
 
 
 def uk(v):
-    note = f"<small>{e(v['uk_note'])}</small>" if v.get("uk_note") else ""
-    return f"{P.uk_range(v)}{note}<small>{e(P.SRC[v['uk'][2]][0])}</small>"
+    # Kept short so each page fits: the full notes are on the website's pricing page.
+    rng = e(v["uk_short"]) if v.get("uk_short") else P.uk_range(v)
+    names = [name for name, _ in P.uk_links(v)]
+    who = ", ".join(names) if len(names) <= 2 else f"{len(names)} UK agencies"
+    return f"{rng}<small>{e(who)}</small>"
 
 
 def table(group):
@@ -48,7 +51,7 @@ care_head = "".join(f"<th class='{'lw' if c.get('popular') else ''}'>{e(c['name'
 care_body = "".join("<tr><th>" + e(r) + "</th>" + "".join(f"<td class='{'hotc' if list(P.CARE.values())[j].get('popular') else ''}'>{e(v)}</td>" for j, v in enumerate(vals)) + "</tr>" for r, vals in P.CARE_ROWS)
 c0 = next(iter(P.CARE.values()))
 terms = "".join(f"<li>{e(t)}</li>" for t in P.TERMS)
-used = sorted({v["uk"][2] for _, _, v in P.all_items()} | {c0["uk"][2]})
+used = P.uk_sources_used()
 sources = "".join(f"<li><b>{e(P.SRC[s][0])}</b> {e(P.SRC[s][1])}</li>" for s in used)
 
 fonts = "".join(
@@ -127,7 +130,7 @@ h3{{font:600 11pt 'Instrument Sans';margin:0 0 2.5mm;color:#0E1015}}
   <div class="top"><div class="brand">{LOGO}PDS Creative</div><span class="ed">Pricing &amp; packages · {e(P.EDITION)}</span></div>
   <div class="hero">
     <h1>Put AI to work in your business. <span>Get your hours back.</span></h1>
-    <p>We find the repetitive work eating your week, then hand it to AI: automated workflows, AI assistants and chatbots that work with the tools you already use. Fixed prices, below typical UK agency prices.</p>
+    <p>We find the repetitive work eating your week, then hand it to AI: automated workflows, AI assistants and chatbots that work with the tools you already use. Fixed, published prices, shown next to what UK agencies charge.</p>
     <div class="tiles">
       <div><span>Start here</span><b>Free</b><span>30-minute AI check</span></div>
       <div><span>AI Growth Audit</span><b>from {gbp(lo(P.AUDIT))}</b><span>Written plan with costs</span></div>
@@ -157,7 +160,7 @@ h3{{font:600 11pt 'Instrument Sans';margin:0 0 2.5mm;color:#0E1015}}
   <div class="top"><div class="brand">{LOGO}PDS Creative</div><span class="ed">Care plans &amp; terms</span></div>
   <span class="eb">Step 4</span><h2>Care plans</h2><p class="sub">We watch over everything we build, fix problems fast and keep adding automations as you grow.</p>
   <table><thead><tr><th>Monthly</th>{care_head}</tr></thead><tbody>{care_body}</tbody></table>
-  <p class="note">Typical UK support retainers: £{c0['uk'][0]:,}–£{c0['uk'][1]:,} a month ({e(P.SRC[c0['uk'][2]][0])}). 3-month minimum, then 30 days' notice.</p>
+  <p class="note">UK agencies' support plans start at £{c0['uk'][0]:,}–£{c0['uk'][1]:,} a month ({e(', '.join(n for n, _ in P.uk_links(c0)))}). 3-month minimum, then 30 days' notice.</p>
   <span class="eb">How it works</span><h2>From first call to AI that pays for itself</h2><p class="sub">The same clear steps for every client.</p>
   <div class="how">
     <div><i>01</i><b>Free AI check</b>A 30-minute call and three quick wins, whether you work with us or not.</div>
