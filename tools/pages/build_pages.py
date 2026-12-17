@@ -84,7 +84,7 @@ def page(slug, title, desc, body, faqs, schema_extra=None):
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <ul class="nav-links" id="links">
       <li><a href="/ai-growth-audit"{' aria-current="page"' if slug == 'ai-growth-audit.html' else ''}>AI Growth Audit</a></li>
-      <li><a href="/#services">Services</a></li>
+      <li><a href="/what-we-can-build">What we can build</a></li>
       <li><a href="/pricing">Pricing</a></li>
       <li><a href="/ai-automation-cost-uk"{' aria-current="page"' if slug == 'ai-automation-cost-uk.html' else ''}>Cost guide</a></li>
       <li><a href="/client-login">Client login</a></li>
