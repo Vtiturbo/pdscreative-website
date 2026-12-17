@@ -30,6 +30,7 @@ CSS = """
 .ticks li b{color:var(--fg)}
 .ticks svg{flex:none;width:20px;height:20px;color:var(--mint);margin-top:3px}
 .num{counter-reset:n;display:grid;gap:18px}
+.num .panel h3{margin-bottom:12px}
 .num .panel{counter-increment:n;position:relative;padding-left:64px}
 .num .panel::before{content:counter(n);position:absolute;left:20px;top:22px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--mint-soft);color:var(--mint);font:600 .9rem var(--f-mono)}
 .num h3{margin-bottom:6px}
@@ -150,21 +151,42 @@ audit_body = f"""
 </section>
 <section class="sec">
   <div class="wrap">
-    <div class="head"><span class="eyebrow">What we check</span><h2>Three parts, one plan</h2></div>
+    <div class="head"><span class="eyebrow">What we check</span><h2>Everything the audit checks, in five parts</h2><p class="lede">We use professional SEO and AI search data tools, and a person checks every finding before it goes in your report.</p></div>
     <div class="num">
-      <div class="panel"><h3>Found: do Google and AI recommend you?</h3><p>We ask ChatGPT, Gemini, Perplexity and Google's AI Overviews the questions your customers ask, and record who they name and how they describe you. We also check your Google Business Profile, reviews and the information AI tools read about you.</p></div>
-      <div class="panel"><h3>Asked: what customers want to know</h3><p>We find the questions people ask most about your kind of business on Google and AI tools, with how often they're searched, then check whether your website and Google profile answer them. AI tools quote the businesses that do.</p></div>
-      <div class="panel"><h3>Compared: why competitors get picked</h3><p>We put you side by side with the businesses that get recommended instead: reviews, Google profile, the questions they answer, their service pages and their backlinks, meaning the other websites that link to them. AI tools trust businesses that other sites mention, so you get a list of the sites that link to your competitors and not to you.</p></div>
+      <div class="panel"><h3>Found in AI search: do AI tools recommend you?</h3>
+        {ticks(["We ask ChatGPT, Gemini, Claude, Perplexity and Google's AI Overviews the questions your customers ask, and record whether you're named, in what position and how you're described",
+                "Every website each AI answer quotes, in ranked order, so you know which sources AI tools trust in your area",
+                "The prompts people actually type into AI tools about your kind of business",
+                "Whether AI tools' crawlers (ChatGPT, Claude, Perplexity and Google's AI) are allowed to read your website"])}</div>
+      <div class="panel"><h3>Found on Google: where you show up today</h3>
+        {ticks(["The search phrases that bring in customers, with monthly searches, how hard each is to rank for and the Google results behind each one",
+                "Where you rank for each phrase today, on mobile and desktop, in your own town",
+                "Where you appear on Google Maps across your area, point by point on a map grid",
+                "Your Google Business Profile: categories, completeness, photos, reviews and your replies",
+                "With your read-only permission, your Google Search Console: clicks, impressions, the searches that show you and the pages Google has indexed"])}</div>
+      <div class="panel"><h3>Asked: what customers want to know</h3>
+        {ticks(["The questions people ask most about your kind of business on Google and AI tools, with how often each is searched",
+                "Whether your website and Google profile answer each one. AI tools quote the businesses that do."])}</div>
+      <div class="panel"><h3>Website health: can Google and AI read your site?</h3>
+        {ticks(["Over 100 technical checks, each issue sorted by how serious it is: broken links, missing or duplicate page titles and descriptions, redirect chains, canonical tags, pages Google can't index and structured data",
+                "Page speed and experience on mobile and desktop, measured with Google Lighthouse",
+                "A site health score, so you can see it rise once the fixes are done"])}</div>
+      <div class="panel"><h3>Compared: why competitors get picked</h3>
+        {ticks(["Up to three competitors side by side: reviews, Google profile, the questions they answer and their service pages",
+                "Their estimated search traffic, the phrases they rank for that you don't, and their best-performing pages",
+                "Their backlinks, meaning the websites that link to them, and which of those sites don't link to you",
+                "Your own backlinks: who links to you, links won or lost, and any spammy links worth removing"])}</div>
     </div>
   </div>
 </section>
 <section class="sec">
   <div class="wrap grid2" style="align-items:start">
     <div><div class="head"><span class="eyebrow">What you get</span><h2>A plan you can act on</h2></div>
-    {ticks(["<b>AI visibility scorecard:</b> you against three local competitors in ChatGPT, Gemini, Perplexity and Google",
-            "<b>Question map:</b> the questions customers ask most, and which ones you answer",
-            "<b>Competitor comparison:</b> reviews, Google profile, pages and backlinks, side by side",
-            "<b>Backlink gap list:</b> websites that link to your competitors but not to you, so you know where to get mentioned",
+    {ticks(["<b>AI visibility scorecard:</b> you against your competitors in each AI tool",
+            "<b>Google ranking snapshot:</b> your positions today, including the map grid",
+            "<b>Question map:</b> which customer questions you answer and which you don't",
+            "<b>Website health report:</b> every technical issue, most serious first",
+            "<b>Competitor comparison and backlink gap list:</b> where they beat you, and the sites to get mentioned on",
             "<b>90-day plan</b> with fixed prices for each step, whether you build it with us or not",
             "<b>A walkthrough call</b> to go through it together"])}</div>
     <div class="panel"><h3 style="margin-bottom:10px">Price</h3>
@@ -177,7 +199,7 @@ audit_body = f"""
 audit_faqs = [
     ("What is an AI visibility audit?", "An AI visibility audit checks whether AI tools such as ChatGPT, Gemini, Perplexity and Google's AI Overviews mention or recommend your business when people ask for what you sell, how they describe you, and which competitors they name instead. It then sets out what to fix."),
     ("How is this different from a marketing audit?", "A typical marketing audit looks at your website and adverts. The AI Growth Audit looks at what you can't see for yourself: whether AI tools like ChatGPT recommend you, the questions customers ask about your kind of business, and how you compare with the competitors those tools name instead."),
-    ("Do you need access to our systems?", "Not for the audit. We work from interviews, your public presence and screenshots you share. Access is only needed later if you choose to build the automations."),
+    ("Do you need access to our systems?", "Mostly no. Nearly everything comes from public data about you and your competitors. The one exception is optional: read-only access to your Google Search Console, so we can see the searches that already show your site. We never need passwords."),
     ("How long does it take?", f"About a week for businesses with up to 10 staff and about two weeks for 11 to 50 staff."),
 ]
 audit_service = {"@context": "https://schema.org", "@type": "Service", "name": "AI Growth Audit", "serviceType": "AI visibility and local search audit",
