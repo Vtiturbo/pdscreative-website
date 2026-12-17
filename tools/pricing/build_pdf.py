@@ -1,259 +1,178 @@
-"""Builds PDS-Pricing-and-Packages.pdf (via HTML) from prices.py. Run: python3 build_pdf.py && node render.js"""
+"""Writes pricelist.html (3 A4 pages) from prices.py. Then run `node render.js` to make ../../Loopwise-Pricing.pdf."""
 import html, pathlib
 import prices as P
 
+HERE = pathlib.Path(__file__).resolve().parent
 e = html.escape
-FONT = "node_modules/@fontsource"
 gbp = lambda v: f"£{v:,}"
-pct = lambda price, london: round((1 - price / london) * 100)
+FONT = "node_modules/@fontsource"
 
-TICK = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#9DB1FF" stroke-width="3"><path d="M5 12l4 4 10-10"/></svg>'
-LOGO = '<svg width="22" height="22" viewBox="0 0 32 32" fill="none" stroke-linecap="round"><path stroke="#9DB1FF" stroke-width="2.4" d="M2.5 9V5.5a3 3 0 0 1 3-3H9M23 2.5h3.5a3 3 0 0 1 3 3V9M29.5 23v3.5a3 3 0 0 1-3 3H23M9 29.5H5.5a3 3 0 0 1-3-3V23"/><path stroke="#EEF0F5" stroke-width="2.8" stroke-linejoin="round" d="M11.5 23.5v-15h5.2a4.6 4.6 0 0 1 0 9.2h-5.2"/><circle cx="21.6" cy="22" r="2" fill="#9DB1FF"/></svg>'
 
-pages = []
-def top():
-    return f'<div class="top"><span class="brand">{LOGO}PDS <b>Creative</b></span><span class="tag">Pricing &amp; packages · {P.EDITION}</span></div>'
-def foot():
-    n = len(pages) + 1
-    return f'<div class="foot"><span>PDS Creative · pdscreative.com · pedro.de.sousa@hotmail.co.uk · 07356 203744</span><span>Prices exclude VAT where applicable · {n}</span></div>'
-def ul(items):
-    return "<ul>" + "".join(f"<li>{TICK}<span>{e(i)}</span></li>" for i in items) + "</ul>"
-def page(body, cls=""):
-    pages.append(f'<section class="page {cls}">{top()}{body}{foot()}</section>')
-def below(v):
-    if pct(v["price"], v["london"]) < 10:
-        return '<span class="vs" style="color:transparent">.</span>'
-    return f'<span class="vs">London typical {gbp(v["london"])} · {pct(v["price"], v["london"])}% less</span>'
+def price(v, unit=""):
+    return f"{'From ' if v.get('from') else ''}{gbp(v['price'])}{unit}"
 
-lo_pkg = min(p["price"] for p in P.PACKAGES.values())
-lo_site = min(s["price"] for s in P.SITES.values())
-lo_care = min(c["price"] for c in P.CARE.values())
 
-# 1. Cover
-page(f'''
-<div class="cover-body">
-  <div class="eyebrow">WEBSITES · VIDEO · PHOTOGRAPHY · BRANDING · SOCIAL MEDIA · ADVERTS</div>
-  <h1>We create the brand.<br><span class="hl">You're ready in 5 days.</span></h1>
-  <p class="lede">Got an idea? PDS Creative builds everything your business needs to look the part: your logo and brand, a custom-coded website, photography, video, a new social media look and adverts that sell. One studio, one point of contact, one consistent look.</p>
-  <div class="pill"><span class="dot"></span>Most services priced well below typical London studio rates, with no compromise on quality</div>
-</div>
-<div class="tiles">
-  <div class="tile"><span>Complete brand packages</span><b>from {gbp(lo_pkg)}</b><em>Brand, website, photos and social</em></div>
-  <div class="tile"><span>Custom-coded websites</span><b>from {gbp(lo_site)}</b><em>One-off price, live in 5 days</em></div>
-  <div class="tile"><span>Monthly care plans</span><b>from {gbp(lo_care)}/mo</b><em>Hosting, security and updates</em></div>
-</div>''', "cover")
+def uk(v):
+    note = f"<small>{e(v['uk_note'])}</small>" if v.get("uk_note") else ""
+    return f"{P.uk_range(v)}{note}<small>{e(P.SRC[v['uk'][2]][0])}</small>"
 
-# 2. Why PDS, how we price, how it works
-compare = [P.PACKAGES["launch"] | {"london": P.london_of_package(P.PACKAGES["launch"])}, P.BRAND["kit"], P.SITES["signature"], P.SOCIAL["makeover"], P.VIDEO["film"], P.SUBS["monthly"], P.CARE["growth"]]
-rows = "".join(f"<tr><td><b>{e(v['name'])}</b></td><td class='r muted'>{gbp(v['london'])}{'/mo' if (v in P.CARE.values() or v in P.SUBS.values()) else ''}</td><td class='r now'>{gbp(v['price'])}{'/mo' if (v in P.CARE.values() or v in P.SUBS.values()) else ''}</td><td class='r ok'>{pct(v['price'], v['london'])}% less</td></tr>" for v in compare)
-page(f'''
-<div class="eyebrow">WHY PDS CREATIVE</div>
-<h2>Everything your brand needs, made by one studio</h2>
-<p class="lede sm">Most new businesses juggle a designer, a web developer, a photographer, a videographer and a social media agency. With PDS Creative it's all done in one place, by people who talk to each other, so everything looks like it belongs together.</p>
-<div class="why">
-  <div><b>See it before you pay</b><p>We design a free demo of your website first, so you know exactly what you're getting.</p></div>
-  <div><b>Ready in 5 days</b><p>Brand, website, photos and social look delivered together, with your business ready to launch.</p></div>
-  <div><b>Never a template</b><p>Every logo, website and video is made from scratch for your business. Websites are hand-coded and built for SEO and AI search.</p></div>
-</div>
-<div class="eyebrow" style="margin-top:9mm">HOW WE PRICE</div>
-<h3 class="h3big">Affordable, without cutting corners</h3>
-<p class="lede sm">We believe great design shouldn't be out of reach for a new business. We check what London studios typically charge and keep most of our prices well below the average, while delivering the same standard of work.</p>
-<table><thead><tr><th>Service</th><th class="r">Typical London</th><th class="r">PDS Creative</th><th class="r">Saving</th></tr></thead><tbody>{rows}</tbody></table>
-<p class="fine">Typical London prices are mid-range figures based on published 2026 UK price guides for agencies and freelancers, where London sits at the top of the UK range. Checked {P.EDITION}.</p>
-<div class="eyebrow" style="margin-top:8mm">HOW IT WORKS</div>
-<div class="how">
-  <div><i>1</i><b>Free demo</b><span>Tell us your idea. We design a demo of your website, free.</span></div>
-  <div><i>2</i><b>Kick-off</b><span>Love it? Pay 50% to book and send us what you have.</span></div>
-  <div><i>3</i><b>Days 1–2</b><span>Brand, logo and page designs, shared for your feedback.</span></div>
-  <div><i>4</i><b>Days 3–4</b><span>Shoot, build, social look and adverts, then your revisions.</span></div>
-  <div><i>5</i><b>Day 5</b><span>You launch. The remaining 50% is due on launch day.</span></div>
-</div>''')
 
-# 3. Packages
-cards = ""
-for k, p in P.PACKAGES.items():
-    lon, sep = P.london_of_package(p), P.separate_of_package(p)
-    pre = "from " if p.get("from") else ""
-    cards += f'''<div class="card{' pop' if p.get('popular') else ''}">{'<span class="badge">MOST POPULAR</span>' if p.get('popular') else ''}
-      <h3>{e(p['name'])}</h3><p class="desc">{e(p['best'])}</p>
-      <div class="now big">{pre}{gbp(p['price'])}</div>
-      <div class="save">{e(p['days'])}</div>{ul(p['lines'])}
-      <div class="cmp"><span>Booked separately</span><b>{gbp(sep)}</b></div>
-      <div class="cmp"><span>Typical London cost</span><b>{gbp(lon)}</b></div>
-      <div class="cmp ok"><span>You save</span><b>{gbp(sep - p['price'])} on our own prices</b></div></div>'''
-page(f'''
-<div class="eyebrow">COMPLETE PACKAGES</div>
-<h2>Your whole brand, ready to launch</h2>
-<p class="lede sm">Have an idea and need everything? Our packages bring your brand, website, photography, video, social media and adverts together for one price, for less than booking each service on its own.</p>
-<div class="cards c3">{cards}</div>
-<div class="note"><b>Every package includes:</b> a free website demo before you pay, your first month of website care free, and one point of contact from first idea to launch day. The 5-day clock starts once we have everything we need from you.</div>''')
+def table(group):
+    rows = ""
+    for v in group.values():
+        name = e(v["name"]) + (f"<small>{e(v['size'])}</small>" if v.get("size") else "") + ('<span class="pop">Popular</span>' if v.get("popular") else "")
+        rows += f"<tr><th>{name}</th><td>{e(v['desc'])}</td><td class='t'>{e(v['days'].replace('Live in ', ''))}</td><td class='uk'>{uk(v)}</td><td class='lw'>{price(v)}</td></tr>"
+    return (f"<table><colgroup><col style='width:21%'><col><col style='width:13%'><col style='width:17%'><col style='width:13%'></colgroup>"
+            f"<thead><tr><th>Service</th><th>What you get</th><th>Live in</th><th>Typical UK</th><th class='lw'>Loopwise</th></tr></thead><tbody>{rows}</tbody></table>")
 
-# 4. Branding, social and adverts
-def lon_cell(v):
-    return f"{gbp(v['london'])}{v.get('unit','')}" if pct(v['price'], v['london']) >= 10 else "—"
-def tbl(items, unit=""):
-    return "".join(f"<tr><td><b>{e(v['name'])}</b><br><span class='muted'>{e(v['desc'])}</span></td><td class='r muted'>{lon_cell(v)}</td><td class='r now'>{gbp(v['price'])}{v.get('unit','')}</td></tr>" for v in items)
-def tbl_media(items):
-    return "".join(f"<tr><td><b>{e(v['name'])}</b><br><span class='muted'>{e(v['desc'])}</span></td><td class='r muted'>{lon_cell(v)}</td><td class='r now'>{gbp(v['price'])}{v.get('unit','')}</td><td class='r now ok'>{gbp(v['w']) if 'w' in v else '—'}</td></tr>" for v in items)
-page(f'''
-<div class="eyebrow">BRANDING</div>
-<h2>A brand people remember</h2>
-<p class="lede sm">Your logo, colours and fonts, designed from scratch and delivered as a ready-to-use kit, so your website, social media, signage and business cards all look like one brand.</p>
-<table><thead><tr><th>Service</th><th class="r">Typical London</th><th class="r">PDS Creative</th></tr></thead><tbody>{tbl(P.BRAND.values())}</tbody></table>
-<div class="eyebrow" style="margin-top:9mm">SOCIAL MEDIA &amp; ADVERTS</div>
-<h2>A new look online, and adverts that sell</h2>
-<p class="lede sm">We give your social media a fresh, consistent look and create adverts ready for Instagram, Facebook, TikTok and Google. You stay in control of your ad budget; we make the ads that make it work.</p>
-<table><thead><tr><th>Service</th><th class="r">Typical London</th><th class="r">PDS Creative</th></tr></thead><tbody>{tbl(P.SOCIAL.values())}</tbody></table>''')
 
-# 5. Websites
-cards = ""
-for k, s in P.SITES.items():
-    pre = "from " if s.get("from") else ""
-    cards += f'''<div class="card{' pop' if s.get('popular') else ''}">{'<span class="badge">MOST POPULAR</span>' if s.get('popular') else ''}
-      <h3>{e(s['name'])}</h3><p class="desc">{e(s['best'])}</p>
-      <div class="now big">{pre}{gbp(s['price'])}</div><div class="save">Live in {e(s['days'])}</div>{ul(s['feats'])}{below(s)}</div>'''
-ext = "".join(f"<tr><td>{e(v['name'])}</td><td class='r now'>{gbp(v['price'])}</td></tr>" for v in P.EXTRAS.values())
-page(f'''
-<div class="eyebrow">WEBSITES</div>
-<h2>Custom-coded, never a template</h2>
-<p class="lede sm">Every website is designed and hand-coded from scratch around your business, fast on every phone and built for SEO and AI search. One-off price: 50% to book, 50% on launch day.</p>
-<div class="cards c3">{cards}</div>
-<h4>Website extras</h4>
-<table><thead><tr><th>Extra</th><th class="r">Price</th></tr></thead><tbody>{ext}</tbody></table>
-<div class="note"><b>Our 5-day promise:</b> if your Launch or Signature site isn't live within 5 working days of receiving everything we need, your first month of care is free.</div>''')
+LOGO = """<svg viewBox="0 0 32 32" width="34" height="34"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3EE6C1"/><stop offset="1" stop-color="#7A93FF"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="#131B2E"/><path d="M10.5 11a5 5 0 1 0 0 10c3 0 4-2.5 5.5-5s2.5-5 5.5-5a5 5 0 1 1 0 10c-3 0-4-2.5-5.5-5s-2.5-5-5.5-5z" fill="none" stroke="url(#lg)" stroke-width="2.6" stroke-linecap="round"/></svg>"""
 
-# 6. Photo and video
-page(f'''
-<div class="eyebrow">PHOTOGRAPHY</div>
-<h2>Real photos of your real business</h2>
-<p class="lede sm">Stock photos make every business look the same. We photograph your team, premises, products and work, and every image is licensed for your website, social media and adverts.</p>
-<table><thead><tr><th>Shoot</th><th class="r">Typical London</th><th class="r">PDS Creative</th><th class="r">With a new website</th></tr></thead><tbody>{tbl_media(P.PHOTO.values())}</tbody></table>
-<div class="eyebrow" style="margin-top:9mm">VIDEO</div>
-<h2>Video that makes people stop scrolling</h2>
-<p class="lede sm">From a homepage brand film to short vertical videos for Reels and TikTok, filmed and edited by the same team that designs your brand.</p>
-<table><thead><tr><th>Video</th><th class="r">Typical London</th><th class="r">PDS Creative</th><th class="r">With a new website</th></tr></thead><tbody>{tbl_media(P.VIDEO.values())}</tbody></table>''')
 
-# 7. Care plans
-cards = ""
-for k, c in P.CARE.items():
-    cards += f'''<div class="card{' pop' if c.get('popular') else ''}">{'<span class="badge">MOST POPULAR</span>' if c.get('popular') else ''}
-      <h3>{e(c['name'])}</h3><div class="now">{gbp(c['price'])}<small>/mo</small></div><p class="desc">{e(c['best'])}</p>{below(c)}</div>'''
-heads = "".join(f"<th>{e(c['name'])}</th>" for c in P.CARE.values())
-crow = "".join(f"<tr><td><b>{e(r)}</b></td>" + "".join(f"<td>{e(x)}</td>" for x in vals) + "</tr>" for r, vals in P.CARE_ROWS)
-page(f'''
-<div class="eyebrow">MONTHLY CARE PLANS</div>
-<h2>We look after your site, so you don't have to</h2>
-<p class="lede sm">Every plan includes hosting, security and backups. Your first month is free with any new website. 3-month minimum, then month to month.</p>
-<div class="cards c4">{cards}</div>
-<h4>Compare the plans</h4>
-<table><thead><tr><th></th>{heads}</tr></thead><tbody>{crow}</tbody></table>
-<p class="fine">Essential suits most Launch sites, Growth suits Signature and Partner suits Flagship. Move up or down a plan with a month's notice. Work beyond your included hours is £85/hour or £550/day.</p>''')
+def foot(n):
+    return f"<div class='foot'><span>Loopwise · AI automation for UK businesses</span><span>{P.EMAIL} · {P.SITE}</span><span>Page {n} of 3</span></div>"
 
-# 8. Subscriptions, bundles, small print
-cards = ""
-for k, s in P.SUBS.items():
-    cards += f'''<div class="card{' pop' if s.get('popular') else ''}">{'<span class="badge">MOST POPULAR</span>' if s.get('popular') else ''}
-      <h3>{e(s['name'])}</h3><div class="now">{gbp(s['price'])}<small>/mo</small></div>{ul(s['feats'])}{below(s)}</div>'''
-brows = ""
-for b in P.BUNDLES:
-    c, s = P.CARE[b["care"]], P.SUBS[b["sub"]]
-    sep = c["price"] + s["price"]
-    brows += f"<tr><td><b>{e(b['name'])}</b></td><td class='muted'>{e(c['name'])} care + {e(s['name'])} content</td><td class='r muted'>{gbp(sep)}/mo</td><td class='r now'>{gbp(b['price'])}/mo</td><td class='r ok'>{gbp(sep - b['price'])}/mo</td></tr>"
-page(f'''
-<div class="eyebrow">CONTENT SUBSCRIPTIONS · 6-MONTH MINIMUM</div>
-<h2>Fresh photos and video, every month</h2>
-<p class="lede sm">Regular shoots so your website and social media always look current, for less than booking shoots one at a time. Shoots in London and Hertfordshire, travel included.</p>
-<div class="cards c3">{cards}</div>
-<h4>All-in bundles</h4>
-<table><thead><tr><th>Bundle</th><th>Includes</th><th class="r">Separately</th><th class="r">Bundle</th><th class="r">You save</th></tr></thead><tbody>{brows}</tbody></table>
-<div class="eyebrow" style="margin-top:8mm">GOOD TO KNOW</div>
-<div class="print">
-  <p><b>Payment:</b> one-off work is 50% to book and 50% on launch day. Monthly plans are paid by Direct Debit.</p>
-  <p><b>Timeline:</b> the 5-day clock starts once we have your content, logins and any existing branding.</p>
-  <p><b>Revisions:</b> 2 rounds included (3 on Flagship and Complete Brand). Further changes are billed hourly.</p>
-  <p><b>Your files:</b> logos, brand files, photos and videos are yours to use once paid in full.</p>
-  <p><b>Minimums:</b> care plans 3 months, content subscriptions 6 months, then month to month.</p>
-  <p><b>Refer a friend:</b> get a free month of your care plan when a business you recommend signs up.</p>
-</div>
-<div class="cta"><b>Got an idea? Let's build your brand.</b><span>Ask for your free website demo or book a free 15-minute call at pdscreative.com/book-a-call.html · pedro.de.sousa@hotmail.co.uk · 07356 203744</span></div>''')
+
+lo = lambda g: min(v["price"] for v in g.values())
+pk = ""
+for p in P.PACKAGES.values():
+    sep = P.separate_of_package(p)
+    lines = "".join(f"<li>{e(l)}</li>" for l in p["lines"])
+    pk += f"""<div class="pk{' hot' if p.get('popular') else ''}">{'<span class="pop">Most popular</span>' if p.get('popular') else ''}
+      <b class="n">{e(p['name'])}</b><span class="best">{e(p['best'])}</span>
+      <b class="pr">{price(p)}</b><span class="best">{e(p['days'])}</span><ul>{lines}</ul>
+      <div class="row"><span>Booked separately</span><b>{gbp(sep)}</b></div>
+      <div class="row ok"><span>You save</span><b>{gbp(sep - p['price'])}</b></div></div>"""
+
+care_head = "".join(f"<th class='{'lw' if c.get('popular') else ''}'>{e(c['name'])}<small>{gbp(c['price'])}/month</small></th>" for c in P.CARE.values())
+care_body = "".join("<tr><th>" + e(r) + "</th>" + "".join(f"<td class='{'hotc' if list(P.CARE.values())[j].get('popular') else ''}'>{e(v)}</td>" for j, v in enumerate(vals)) + "</tr>" for r, vals in P.CARE_ROWS)
+c0 = next(iter(P.CARE.values()))
+terms = "".join(f"<li>{e(t)}</li>" for t in P.TERMS)
+used = sorted({v["uk"][2] for _, _, v in P.all_items()} | {c0["uk"][2]})
+sources = "".join(f"<li><b>{e(P.SRC[s][0])}</b> {e(P.SRC[s][1])}</li>" for s in used)
 
 fonts = "".join(
     f"@font-face{{font-family:'{fam}';font-weight:{w};src:url('{FONT}/{pkg}/files/{pkg}-latin-{w}-normal.woff2') format('woff2')}}"
-    for fam, pkg, ws in [("Instrument Sans", "instrument-sans", (500, 600, 700)), ("Hanken Grotesk", "hanken-grotesk", (400, 500, 600)), ("JetBrains Mono", "jetbrains-mono", (400, 500))]
+    for fam, pkg, ws in [("Instrument Sans", "instrument-sans", [500, 600, 700]), ("Hanken Grotesk", "hanken-grotesk", [400, 500, 600]), ("JetBrains Mono", "jetbrains-mono", [400, 500])]
     for w in ws)
-CSS = fonts + """
-@page{size:A4;margin:0}
-*{box-sizing:border-box}
-html,body{margin:0;background:#0E1015;color:#EEF0F5;font-family:'Hanken Grotesk',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.page{width:210mm;height:297mm;padding:13mm 14mm 14mm;position:relative;overflow:hidden;page-break-after:always;background:#0E1015}
-.page:last-child{page-break-after:auto}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:9mm}
-.brand{display:flex;align-items:center;gap:8px;font:600 13px 'Instrument Sans'}
-.brand b{font-weight:500;color:#9CA2B2}
-.tag{font:500 8px 'JetBrains Mono';letter-spacing:.08em;color:#9CA2B2}
-.eyebrow{font:500 8.5px 'JetBrains Mono';letter-spacing:.14em;color:#9DB1FF;margin-bottom:3mm;display:flex;align-items:center;gap:8px}
-.eyebrow:before{content:"";width:14px;height:1px;background:#9DB1FF}
-h1{font:600 50px/1.02 'Instrument Sans';letter-spacing:-.035em;margin:0 0 7mm}
-h1 .hl{color:#9DB1FF}
-h2{font:600 23px/1.12 'Instrument Sans';letter-spacing:-.025em;margin:0 0 2.5mm}
-h3{font:600 15px 'Instrument Sans';margin:0 0 1.5mm}
-.h3big{font-size:18px;margin-bottom:2mm}
-h4{font:600 12px 'Instrument Sans';margin:6mm 0 2.5mm}
-.lede{color:#9CA2B2;font-size:13px;line-height:1.55;max-width:160mm;margin:0 0 7mm}
-.lede.sm{font-size:10.5px;margin-bottom:5mm}
-.muted{color:#8A90A2;font-weight:400}
-.cover{background:radial-gradient(70% 45% at 85% 0%,rgba(157,177,255,.20),transparent 70%),radial-gradient(55% 40% at 0% 100%,rgba(232,176,122,.10),transparent 70%),#0E1015}
-.cover-body{margin-top:44mm}
-.pill{display:inline-flex;align-items:center;gap:8px;font-size:10.5px;color:#EEF0F5;border:1px solid rgba(157,177,255,.45);background:rgba(157,177,255,.08);padding:7px 13px;border-radius:99px}
-.dot{width:7px;height:7px;border-radius:50%;background:#7FD3A6}
-.tiles{position:absolute;left:14mm;right:14mm;bottom:24mm;display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
-.tile{border:1px solid rgba(200,206,224,.16);background:#14171E;border-radius:12px;padding:5mm;display:grid;gap:1.5mm}
-.tile span{font-size:9px;color:#9CA2B2}
-.tile b{font:600 19px 'Instrument Sans';letter-spacing:-.02em}
-.tile em{font-style:normal;font-size:9px;color:#666C7C}
-.why{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
-.why div{border-top:1px solid rgba(200,206,224,.16);padding-top:3mm}
-.why b{font:600 12px 'Instrument Sans'}
-.why p{font-size:9.5px;color:#9CA2B2;line-height:1.5;margin:1.5mm 0 0}
-.how{display:grid;grid-template-columns:repeat(5,1fr);gap:3mm}
-.how div{border:1px solid rgba(200,206,224,.14);background:#14171E;border-radius:10px;padding:3.5mm;display:grid;gap:1.5mm;align-content:start}
-.how i{font:500 9px 'JetBrains Mono';font-style:normal;width:20px;height:20px;border-radius:50%;border:1px solid #9DB1FF;color:#9DB1FF;display:grid;place-items:center}
-.how b{font:600 11px 'Instrument Sans'}
-.how span{font-size:8.8px;color:#9CA2B2;line-height:1.45}
-.cards{display:grid;gap:3.5mm}
-.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}
-.card{position:relative;border:1px solid rgba(200,206,224,.14);background:#14171E;border-radius:12px;padding:5mm 4.5mm;display:flex;flex-direction:column}
-.card.pop{border-color:#9DB1FF;box-shadow:0 0 0 1px rgba(157,177,255,.25)}
-.badge{position:absolute;top:-2.4mm;left:4.5mm;font:500 7px 'JetBrains Mono';letter-spacing:.1em;background:#9DB1FF;color:#0E1015;padding:2px 7px;border-radius:99px}
-.now{font:600 22px 'Instrument Sans';letter-spacing:-.03em;color:#EEF0F5}
-.now.big{font-size:25px}
-.now small{font-size:11px;color:#9CA2B2;font-weight:500}
-.save{font:500 7.8px 'JetBrains Mono';color:#9DB1FF;letter-spacing:.06em;margin:1.5mm 0 3mm;text-transform:uppercase}
-.desc{font-size:9.3px;color:#9CA2B2;margin:0 0 3mm;line-height:1.45}
-ul{list-style:none;margin:0 0 3mm;padding:0;display:grid;gap:1.8mm}
-li{display:flex;gap:6px;font-size:9.3px;line-height:1.4;color:#C9CDD8}
-li svg{flex:none;margin-top:1px}
-.vs{margin-top:auto;font-size:8.3px;color:#7FD3A6;padding-top:2mm;border-top:1px solid rgba(200,206,224,.08)}
-.cmp{display:flex;justify-content:space-between;font-size:8.8px;color:#9CA2B2;padding:1.4mm 0;border-top:1px solid rgba(200,206,224,.08)}
-.cmp:first-of-type{margin-top:auto}
-.cmp b{color:#EEF0F5;font-weight:600}
-.cmp.ok b,.ok{color:#7FD3A6}
-table{width:100%;border-collapse:collapse;font-size:9.3px;border:1px solid rgba(200,206,224,.12)}
-th{text-align:left;font:500 7.6px 'JetBrains Mono';letter-spacing:.08em;text-transform:uppercase;color:#9CA2B2;background:#14171E;padding:2.4mm 3mm}
-td{padding:2.3mm 3mm;border-top:1px solid rgba(200,206,224,.08);color:#C9CDD8;vertical-align:top;line-height:1.4}
-td .muted{font-size:8.6px}
-td.r,th.r{text-align:right;white-space:nowrap}
-td.now{font:600 11px 'Instrument Sans'}
-.note{margin-top:5mm;border:1px solid rgba(200,206,224,.14);background:#14171E;border-radius:10px;padding:4mm;font-size:9.5px;color:#C9CDD8;line-height:1.5}
-.fine{font-size:8.3px;color:#8A90A2;margin:3mm 0 0;line-height:1.5}
-.print{display:grid;grid-template-columns:1fr 1fr;gap:2mm 8mm}
-.print p{margin:0;font-size:9.2px;line-height:1.5;color:#9CA2B2}
-.print b{color:#EEF0F5}
-.cta{margin-top:6mm;border:1px solid #9DB1FF;border-radius:14px;padding:5mm 6mm;background:linear-gradient(110deg,rgba(157,177,255,.12),rgba(232,176,122,.05))}
-.cta b{display:block;font:600 16px 'Instrument Sans';margin-bottom:1.5mm}
-.cta span{font-size:10px;color:#C9CDD8}
-.foot{position:absolute;left:14mm;right:14mm;bottom:8mm;display:flex;justify-content:space-between;font-size:7.5px;color:#666C7C;border-top:1px solid rgba(200,206,224,.08);padding-top:2.5mm}
-"""
-doc = f'<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>PDS Creative — Pricing &amp; Packages {P.EDITION}</title><style>{CSS}</style></head><body>{"".join(pages)}</body></html>'
-pathlib.Path("pricelist.html").write_text(doc, encoding="utf-8")
-print(len(pages), "pages")
+
+DOC = f"""<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>Loopwise pricing and packages</title><style>
+{fonts}
+@page{{size:A4;margin:0}}
+*{{box-sizing:border-box}}
+body{{margin:0;font:10pt/1.45 'Hanken Grotesk',sans-serif;color:#1A2236;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.page{{width:210mm;height:297mm;padding:14mm 14mm 0;position:relative;overflow:hidden;page-break-after:always;background:#fff}}
+.page:last-child{{page-break-after:auto}}
+.top{{display:flex;justify-content:space-between;align-items:center;margin-bottom:6mm}}
+.brand{{display:flex;align-items:center;gap:9px;font:600 15pt 'Instrument Sans';letter-spacing:-.02em;color:#0A0F1C}}
+.ed{{font:500 7.5pt 'JetBrains Mono';letter-spacing:.12em;text-transform:uppercase;color:#5F6B82}}
+.hero{{background:#0A0F1C;color:#EAF0FA;border-radius:14px;padding:9mm 10mm;margin-bottom:7mm;background-image:radial-gradient(60% 120% at 100% 0,rgba(62,230,193,.22),transparent 60%)}}
+.hero h1{{font:600 25pt/1.04 'Instrument Sans';letter-spacing:-.03em;margin:0 0 4mm}}
+.hero h1 span{{color:#3EE6C1}}
+.hero p{{margin:0;color:#B6C1D6;max-width:150mm}}
+.tiles{{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin-top:6mm}}
+.tiles div{{border:1px solid rgba(150,180,240,.22);border-radius:10px;padding:3mm 3.5mm}}
+.tiles span{{display:block;font-size:7.5pt;color:#97A3BA}}
+.tiles b{{display:block;font:600 14pt 'Instrument Sans';color:#fff;margin-top:1mm}}
+.tiles div:first-child b{{color:#3EE6C1}}
+h2{{font:600 15pt 'Instrument Sans';letter-spacing:-.02em;margin:0 0 1.5mm;color:#0A0F1C}}
+.sub{{color:#5F6B82;margin:0 0 3mm}}
+.eb{{font:500 7pt 'JetBrains Mono';letter-spacing:.14em;text-transform:uppercase;color:#14A88A;display:block;margin-bottom:1.5mm}}
+.pks{{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}}
+.pk{{border:1px solid #D7DEEA;border-radius:12px;padding:4.5mm;display:flex;flex-direction:column;gap:1mm;position:relative}}
+.pk.hot{{border:1.6px solid #14A88A;background:#F2FCF9}}
+.pk .n{{font:600 12pt 'Instrument Sans'}}
+.pk .best{{color:#5F6B82;font-size:8.5pt}}
+.pk .pr{{font:600 20pt 'Instrument Sans';letter-spacing:-.03em;margin-top:1.5mm}}
+.pk ul{{margin:2mm 0;padding-left:4.5mm;display:grid;gap:.6mm;font-size:9pt}}
+.pk .row{{display:flex;justify-content:space-between;border-top:1px solid #E4E9F2;padding-top:1.5mm;font-size:8.5pt;color:#5F6B82}}
+.pk .row b{{color:#1A2236}}.pk .row.ok b{{color:#0E8E74}}
+.pop{{display:block;font:500 6.5pt 'JetBrains Mono';letter-spacing:.1em;text-transform:uppercase;color:#0E8E74;border:1px solid #14A88A;border-radius:99px;padding:.4mm 2mm;width:max-content;margin-top:1mm}}
+.pk>.pop{{position:absolute;top:4.5mm;right:4.5mm;margin:0}}
+.free{{display:flex;justify-content:space-between;align-items:center;gap:6mm;border:1px solid #14A88A;background:#F2FCF9;border-radius:12px;padding:4.5mm 5.5mm;margin:6mm 0}}
+.free b{{font:600 11.5pt 'Instrument Sans'}}
+.free p{{margin:.5mm 0 0;color:#3D4A63;font-size:9pt}}
+.free .cta{{flex:none;background:#0A0F1C;color:#3EE6C1;border-radius:99px;padding:2.2mm 4.5mm;font-weight:600;font-size:9pt}}
+table{{width:100%;border-collapse:collapse;font-size:8.6pt;margin-bottom:5mm}}
+th,td{{text-align:left;vertical-align:top;padding:2mm 2.5mm;border-bottom:1px solid #E4E9F2}}
+thead th{{font:500 6.8pt 'JetBrains Mono';letter-spacing:.1em;text-transform:uppercase;color:#5F6B82;background:#F4F6FA;border-bottom:0}}
+thead th:first-child{{border-radius:6px 0 0 6px}}thead th:last-child{{border-radius:0 6px 6px 0}}
+tbody th{{font-weight:600;font-size:9pt}}
+th small,td small{{display:block;color:#5F6B82;font-weight:400;font-size:7.6pt}}
+td.t{{color:#3D4A63}}
+td.uk{{color:#5F6B82}}
+td.lw,th.lw{{color:#0E8E74;font-weight:700}}
+td.lw{{font:700 10.5pt 'Instrument Sans';white-space:nowrap}}
+thead th.lw small{{color:#0E8E74}}
+td.hotc{{background:#F2FCF9;font-weight:600}}
+.how{{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;margin-bottom:6mm}}
+.how div{{border-top:2px solid #D7DEEA;padding-top:2.5mm;font-size:8.6pt;color:#3D4A63}}
+.how div:first-child{{border-color:#14A88A}}
+.how b{{display:block;font:600 10pt 'Instrument Sans';color:#0A0F1C;margin-bottom:.8mm}}
+.how i{{font:500 7pt 'JetBrains Mono';color:#14A88A;font-style:normal;display:block;margin-bottom:1mm}}
+.two{{display:grid;grid-template-columns:1.25fr 1fr;gap:7mm}}
+ul.sm{{margin:0;padding-left:4mm;display:grid;gap:1.2mm;font-size:8.4pt;color:#3D4A63}}
+ul.src{{list-style:none;padding:0;margin:0;display:grid;gap:1mm;font-size:7.4pt;color:#5F6B82;word-break:break-all}}
+ul.src b{{color:#1A2236;word-break:normal}}
+h3{{font:600 11pt 'Instrument Sans';margin:0 0 2.5mm;color:#0A0F1C}}
+.note{{font-size:7.8pt;color:#5F6B82;margin:-2.5mm 0 5mm}}
+.end{{margin-top:6mm;background:#0A0F1C;color:#EAF0FA;border-radius:12px;padding:5mm 6mm;display:flex;justify-content:space-between;align-items:center;gap:6mm}}
+.end b{{font:600 12pt 'Instrument Sans'}}
+.end p{{margin:.8mm 0 0;color:#B6C1D6;font-size:9pt}}
+.end .cta{{flex:none;background:#3EE6C1;color:#04120E;border-radius:99px;padding:2.4mm 5mm;font-weight:600;font-size:9pt}}
+.foot{{position:absolute;left:14mm;right:14mm;bottom:8mm;display:flex;justify-content:space-between;font-size:7.4pt;color:#7A869C;border-top:1px solid #E4E9F2;padding-top:2.5mm}}
+</style></head><body>
+
+<section class="page">
+  <div class="top"><div class="brand">{LOGO}Loopwise</div><span class="ed">Pricing &amp; packages · {e(P.EDITION)}</span></div>
+  <div class="hero">
+    <h1>Put AI to work in your business. <span>Get your hours back.</span></h1>
+    <p>We find the repetitive work eating your week, then hand it to AI: automated workflows, AI assistants and chatbots that work with the tools you already use. Fixed prices, below typical UK agency rates.</p>
+    <div class="tiles">
+      <div><span>Start here</span><b>Free</b><span>30-minute AI check</span></div>
+      <div><span>AI audit &amp; roadmap</span><b>from {gbp(lo(P.AUDIT))}</b><span>Written plan with costs</span></div>
+      <div><span>Workflow automation</span><b>from {gbp(lo(P.AUTOMATION))}</b><span>Live in 5 working days</span></div>
+      <div><span>Care plans</span><b>from {gbp(lo(P.CARE))}</b><span>per month</span></div>
+    </div>
+  </div>
+  <span class="eb">Packages</span><h2>The most popular combinations, for less</h2><p class="sub">Each package costs less than booking its parts separately.</p>
+  <div class="pks">{pk}</div>
+  <div class="free"><div><b>{e(P.FREE_CHECK['name'])}: free</b><p>{e(P.FREE_CHECK['desc'])}</p></div><span class="cta">{P.SITE}/book-a-call</span></div>
+  {foot(1)}
+</section>
+
+<section class="page">
+  <div class="top"><div class="brand">{LOGO}Loopwise</div><span class="ed">Services</span></div>
+  <span class="eb">Step 1</span><h2>AI Audit &amp; Roadmap</h2><p class="sub">Find out exactly what to automate first, what it will cost and how many hours it should save.</p>
+  {table(P.AUDIT)}
+  <span class="eb">Step 2</span><h2>Workflow automation</h2><p class="sub">We connect the tools you already use so repetitive work runs on its own.</p>
+  {table(P.AUTOMATION)}
+  <span class="eb">Step 3</span><h2>AI agents &amp; chatbots</h2><p class="sub">AI that answers your customers and does real jobs for your team, with people approving the steps that matter.</p>
+  {table(P.AGENTS)}
+  <p class="note">Typical UK prices are published figures from the sources on page 3, checked December 2026.</p>
+  {foot(2)}
+</section>
+
+<section class="page">
+  <div class="top"><div class="brand">{LOGO}Loopwise</div><span class="ed">Care plans &amp; terms</span></div>
+  <span class="eb">Step 4</span><h2>Care plans</h2><p class="sub">We watch over everything we build, fix problems fast and keep adding automations as you grow.</p>
+  <table><thead><tr><th>Monthly</th>{care_head}</tr></thead><tbody>{care_body}</tbody></table>
+  <p class="note">Typical UK support retainers: £{c0['uk'][0]:,}–£{c0['uk'][1]:,} a month ({e(P.SRC[c0['uk'][2]][0])}). 3-month minimum, then 30 days' notice.</p>
+  <span class="eb">How it works</span><h2>From first call to AI that pays for itself</h2><p class="sub">The same clear steps for every client.</p>
+  <div class="how">
+    <div><i>01</i><b>Free AI check</b>A 30-minute call and three quick wins, whether you work with us or not.</div>
+    <div><i>02</i><b>Audit &amp; roadmap</b>A written plan with fixed prices and the hours each step should save.</div>
+    <div><i>03</i><b>Build &amp; test</b>Built, tested on your real work with you, and handed over with a video guide.</div>
+    <div><i>04</i><b>Care &amp; grow</b>Monitoring, fast fixes, hours-saved reports and the next automation.</div>
+  </div>
+  <div class="two">
+    <div><h3>The small print, in plain English</h3><ul class="sm">{terms}</ul></div>
+    <div><h3>Sources for typical UK prices</h3><ul class="src">{sources}</ul></div>
+  </div>
+  <div class="end"><div><b>Book your free AI Opportunity Check</b><p>Pedro de Sousa · {P.EMAIL} · UK based, Hertfordshire</p></div><span class="cta">{P.SITE}/book-a-call</span></div>
+  {foot(3)}
+</section>
+</body></html>"""
+
+(HERE / "pricelist.html").write_text(DOC)
+print("wrote pricelist.html")
