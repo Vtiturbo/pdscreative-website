@@ -101,10 +101,11 @@ AUTOPILOT = {
                        "Google Business Profile optimisation: posts, photos and details kept fresh",
                        "Review requests sent and replies drafted for you",
                        "One website or local-page update a month, on the things Google and AI tools read",
-                       "A one-page, plain-English report: what changed and what's next"]},
+                       "Your own private dashboard, updated every two weeks: where you rank, what AI tools say about you, and what we did",
+                       "A one-page, plain-English report each month: what changed and what's next"]},
     "plus": {"name": "Growth Autopilot Plus", "price": 495, "best": "Busy markets with strong competitors", "popular": True,
              "lines": ["Everything in Growth Autopilot",
-                       "Monthly tracking against up to 3 named competitors",
+                       "Tracking against up to 3 named competitors, side by side in your dashboard",
                        "Two new pieces of content a month: service pages, local pages or posts",
                        "A quarterly strategy call"]},
 }

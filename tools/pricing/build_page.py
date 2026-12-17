@@ -165,6 +165,11 @@ PAGE_HTML = f"""<!doctype html>
       {card(plus)}
     </div>
     <ul class="terms" style="margin-top:18px">{terms}</ul>
+    <div class="panel dash-note">
+      <div><span class="eyebrow">Your client dashboard</span><h3>See exactly what you're paying for.</h3>
+      <p>Every Growth Autopilot client gets their own private dashboard from day one: where you rank on Google, whether ChatGPT and other AI tools name you, what we checked, fixed and published, and what's next. It's updated every two weeks, and Pedro checks every update before you see it.</p></div>
+      <a class="btn" href="/#dashboard">See an example</a>
+    </div>
   </div>
 </section>
 
