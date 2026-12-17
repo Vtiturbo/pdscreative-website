@@ -75,6 +75,150 @@ td.uk a{color:var(--dim)}
     <div class="btns"><a class="btn btn-prime" href="/book-a-call?src=ai-growth-audit">Start with a free AI check</a><a class="btn" href="/pricing#audit">Audit prices</a></div>
   </div>
 </section>
+<style>
+.dash-sec{padding-block:clamp(28px,4vw,56px)}
+.dash{position:relative;background:#050505;border:1px solid #23252b;border-radius:clamp(22px,3vw,40px);padding:clamp(14px,2.4vw,30px);display:grid;grid-template-columns:56px 1fr;gap:clamp(14px,2vw,28px);overflow:hidden;color:#f4f1ea;font-family:var(--f-display);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.dash::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800' fill='none' stroke='%23ffffff' stroke-opacity='.06'%3E%3Cpath d='M0 120 320 40 640 170 980 60 1200 150'/%3E%3Cpath d='M0 520 260 470 560 600 900 520 1200 640'/%3E%3Cpath d='M0 760 380 690 760 780 1200 700'/%3E%3C/svg%3E") center/cover;pointer-events:none}
+.dash>*{position:relative;min-width:0}
+.d-side{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;align-self:start;gap:22px}
+.d-logo{width:52px;height:52px;border-radius:50%;border:1px solid #2c2e34;display:grid;place-items:center;font:700 1.4rem var(--f-display);color:#E9D78A}
+.d-ico{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#cfcac0}
+.d-ico svg{width:22px;height:22px}
+.d-ico.on{background:#E9D78A;color:#141414}
+.d-main{display:grid;gap:clamp(14px,1.8vw,24px)}
+.d-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.d-top h3{font-size:clamp(1.3rem,2.2vw,1.9rem);font-weight:600;margin-right:auto}
+.d-search{flex:0 1 300px;display:flex;align-items:center;gap:10px;background:#1b1b1d;border-radius:999px;padding:10px 18px;color:#8d8a84;font-size:.92rem}
+.d-search svg{width:16px;height:16px;flex:none}
+.d-av{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#E9D78A,#E9A27A);color:#141414;display:grid;place-items:center;font-weight:700;font-size:.9rem;flex:none}
+.d-tabs{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap}
+.d-tab{display:inline-flex;align-items:center;gap:8px;color:#a9a59c;font-size:.95rem;white-space:nowrap}
+.d-tab i{font:500 .72rem var(--f-mono);font-style:normal;width:26px;height:26px;border-radius:50%;border:1px solid #3a3b40;display:grid;place-items:center}
+.d-tab.on{color:#fff}
+.d-date{margin-left:auto;background:#1b1b1d;border-radius:999px;padding:9px 18px;font-size:.88rem;color:#d9d4ca;white-space:nowrap}
+.d-row{display:grid;gap:clamp(12px,1.6vw,22px);grid-template-columns:repeat(3,minmax(0,1fr))}
+.d-card{border-radius:clamp(18px,2vw,28px);padding:clamp(16px,1.8vw,24px);color:#151515;min-width:0}
+.d-card h4{margin:0 0 14px;font:600 clamp(1.05rem,1.5vw,1.3rem)/1.15 var(--f-display);display:flex;justify-content:space-between;gap:10px}
+.d-card h4 small{font:400 .78rem var(--f-body);color:rgba(0,0,0,.55);align-self:center;white-space:nowrap}
+.c-sage{background:#B7BFAE}.c-mint{background:#A9CDBE}.c-lav{background:#B9B6CB}.c-tan{background:#B9AC8B}.c-olive{background:#C2C3A9}.c-sand{background:#CFC6AE}
+.d-sum{display:grid;gap:9px}
+.d-sum div{display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:14px;padding:10px 14px;font-weight:500;font-size:.95rem}
+.d-sum div::before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid rgba(0,0,0,.45);flex:none}
+.d-sum div span{margin-right:auto}
+.d-sum b{background:rgba(255,255,255,.7);border-radius:999px;padding:3px 11px;font-weight:600;font-size:.86rem;white-space:nowrap}
+.p1{background:#CDD5F5}.p2{background:#D4E9F0}.p3{background:#D3EEDD}.p4{background:#F2F0CF}.p5{background:#F3DCCB}
+.d-score{text-align:center}
+.d-score .lab{font-size:.85rem;color:rgba(0,0,0,.55)}
+.d-score .big{font:700 clamp(2.4rem,4vw,3.3rem)/1 var(--f-display);margin:4px 0 2px}
+.d-score .big span{font-size:.45em;color:rgba(0,0,0,.5);font-weight:600}
+.d-score svg{width:100%;max-width:280px;display:block;margin:6px auto 0}
+.d-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 12px;font-size:.78rem;margin-top:8px;color:rgba(0,0,0,.7)}
+.d-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0}
+.d-tbl{width:100%;border-collapse:collapse;font-size:.9rem}
+.d-tbl th,.d-tbl td{border:0;vertical-align:middle}
+.d-tbl thead th{background:none;font:400 .8rem var(--f-body);letter-spacing:0;text-transform:none;color:rgba(0,0,0,.55);text-align:right;padding:0 0 8px}
+.d-tbl th:first-child,.d-tbl td:first-child{text-align:left}
+.d-tbl td{padding:8px 0 8px 10px;text-align:right;font-weight:500;white-space:nowrap}
+.d-tbl td:first-child{padding-left:0;display:flex;align-items:center;gap:8px}
+.d-tbl td:first-child i{font:600 .66rem var(--f-mono);font-style:normal;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.65);display:grid;place-items:center;flex:none}
+.d-tbl tr.you td{font-weight:700}
+.d-tbl .bad{color:#B3362B}
+.d-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,18px);overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.d-kpis::-webkit-scrollbar{display:none}
+.d-kpi{background:#1a1a1c;border-radius:22px;padding:16px 18px;color:#f1ede5}
+.d-kpi b{display:block;font-weight:600;font-size:.98rem}
+.d-kpi small{display:block;color:#7f7c76;font-size:.76rem;margin:2px 0 10px}
+.d-kpi .v{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+.d-kpi .v strong{font:600 1.35rem/1.1 var(--f-display);white-space:nowrap}
+.d-kpi .v strong.red{color:#EE7D6B}
+.d-kpi .v em{font-style:normal;color:#7f7c76;font-size:.75rem;display:block;margin-top:3px}
+.pill{border-radius:999px;padding:4px 10px;font:600 .76rem var(--f-body);white-space:nowrap;color:#10241a;background:#7FCB98}
+.pill.red{background:#EE8E73;color:#2a0f08}.pill.amb{background:#F2D06F;color:#2a2108}
+.d-grid svg{width:100%;max-width:250px;display:block;margin:0 auto}
+.d-q{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.d-q div{min-width:0;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.42);border-radius:12px;padding:8px 12px;font-size:.86rem}
+.d-q div span:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.d-q div em{font:500 .74rem var(--f-mono);font-style:normal;color:rgba(0,0,0,.55);white-space:nowrap}
+.d-hl{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.d-hl strong{font:700 2.4rem/1 var(--f-display)}
+.d-hl span{font-size:.85rem;color:rgba(0,0,0,.6)}
+.d-bar{display:grid;grid-template-columns:92px 1fr 30px;align-items:center;gap:10px;font-size:.84rem;margin-top:9px}
+.d-bar div{height:12px;border-radius:999px;background:rgba(255,255,255,.45);overflow:hidden}
+.d-bar div i{display:block;height:100%;border-radius:999px}
+.d-bar b{text-align:right}
+.d-speed{display:flex;gap:10px;margin-top:14px}
+.d-speed div{flex:1;background:rgba(255,255,255,.45);border-radius:14px;padding:9px 12px;font-size:.78rem;color:rgba(0,0,0,.6)}
+.d-speed b{display:block;font:700 1.25rem var(--f-display);color:#151515}
+.d-plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.d-plan div{background:rgba(255,255,255,.42);border-radius:16px;padding:14px 16px;font-size:.88rem}
+.d-plan div b{display:block;font:600 .74rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:rgba(0,0,0,.55);margin-bottom:6px}
+.d-plan ul{margin:0;padding-left:18px}
+.d-gap{margin-top:16px;display:grid;gap:8px}
+.d-gap div{display:flex;justify-content:space-between;gap:10px;background:rgba(255,255,255,.42);border-radius:12px;padding:9px 12px;font-size:.86rem}
+.d-gap b{white-space:nowrap}
+.dash-note{display:grid;grid-template-columns:auto 1fr auto;gap:16px 22px;align-items:center;margin-top:22px;border:1px solid rgba(233,215,138,.35);background:rgba(233,215,138,.07);border-radius:var(--r);padding:20px 24px}
+.dash-note .ic{width:46px;height:46px;border-radius:50%;background:#E9D78A;color:#141414;display:grid;place-items:center}
+.dash-note .ic svg{width:22px;height:22px}
+.dash-note b{font:600 1.12rem var(--f-display);display:block;margin-bottom:4px}
+.dash-note p{color:var(--muted);margin:0}
+.dash-cap{margin-top:10px;text-align:center}
+@media (max-width:980px){.d-row{grid-template-columns:1fr 1fr}.d-row .wide{grid-column:1/-1}}
+@media (max-width:720px){.dash{grid-template-columns:1fr}.d-side,.d-search,.d-date{display:none}.d-row{grid-template-columns:1fr}.d-plan{grid-template-columns:1fr}.dash-note{grid-template-columns:1fr}.d-kpis{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(200px,72%);overflow-x:auto}.d-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.d-tabs::-webkit-scrollbar{display:none}}
+</style>
+<section class="dash-sec" aria-labelledby="dash-h">
+  <div class="wrap">
+    <div class="head" style="margin-bottom:22px"><span class="eyebrow">Your results</span><h2 id="dash-h">Every finding, in one dashboard</h2><p class="lede">All five parts of the audit come back as one clear dashboard, not a 60-page PDF. Here's what yours looks like.</p></div>
+    <div class="dash" role="img" aria-label="Example AI Growth Audit dashboard showing an AI visibility score, Google Maps ranking grid, customer questions, website health and a competitor comparison">
+      <div class="d-side"><span class="d-logo">P</span><span class="d-ico on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 15v-3M12 15V9M15 15v-5"/></svg></span><span class="d-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l2 5.5L19.5 10 14 12l-2 5.5L10 12 4.5 10 10 8.5z"/><path d="M18 16l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span><span class="d-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg></span><span class="d-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 5h14v10H9l-4 4z"/><path d="M10 9a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6 1M12 13.2v.1"/></svg></span><span class="d-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></span><span class="d-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19c.8-3 2.8-4.5 5-4.5s4.2 1.5 5 4.5M11 19c.8-3 2.8-4.5 5-4.5s4.2 1.5 5 4.5"/></svg></span><span class="d-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16M8 14h3"/></svg></span></div>
+      <div class="d-main">
+        <div class="d-top"><h3>Audit dashboard</h3><span class="d-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg>Search your audit</span><span class="d-av">YB</span></div>
+        <div class="d-tabs"><span class="d-tab on"><i>01</i>Overview</span><span class="d-tab"><i>02</i>AI search</span><span class="d-tab"><i>03</i>Google</span><span class="d-tab"><i>04</i>Questions</span><span class="d-tab"><i>05</i>Website</span><span class="d-tab"><i>06</i>Competitors</span><span class="d-date">Audit · 17 Dec 2026</span></div>
+        <div class="d-row">
+          <div class="d-card c-sage"><h4>Summary</h4><div class="d-sum">
+            <div class="p1"><span>AI answers naming you</span><b>4 / 12</b></div>
+            <div class="p2"><span>Google phrases tracked</span><b>48</b></div>
+            <div class="p3"><span>Questions you answer</span><b>9 / 20</b></div>
+            <div class="p4"><span>Website issues</span><b>27</b></div>
+            <div class="p5"><span>Backlink gap</span><b>42 sites</b></div></div></div>
+          <div class="d-card c-mint d-score"><h4>AI visibility <small>5 AI tools</small></h4><div class="lab">Your score</div><div class="big">38<span>/100</span></div><svg viewBox="0 0 300 158" aria-hidden="true"><path d="M32.0 147.9 A118 118 0 0 1 53.3 82.3" stroke="#5E9E86" stroke-width="40" fill="none" opacity="1.00"/><path d="M55.8 79.0 A118 118 0 0 1 111.6 38.4" stroke="#7FBF9E" stroke-width="40" fill="none" opacity="1.00"/><path d="M115.5 37.2 A118 118 0 0 1 184.5 37.2" stroke="#C9DB8F" stroke-width="40" fill="none" opacity="0.71"/><path d="M188.4 38.4 A118 118 0 0 1 244.2 79.0" stroke="#EFA77C" stroke-width="40" fill="none" opacity="0.51"/><path d="M246.7 82.3 A118 118 0 0 1 268.0 147.9" stroke="#F3C77A" stroke-width="40" fill="none" opacity="0.35"/><path d="M70 150 A80 80 0 0 1 230 150 Z" fill="#B9DD93"/><rect x="92" y="98" width="116" height="48" rx="12" fill="#D9EFC9"/><text x="150" y="119" text-anchor="middle" font-size="15" font-weight="700" fill="#151515" font-family="Instrument Sans,sans-serif">4 of 12</text><text x="150" y="137" text-anchor="middle" font-size="10.5" fill="#3d4a3a" font-family="Instrument Sans,sans-serif">answers name you</text></svg><div class="d-legend"><span><i style="background:#5E9E86"></i>ChatGPT</span><span><i style="background:#7FBF9E"></i>Gemini</span><span><i style="background:#C9DB8F"></i>Perplexity</span><span><i style="background:#EFA77C"></i>Claude</span><span><i style="background:#F3C77A"></i>AI Overviews</span></div></div>
+          <div class="d-card c-lav wide"><h4>Competitors <small>side by side</small></h4>
+            <table class="d-tbl"><thead><tr><th>Business</th><th>AI</th><th>Reviews</th><th>Links</th></tr></thead><tbody>
+              <tr class="you"><td><i>You</i>Your business</td><td class="bad">4</td><td>63</td><td class="bad">6</td></tr>
+              <tr><td><i>A</i>Competitor A</td><td>10</td><td>212</td><td>48</td></tr>
+              <tr><td><i>B</i>Competitor B</td><td>7</td><td>154</td><td>31</td></tr>
+              <tr><td><i>C</i>Competitor C</td><td>5</td><td>88</td><td>19</td></tr></tbody></table>
+            <div class="d-gap"><div><span>Phrases they rank for, you don't</span><b>23</b></div><div><span>Sites linking to them, not you</span><b>42</b></div></div></div>
+        </div>
+        <div class="d-kpis">
+          <div class="d-kpi"><b>Average AI position</b><small>when you're named</small><div class="v"><div><strong class="red">3rd</strong><em>Competitor A: 1st</em></div><span class="pill red">Behind</span></div></div>
+          <div class="d-kpi"><b>Top 10 on Google</b><small>phrases on page one</small><div class="v"><div><strong class="">11 / 48</strong><em>mobile, in your town</em></div><span class="pill amb">+3 easy wins</span></div></div>
+          <div class="d-kpi"><b>Search Console clicks</b><small>last 90 days</small><div class="v"><div><strong class="">1,240</strong><em>38,900 impressions</em></div><span class="pill ">+12%</span></div></div>
+          <div class="d-kpi"><b>Google profile</b><small>completeness</small><div class="v"><div><strong class="">71%</strong><em>no replies to 9 reviews</em></div><span class="pill amb">Fix</span></div></div>
+          <div class="d-kpi"><b>Sites linking to you</b><small>backlinks</small><div class="v"><div><strong class="red">6</strong><em>Competitor A: 48</em></div><span class="pill red">−42</span></div></div>
+          <div class="d-kpi"><b>AI crawlers</b><small>allowed to read your site</small><div class="v"><div><strong class="">3 / 4</strong><em>1 blocked</em></div><span class="pill amb">Fix</span></div></div>
+        </div>
+        <div class="d-row">
+          <div class="d-card c-tan d-grid"><h4>Google Maps grid <small>“dentist” · 25 points</small></h4><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="22" cy="22" r="15" fill="#EE8E73"/><text x="22" y="26.5" text-anchor="middle" font-size="12" font-weight="700" fill="#151515" font-family="Instrument Sans,sans-serif">14</text><circle cx="61" cy="22" r="15" fill="#F2D06F"/><text x="61" y="26.5" text-anchor="middle" font-size="12" font-weight="700" fill="#151515" font-family="Instrument Sans,sans-serif">9</text><circle cx="100" cy="22" r="15" fill="#F2D06F"/><text x="100" y="26.5" text-anchor="middle" font-size="12" font-weight="700" fill="#151515" font-family="Instrument Sans,sans-serif">7</text><circle cx="139" cy="22" r="15" fill="#EE8E73"/><text x="139" y="26.5" text-anchor="middle" font-size="12" font-weight="700" fill="#151515" font-family="Instrument Sans,sans-serif">11</text><circle cx="178" cy="22" r="15" fill="#EE8E73"/><text x="178" y="26.5" text-anchor="middle" font-size="12" font-weight="700" fill="#151515" font-family="Instrument Sans,sans-serif">18</text><circle cx="22" cy="61" r="15" fill="#F2D06F"/><text x="22" y="65.5" text-anchor="middle" font-size="12" font-weight="700" fill="#151515" font-family="Instrument Sans,sans-serif">8</text><circle cx="61" cy="61" r="15" fill="#F2D06F"/><text x="61" y="65.5" text-anchor="middle" font-size="12" font-weight="700" fill="#151515" font-family="Instrument Sans,sans-serif">4</text><circle cx="100" cy="61" r="15" fill="#7FCB98"/><text x="100" y="65.5" text-anchor="middle" font-size="12" font-weight="700" fill="#151515" font-family="Instrument Sans,sans-serif">3</text><circle cx="139" cy="61" r="15" fill="#F2D06F"/><text x="139" y="65.5" text-anchor="middle" font-size="12" font-weight="700" fill="#151515" font-family="Instrument Sans,sans-serif">6</text><circle cx="178" cy="61" r="15" fill="#EE8E73"/><text x="178" y="65.5" text-anchor="middle" font-size="12" font-weight="700" fill="#151515" font-family="Instrument Sans,sans-serif">12</text><circle cx="22" cy="100" r="15" fill="#F2D06F"/><text x="22" y="104.5" text-anchor="middle" font-size="12" font-weight="700" fill="#151515" font-family="Instrument Sans,sans-serif">6</text><circle cx="61" cy="100" r="15" fill="#7FCB98"/><text x="61" y="104.5" text-anchor="middle" font-size="12" font-weight="700" fill="#151515" font-family="Instrument Sans,sans-serif">2</text><circle cx="100" cy="100" r="15" fill="#7FCB98"/><text x="100" y="104.5" text-anchor="middle" font-size="12" font-weight="700" fill="#151515" font-family="Instrument Sans,sans-serif">1</text><circle cx="139" cy="100" r="15" fill="#7FCB98"/><text x="139" y="104.5" text-anchor="middle" font-size="12" font-weight="700" fill="#151515" font-family="Instrument Sans,sans-serif">3</text><circle cx="178" cy="100" r="15" fill="#F2D06F"/><text x="178" y="104.5" text-anchor="middle" font-size="12" font-weight="700" fill="#151515" font-family="Instrument Sans,sans-serif">9</text><circle cx="22" cy="139" r="15" fill="#F2D06F"/><text x="22" y="143.5" text-anchor="middle" font-size="12" font-weight="700" fill="#151515" font-family="Instrument Sans,sans-serif">9</text><circle cx="61" cy="139" r="15" fill="#F2D06F"/><text x="61" y="143.5" text-anchor="middle" font-size="12" font-weight="700" fill="#151515" font-family="Instrument Sans,sans-serif">4</text><circle cx="100" cy="139" r="15" fill="#7FCB98"/><text x="100" y="143.5" text-anchor="middle" font-size="12" font-weight="700" fill="#151515" font-family="Instrument Sans,sans-serif">2</text><circle cx="139" cy="139" r="15" fill="#F2D06F"/><text x="139" y="143.5" text-anchor="middle" font-size="12" font-weight="700" fill="#151515" font-family="Instrument Sans,sans-serif">5</text><circle cx="178" cy="139" r="15" fill="#EE8E73"/><text x="178" y="143.5" text-anchor="middle" font-size="12" font-weight="700" fill="#151515" font-family="Instrument Sans,sans-serif">13</text><circle cx="22" cy="178" r="15" fill="#EE8E73"/><text x="22" y="182.5" text-anchor="middle" font-size="12" font-weight="700" fill="#151515" font-family="Instrument Sans,sans-serif">16</text><circle cx="61" cy="178" r="15" fill="#F2D06F"/><text x="61" y="182.5" text-anchor="middle" font-size="12" font-weight="700" fill="#151515" font-family="Instrument Sans,sans-serif">10</text><circle cx="100" cy="178" r="15" fill="#F2D06F"/><text x="100" y="182.5" text-anchor="middle" font-size="12" font-weight="700" fill="#151515" font-family="Instrument Sans,sans-serif">6</text><circle cx="139" cy="178" r="15" fill="#EE8E73"/><text x="139" y="182.5" text-anchor="middle" font-size="12" font-weight="700" fill="#151515" font-family="Instrument Sans,sans-serif">12</text><circle cx="178" cy="178" r="15" fill="#EE8E73"/><text x="178" y="182.5" text-anchor="middle" font-size="12" font-weight="700" fill="#151515" font-family="Instrument Sans,sans-serif">20+</text></svg>
+            <div class="d-legend"><span><i style="background:#7FCB98"></i>Top 3</span><span><i style="background:#F2D06F"></i>4–10</span><span><i style="background:#EE8E73"></i>11+</span></div></div>
+          <div class="d-card c-olive"><h4>Customer questions <small>Do you answer?</small></h4><div class="d-q"><div><span>Teeth whitening cost?</span><em>880/mo</em><span class="pill red" style="flex:none">No</span></div><div><span>Saturday emergency dentist?</span><em>590/mo</em><span class="pill red" style="flex:none">No</span></div><div><span>NHS patients?</span><em>480/mo</em><span class="pill " style="flex:none">Yes</span></div><div><span>Is Invisalign worth it?</span><em>390/mo</em><span class="pill amb" style="flex:none">Part</span></div><div><span>How long is a crown?</span><em>260/mo</em><span class="pill " style="flex:none">Yes</span></div></div></div>
+          <div class="d-card c-sand wide"><h4>Website health <small>117 checks</small></h4>
+            <div class="d-hl"><strong>72</strong><span>site health score, out of 100</span></div>
+            <div class="d-bar"><span>Critical</span><div><i style="width:15%;background:#E26F5C"></i></div><b>4</b></div>
+            <div class="d-bar"><span>Warnings</span><div><i style="width:56%;background:#F2C76E"></i></div><b>15</b></div>
+            <div class="d-bar"><span>Notices</span><div><i style="width:30%;background:#8FBF9C"></i></div><b>8</b></div>
+            <div class="d-speed"><div><b>54</b>Speed, mobile</div><div><b>88</b>Speed, desktop</div></div></div>
+        </div>
+        <div class="d-card c-sage"><h4>Your 90-day plan <small>ranked by payback</small></h4><div class="d-plan">
+          <div><b>Weeks 1–2</b><ul><li>Let the blocked AI crawler in</li><li>Fix the 4 critical website issues</li></ul></div>
+          <div><b>Weeks 3–6</b><ul><li>Answer the 11 missing questions</li><li>Complete your Google profile and reply to reviews</li></ul></div>
+          <div><b>Weeks 7–12</b><ul><li>Get listed on 8 sites from the backlink gap</li><li>Pages for the 3 easy-win phrases</li></ul></div></div></div>
+      </div>
+    </div>
+    <p class="src dash-cap">Example data for an imaginary dental practice. Your dashboard shows your own business, your town and your real competitors.</p>
+    <div class="dash-note"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="10" width="14" height="10" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><div><b>It stays in your client dashboard</b><p>Your results don't disappear into an inbox. They stay in your private client dashboard, opened with your own access code, so you can come back to them, track the fixes and share them with your team at any time.</p></div><a class="btn" href="/client-login">Client login</a></div>
+  </div>
+</section>
+
 <section class="sec">
   <div class="wrap">
     <div class="head"><span class="eyebrow">What we check</span><h2>Everything the audit checks, in five parts</h2><p class="lede">We use professional SEO and AI search data tools, and a person checks every finding before it goes in your report.</p></div>
@@ -95,7 +239,7 @@ td.uk a{color:var(--dim)}
 <section class="sec">
   <div class="wrap grid2" style="align-items:start">
     <div><div class="head"><span class="eyebrow">What you get</span><h2>A plan you can act on</h2></div>
-    <ul class="ticks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span><b>AI visibility scorecard:</b> you against your competitors in each AI tool</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span><b>Google ranking snapshot:</b> your positions today, including the map grid</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span><b>Question map:</b> which customer questions you answer and which you don't</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span><b>Website health report:</b> every technical issue, most serious first</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span><b>Competitor comparison and backlink gap list:</b> where they beat you, and the sites to get mentioned on</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span><b>90-day plan</b> with fixed prices for each step, whether you build it with us or not</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span><b>A walkthrough call</b> to go through it together</span></li></ul></div>
+    <ul class="ticks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span><b>AI visibility scorecard:</b> you against your competitors in each AI tool</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span><b>Google ranking snapshot:</b> your positions today, including the map grid</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span><b>Question map:</b> which customer questions you answer and which you don't</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span><b>Website health report:</b> every technical issue, most serious first</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span><b>Competitor comparison and backlink gap list:</b> where they beat you, and the sites to get mentioned on</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span><b>Your audit dashboard</b>, kept online in your private client area</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span><b>90-day plan</b> with fixed prices for each step, whether you build it with us or not</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span><b>A walkthrough call</b> to go through it together</span></li></ul></div>
     <div class="panel"><h3 style="margin-bottom:10px">Price</h3>
       <p style="color:var(--muted)">Up to 10 staff: <b style="color:var(--fg)">£695</b> · About 1 week<br>11 to 50 staff: <b style="color:var(--fg)">£1,295</b> · About 2 weeks</p>
       <p class="small" style="margin-top:12px">Fixed price, excluding VAT. Not ready for a full audit? The free 30-minute AI check includes a quick snapshot of what ChatGPT and Google say about you.</p>
