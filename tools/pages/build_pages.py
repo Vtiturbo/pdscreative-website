@@ -211,10 +211,8 @@ acc_faqs = [
 rows = ""
 for g, items in (("AI Growth Audit", P.AUDIT), ("Workflow automation", P.AUTOMATION), ("AI agents & chatbots", P.AGENTS)):
     for v in items.values():
-        lo_, hi_, src = v["uk"]
-        name, url = P.SRC[src]
         rows += (f"<tr><th>{e(v['name'])}{('<small>' + e(v['size']) + '</small>') if v.get('size') else ''}</th>"
-                 f"<td class=\"uk\">{P.uk_range(v)}{('<small>' + e(v['uk_note']) + '</small>') if v.get('uk_note') else ''}<small><a href=\"{url}\" target=\"_blank\" rel=\"noopener\">{e(name)}</a></small></td>"
+                 f"<td class=\"uk\">{P.uk_range(v)}{('<small>' + e(v['uk_note']) + '</small>') if v.get('uk_note') else ''}" + "".join(f'<small><a href="{url}" target="_blank" rel="noopener">{e(name)}</a></small>' for name, url in P.uk_links(v)) + "</td>"
                  f"<td class=\"hl\">{price(v)}</td></tr>")
 c0 = next(iter(P.CARE.values()))
 care = " / ".join(gbp(c["price"]) for c in P.CARE.values())
@@ -223,15 +221,15 @@ cost_body = f"""
   <div class="wrap">
     <span class="eyebrow">AI automation cost UK · {UPDATED}</span>
     <h1>How much does AI automation cost in the UK?</h1>
-    <p class="answer">Published UK guides put a first automation at {P.uk_range(P.AUTOMATION['quick'])}, a website chatbot at {P.uk_range(P.AGENTS['chatbot'])}, and ongoing support at £{c0['uk'][0]:,}–£{c0['uk'][1]:,} a month. PDS Creative's fixed prices start at {gbp(lo(P.AUTOMATION))} for one automation, with care plans from {gbp(lo(P.CARE))} a month.</p>
+    <p class="answer">UK agencies' published starting prices for one automation range from {P.uk_range(P.AUTOMATION['quick'])}; a website chatbot costs {e(P.AGENTS['chatbot']['uk_note'])}; and support plans start at £{c0['uk'][0]:,}–£{c0['uk'][1]:,} a month. PDS Creative's fixed prices start at {gbp(lo(P.AUTOMATION))} for one automation, with care plans from {gbp(lo(P.CARE))} a month.</p>
     <p class="updated" style="margin-top:14px">Updated {UPDATED} · Prices exclude VAT</p>
   </div>
 </section>
 <section class="sec">
   <div class="wrap">
-    <div class="head"><span class="eyebrow">Price comparison</span><h2>Typical UK prices and ours</h2><p class="lede">Typical UK prices are published figures from the sources linked in each row.</p></div>
+    <div class="head"><span class="eyebrow">Price comparison</span><h2>Typical UK prices and ours</h2><p class="lede">Typical UK prices are UK agencies' own published prices, checked on their websites in December 2026 and linked in each row.</p></div>
     <div class="tbl"><table><thead><tr><th>Service</th><th>Typical UK price</th><th class="hl">PDS Creative</th></tr></thead><tbody>{rows}
-      <tr><th>Monthly support / care plan</th><td class="uk">£{c0['uk'][0]:,}–£{c0['uk'][1]:,} a month<small><a href="{P.SRC[c0['uk'][2]][1]}" target="_blank" rel="noopener">{e(P.SRC[c0['uk'][2]][0])}</a></small></td><td class="hl">{care} a month</td></tr>
+      <tr><th>Monthly support / care plan</th><td class="uk">£{c0['uk'][0]:,}–£{c0['uk'][1]:,} a month{"".join(f'<small><a href="{url}" target="_blank" rel="noopener">{e(name)}</a></small>' for name, url in P.uk_links(c0))}</td><td class="hl">{care} a month</td></tr>
     </tbody></table></div>
   </div>
 </section>
@@ -248,7 +246,7 @@ cost_body = f"""
 </section>
 """
 cost_faqs = [
-    ("How much does an AI automation agency charge?", f"Published UK guides put a first automation at {P.uk_range(P.AUTOMATION['quick'])} and ongoing support at £{c0['uk'][0]:,}–£{c0['uk'][1]:,} a month. PDS Creative charges {gbp(P.AUTOMATION['quick']['price'])} for one automation and {care} a month for care plans."),
+    ("How much does an AI automation agency charge?", f"UK agencies' published starting prices for one automation range from {P.uk_range(P.AUTOMATION['quick'])}, and support plans start at £{c0['uk'][0]:,}–£{c0['uk'][1]:,} a month. PDS Creative charges {gbp(P.AUTOMATION['quick']['price'])} for one automation and {care} a month for care plans."),
     ("How much do AI automations cost to run each month?", P.TERMS[3]),
     ("Is AI automation worth it for a small business?", "It is worth it when the hours saved are worth more than the build and running costs. Start with one job that eats the most time, measure the hours saved for a month, then decide on the next."),
     ("Why do quotes vary so much?", "Agencies price differently: some charge day rates, some fixed prices, some monthly subscriptions. Ask for a fixed price, the software costs you'll pay on top, and who owns the accounts."),

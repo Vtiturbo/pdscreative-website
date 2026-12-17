@@ -13,10 +13,8 @@ def price(v, unit=""):
 
 
 def uk_cell(v):
-    lo, hi, src = v["uk"]
-    name, url = P.SRC[src]
     note = f"<small>{e(v['uk_note'])}</small>" if v.get("uk_note") else ""
-    return f'{P.uk_range(v)}{note}<small><a href="{url}" target="_blank" rel="noopener">{e(name)}</a></small>'
+    return f'{P.uk_range(v)}{note}' + "".join(f'<small><a href="{url}" target="_blank" rel="noopener">{e(name)}</a></small>' for name, url in P.uk_links(v))
 
 
 def rows(group):
@@ -52,10 +50,10 @@ for k, p in P.PACKAGES.items():
 care_head = "".join(f"<th{' class=\"hl\"' if c.get('popular') else ''}>{e(c['name'])}<small>{gbp(c['price'])}/month · {e(c['best'])}</small></th>" for c in P.CARE.values())
 care_body = "".join("<tr><th>" + e(r) + "</th>" + "".join(f"<td{' class=\"hl\"' if list(P.CARE.values())[j].get('popular') else ''}>{e(v)}</td>" for j, v in enumerate(vals)) + "</tr>" for r, vals in P.CARE_ROWS)
 c0 = next(iter(P.CARE.values()))
-care_uk = f"Typical UK support retainers: £{c0['uk'][0]:,}–£{c0['uk'][1]:,} a month (<a href=\"{P.SRC[c0['uk'][2]][1]}\" target=\"_blank\" rel=\"noopener\">{P.SRC[c0['uk'][2]][0]}</a>)."
+care_uk = f"UK agencies' support plans start at £{c0['uk'][0]:,}–£{c0['uk'][1]:,} a month (" + ", ".join(f'<a href="{url}" target="_blank" rel="noopener">{e(name)}</a>' for name, url in P.uk_links(c0)) + ")."
 
 terms = "".join(f"<li>{e(t)}</li>" for t in P.TERMS)
-used = sorted({v["uk"][2] for _, _, v in P.all_items()} | {c0["uk"][2]})
+used = P.uk_sources_used()
 sources = "".join(f'<li><a href="{P.SRC[s][1]}" target="_blank" rel="noopener">{e(P.SRC[s][0])}</a></li>' for s in used)
 
 lo = lambda g: min(v["price"] for v in g.values())
@@ -81,7 +79,7 @@ def opts(name, group, none_label, multi=False):
 
 
 DESC = (f"PDS Creative prices: free AI check, AI Growth Audits from {gbp(lo(P.AUDIT))}, automations from {gbp(lo(P.AUTOMATION))}, "
-        f"chatbots and AI assistants from {gbp(lo(P.AGENTS))}, care plans from {gbp(lo(P.CARE))} a month. Fixed prices, below typical UK agency prices.")
+        f"chatbots and AI assistants from {gbp(lo(P.AGENTS))}, care plans from {gbp(lo(P.CARE))} a month. Fixed, published prices, shown next to what UK agencies charge.")
 
 PAGE_HTML = f"""<!doctype html>
 <html lang="en-GB">
@@ -178,7 +176,7 @@ tbody th .tag{{margin-top:6px}}
   <div class="wrap">
     <span class="eyebrow">Pricing &amp; packages · {e(P.EDITION)}</span>
     <h1>Fixed prices. <span class="grad">No day rates, no surprises.</span></h1>
-    <p class="lede">Every PDS Creative service has a published, fixed price, set below typical UK agency prices so a small business can start with AI for less than £800.</p>
+    <p class="lede">Every PDS Creative service has a published, fixed price, shown next to what other UK agencies charge, so a small business can start with AI for less than £800.</p>
     <div class="glance">
       <div><span>Start here</span><b>Free</b><span>30-minute AI Opportunity Check</span></div>
       <div><span>AI Growth Audit</span><b>from {gbp(lo(P.AUDIT))}</b><span>A written plan with costs</span></div>

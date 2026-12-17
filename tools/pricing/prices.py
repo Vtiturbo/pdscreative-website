@@ -11,14 +11,18 @@ EMAIL = "pedro.de.sousa@hotmail.co.uk"
 SITE = "pdscreative.com"
 PDF = "PDS-Pricing-and-Packages.pdf"
 
-# Typical UK prices: (low, high, source name, url). Only figures from pages we have read.
+# Typical UK prices: (low, high, source keys). Only figures from pages we have read.
+# Since 17 Dec 2026 these are the UK agencies' own published prices, checked on their sites that day,
+# so the comparison is with the firms a buyer is likely to compare us with.
 SRC = {
-    "lilach": ("Lilach Bullock", "https://www.lilachbullock.com/?p=101026"),
     "aap": ("AI Agency Plus", "https://aiagencyplus.com/ai-automation-cost-uk/"),
-    "soft": ("Softomate", "https://www.softomatesolutions.com/chatbot-development-cost-uk/"),
+    "aap_pr": ("AI Agency Plus", "https://aiagencyplus.com/pricing/"),
+    "antek": ("Antek Automation", "https://antekautomation.com/pricing"),
+    "flowio": ("flowio", "https://www.flowio.co.uk/"),
+    "flowmondo": ("flowmondo", "https://flowmondo.com/"),
+    "hoursback": ("HoursBack", "https://www.hoursback.co.uk/"),
+    "mqlflow": ("MQLFlow", "https://www.mqlflow.com/"),
     "spot": ("SpotDev", "https://www.spotdev.co.uk/blog/how-much-do-ai-agents-cost-uk"),
-    "leverx": ("LeverX", "https://leverx.com/en-gb/blog/ai-agent-development-cost-uk"),
-    "exp": ("ExpertSure", "https://www.expertsure.com/uk/ai-tools/ai-tools-costs/"),
 }
 
 FREE_CHECK = {
@@ -29,43 +33,43 @@ FREE_CHECK = {
 AUDIT = {
     "small": {"name": "AI Growth Audit", "size": "Up to 10 staff", "price": 695, "days": "About 1 week",
               "desc": "How you're found on Google and in AI answers like ChatGPT, what happens to every enquiry, and where admin hours leak. You get a written plan with costs and a 90-day order of work.",
-              "uk": (750, 2500, "lilach")},
+              "uk": (750, 799, ("aap_pr", "hoursback"))},
     "team": {"name": "AI Growth Audit", "size": "11 to 50 staff", "price": 1295, "days": "About 2 weeks",
              "desc": "The same audit for larger teams: marketing, sales and operations, with interviews across each department and a roadmap for each.",
-             "uk": (2500, 2500, "lilach")},
+             "uk": (2500, 2500, ("aap_pr",)), "uk_note": "AI readiness assessment"},
 }
 
 AUTOMATION = {
     "quick": {"name": "Quick Win", "price": 795, "days": "Live in 5 working days", "workflows": 1,
               "desc": "One workflow automated end to end, e.g. enquiry to quote to calendar booking.",
-              "uk": (1500, 5000, "aap")},
+              "uk": (250, 1500, ("antek", "flowmondo", "flowio", "aap_pr")), "uk_note": "starting prices for one workflow"},
     "pack": {"name": "Automation Pack", "price": 1995, "days": "Live in 2 to 3 weeks", "workflows": 3, "popular": True,
              "desc": "Three connected workflows across your email, calendar, CRM, forms and accounts.",
-             "uk": (4500, 15000, "aap"), "uk_note": "3 × £1,500–£5,000 first automation"},
+             "uk": (1500, 15000, ("flowio",)), "uk_note": "what most clients spend on a complete solution"},
     "dept": {"name": "Department Build", "price": 4995, "from": True, "days": "Live in 4 to 6 weeks", "workflows": 8,
              "desc": "Up to eight workflows that run a whole area such as sales, admin or customer service.",
-             "uk": (5000, 20000, "aap")},
+             "uk": (5000, 20000, ("aap",))},
 }
 
 AGENTS = {
     "chatbot": {"name": "Website Chatbot", "price": 1495, "days": "Live in 1 to 2 weeks",
                 "desc": "Answers customer questions 24/7 from your own information, captures leads and books calls.",
-                "uk": (4500, 12000, "soft")},
+                "uk": (297, 2500, ("antek", "aap_pr")), "uk_note": "£297 setup + £57 a month (Antek); from £2,500 (AI Agency Plus)", "uk_short": "£297 + £57/mo, to £2,500"},
     "assistant": {"name": "AI Assistant", "price": 2995, "days": "Live in 2 to 3 weeks", "popular": True,
                   "desc": "An AI assistant that does one job for your team: email triage, lead qualifying, quotes or admin.",
-                  "uk": (8000, 8000, "spot")},
+                  "uk": (949, 8000, ("hoursback", "spot")), "uk_note": "AI agents from £949"},
     "custom": {"name": "Custom AI Agent", "price": 6995, "from": True, "days": "Live in 4 to 8 weeks",
                "desc": "A multi-step agent that works across your systems, with people approving key steps.",
-               "uk": (10000, 30000, "leverx")},
+               "uk": (10000, 100000, ("mqlflow",)), "uk_note": "custom builds"},
 }
 
 CARE = {
     "keep": {"name": "Keep", "price": 149, "best": "Keeps everything running",
-             "uk": (500, 3000, "exp")},
+             "uk": (150, 395, ("flowio", "aap_pr", "flowmondo"))},
     "grow": {"name": "Grow", "price": 349, "best": "Most businesses", "popular": True,
-             "uk": (500, 3000, "exp")},
+             "uk": (150, 395, ("flowio", "aap_pr", "flowmondo"))},
     "scale": {"name": "Scale", "price": 795, "best": "Busy teams adding AI fast",
-              "uk": (500, 3000, "exp")},
+              "uk": (150, 395, ("flowio", "aap_pr", "flowmondo"))},
 }
 CARE_ROWS = [
     ("Monitoring and error alerts", ["Yes", "Yes", "Yes"]),
@@ -115,6 +119,20 @@ def uk_range(v):
     return f"£{lo:,}" if lo == hi else f"£{lo:,}–£{hi:,}"
 
 
+def uk_links(v):
+    """(name, url) for each source of an item's typical UK price."""
+    return [SRC[k] for k in v["uk"][2]]
+
+
+def uk_sources_used():
+    keys = set()
+    for _, _, v in all_items():
+        keys |= set(v["uk"][2])
+    for c in CARE.values():
+        keys |= set(c["uk"][2])
+    return sorted(keys, key=lambda k: SRC[k][0].lower())
+
+
 def all_items():
     for gname, g in GROUPS.items():
         for k, v in g.items():
@@ -125,8 +143,8 @@ def check():
     ok = True
     for g, k, v in all_items():
         lo = v["uk"][0]
-        flag = "" if v["price"] < lo else "  <-- not below the typical UK low end"
-        ok &= not flag
+        # Not an error: where a rival starts lower, the page shows the comparison without claiming a saving.
+        flag = "" if v["price"] < lo else "  (rivals start lower: no saving claimed)"
         print(f"{g:10} {v['name'] + ' ' + v.get('size', ''):34} £{v['price']:>6,}   UK {uk_range(v)}{flag}")
     for k, p in PACKAGES.items():
         sep = separate_of_package(p)
