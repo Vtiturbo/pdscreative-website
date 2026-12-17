@@ -160,7 +160,7 @@ footer a{color:var(--muted);text-decoration:none}
           <a class="btn ghost" id="icsLink" download="PDS-Creative-AI-check.ics">Add to calendar</a>
           <a class="btn ghost" id="gcalLink" target="_blank" rel="noopener">Add to Google Calendar</a>
         </div>
-        <p class="fine">Need to change it? Email <a href="mailto:pedro.de.sousa@hotmail.co.uk">pedro.de.sousa@hotmail.co.uk</a> or call 07356 203744.</p>
+        <p class="fine">Need to change it? Email <a href="mailto:hello@pdscreative.com">hello@pdscreative.com</a> or call 07356 203744.</p>
       </div>
     </section>
   </div>
@@ -169,7 +169,7 @@ footer a{color:var(--muted);text-decoration:none}
 <footer>
   <div class="wrap">
     <span>© PDS Creative · Pedro de Sousa</span>
-    <span><a href="/">pdscreative.com</a> · <a href="mailto:pedro.de.sousa@hotmail.co.uk">pedro.de.sousa@hotmail.co.uk</a> · <a href="tel:+447356203744">07356 203744</a></span>
+    <span><a href="/">pdscreative.com</a> · <a href="mailto:hello@pdscreative.com">hello@pdscreative.com</a> · <a href="tel:+447356203744">07356 203744</a></span>
   </div>
 </footer>
 
@@ -290,7 +290,7 @@ footer a{color:var(--muted);text-decoration:none}
         $('bookForm').hidden = true; $('done').hidden = false;
         $('doneText').textContent = 'Thanks '+name.split(' ')[0]+'. Your '+callType().toLowerCase()+' is requested for '+when+'. Pedro will confirm by email shortly.';
         const title = 'PDS Creative free AI check with Pedro de Sousa';
-        const details = callType()+': free AI Opportunity Check for '+company+'. Questions? pedro.de.sousa@hotmail.co.uk / 07356 203744';
+        const details = callType()+': free AI Opportunity Check for '+company+'. Questions? hello@pdscreative.com / 07356 203744';
         const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//PDS Creative//Book a call//EN','BEGIN:VEVENT','UID:'+Date.now()+'@pdscreative.com','DTSTAMP:'+icsStamp(new Date()),'DTSTART:'+icsStamp(start),'DTEND:'+icsStamp(end),'SUMMARY:'+title,'DESCRIPTION:'+details.replace(/,/g,'\\,'),'END:VEVENT','END:VCALENDAR'].join('\r\n');
         $('icsLink').href = URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
         $('gcalLink').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&dates='+icsStamp(start)+'/'+icsStamp(end)+'&details='+encodeURIComponent(details);
@@ -298,7 +298,7 @@ footer a{color:var(--muted);text-decoration:none}
       })
       .catch(()=>{
         $('err').hidden = false;
-        $('err').textContent = "Sorry, that didn't go through. Please try again, or email pedro.de.sousa@hotmail.co.uk.";
+        $('err').textContent = "Sorry, that didn't go through. Please try again, or email hello@pdscreative.com.";
         $('submit').disabled = false; $('submit').textContent = 'Book my free AI check';
       });
   });

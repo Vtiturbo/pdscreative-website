@@ -7,7 +7,7 @@ Prices exclude VAT. Software and AI usage are paid by the client at cost, on the
 
 BRAND = "PDS Creative"
 EDITION = "January 2027"
-EMAIL = "pedro.de.sousa@hotmail.co.uk"
+EMAIL = "hello@pdscreative.com"
 SITE = "pdscreative.com"
 PDF = "PDS-Pricing-and-Packages.pdf"
 
