@@ -33,7 +33,7 @@ LOGO = """<svg viewBox="0 0 32 32" width="34" height="34"><rect width="32" heigh
 
 
 def foot(n):
-    return f"<div class='foot'><span>PDS Creative · AI automation for UK businesses</span><span>{P.EMAIL} · {P.SITE}</span><span>Page {n} of 3</span></div>"
+    return f"<div class='foot'><span>PDS Creative · AI SEO, local SEO and AI automation</span><span>{P.EMAIL} · {P.SITE}</span><span>Page {n} of 3</span></div>"
 
 
 lo = lambda g: min(v["price"] for v in g.values())
@@ -131,8 +131,8 @@ h3{{font:600 11pt 'Instrument Sans';margin:0 0 2.5mm;color:#0E1015}}
 <section class="page">
   <div class="top"><div class="brand">{LOGO}<span class="bt"><span>PDS Creative</span><span class="tag">AI Search &amp; Growth</span></span></div><span class="ed">Pricing &amp; packages · {e(P.EDITION)}</span></div>
   <div class="hero">
-    <h1>Put AI to work in your business. <span>Get your hours back.</span></h1>
-    <p>We find the repetitive work eating your week, then hand it to AI: automated workflows, AI assistants and chatbots that work with the tools you already use. Fixed, published prices, shown next to what UK agencies charge.</p>
+    <h1>Get found on Google and ChatGPT. <span>Stay ahead every month.</span></h1>
+    <p>AI SEO and local SEO for UK small businesses. We check whether Google and AI tools like ChatGPT recommend you or your competitors, fix what's holding you back, and build the automations and chatbots that save your team time. Fixed, published prices, shown next to what UK agencies charge.</p>
     <div class="tiles">
       <div><span>Start here</span><b>Free</b><span>30-minute AI check</span></div>
       <div><span>AI Growth Audit</span><b>from {gbp(lo(P.AUDIT))}</b><span>Written plan with costs</span></div>

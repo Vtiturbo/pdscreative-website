@@ -108,7 +108,7 @@ def page(slug, title, desc, body, faqs, schema_extra=None):
 </main>
 <footer>
   <div class="wrap">
-    <div><b style="color:var(--fg);font-family:var(--f-display)">PDS Creative</b><p style="margin-top:6px">AI automation agency and AI consultant for UK businesses. Based in Hertfordshire.<br>Pedro de Sousa · <a href="mailto:{P.EMAIL}">{P.EMAIL}</a></p></div>
+    <div><b style="color:var(--fg);font-family:var(--f-display)">PDS Creative</b><p style="margin-top:6px">AI SEO agency, local SEO and AI automation for UK small businesses. Based in Hertfordshire.<br>Pedro de Sousa · <a href="mailto:{P.EMAIL}">{P.EMAIL}</a></p></div>
     <nav aria-label="Footer"><a href="/">Home</a><a href="/ai-growth-audit">AI Growth Audit</a><a href="/ai-for-accountants">AI for accountants</a><a href="/ai-automation-cost-uk">AI automation costs UK</a><a href="/pricing">Pricing</a><a href="/book-a-call">Book a free AI check</a></nav>
   </div>
 </footer>

@@ -299,7 +299,7 @@ tbody th .tag{{margin-top:6px}}
 
 <footer>
   <div class="wrap">
-    <div><b style="color:var(--fg);font-family:var(--f-display)">PDS Creative</b><p style="margin-top:6px">AI automation for UK businesses. Based in Hertfordshire.<br>Pedro de Sousa · <a href="mailto:{P.EMAIL}">{P.EMAIL}</a></p></div>
+    <div><b style="color:var(--fg);font-family:var(--f-display)">PDS Creative</b><p style="margin-top:6px">AI SEO, local SEO and AI automation for UK small businesses. Based in Hertfordshire.<br>Pedro de Sousa · <a href="mailto:{P.EMAIL}">{P.EMAIL}</a></p></div>
     <nav aria-label="Footer"><a href="/">Home</a><a href="{P.PDF}">Price list PDF</a><a href="/book-a-call">Book a free AI check</a><a href="/client-login">Client login</a></nav>
   </div>
 </footer>
