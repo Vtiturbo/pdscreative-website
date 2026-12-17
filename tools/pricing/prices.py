@@ -32,10 +32,10 @@ FREE_CHECK = {
 
 AUDIT = {
     "small": {"name": "AI Growth Audit", "size": "Up to 10 staff", "price": 695, "days": "About 1 week",
-              "desc": "How you're found on Google and in AI answers like ChatGPT, what happens to every enquiry, and where admin hours leak. You get a written plan with costs and a 90-day order of work.",
+              "desc": "Whether Google and AI tools like ChatGPT recommend you, the questions customers ask most, and how you compare with competitors. You get a written plan with costs and a 90-day order of work.",
               "uk": (750, 799, ("aap_pr", "hoursback"))},
     "team": {"name": "AI Growth Audit", "size": "11 to 50 staff", "price": 1295, "days": "About 2 weeks",
-             "desc": "The same audit for larger teams: marketing, sales and operations, with interviews across each department and a roadmap for each.",
+             "desc": "The same audit for larger teams, across each service line or location, with a roadmap for each.",
              "uk": (2500, 2500, ("aap_pr",)), "uk_note": "AI readiness assessment"},
 }
 

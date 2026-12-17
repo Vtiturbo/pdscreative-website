@@ -84,9 +84,10 @@ def page(slug, title, desc, body, faqs, schema_extra=None):
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <ul class="nav-links" id="links">
       <li><a href="/ai-growth-audit"{' aria-current="page"' if slug == 'ai-growth-audit.html' else ''}>AI Growth Audit</a></li>
+      <li><a href="/growth-autopilot">Growth Autopilot</a></li>
       <li><a href="/what-we-can-build">What we can build</a></li>
       <li><a href="/pricing">Pricing</a></li>
-      <li><a href="/ai-automation-cost-uk"{' aria-current="page"' if slug == 'ai-automation-cost-uk.html' else ''}>Cost guide</a></li>
+      <li><a href="/faq">FAQ</a></li>
       <li><a href="/client-login">Client login</a></li>
     </ul>
     <a class="btn btn-prime nav-cta" href="/book-a-call?src={slug.split('.')[0]}">Free AI check</a>
@@ -133,9 +134,9 @@ A = P.AUDIT
 audit_body = f"""
 <section class="lp-hero">
   <div class="wrap">
-    <span class="eyebrow">AI Growth Audit · AI visibility audit · automation audit</span>
-    <h1>How customers find you, and <span class="grad">where AI can save you hours</span></h1>
-    <p class="lede">Most AI automation agencies start with admin. Most marketing agencies stop at marketing. The AI Growth Audit checks both: how you show up on Google and in AI answers like ChatGPT, what happens to every enquiry, and which jobs to hand to AI first.</p>
+    <span class="eyebrow">AI Growth Audit · AI visibility audit</span>
+    <h1>See how Google and AI <span class="grad">see your business</span></h1>
+    <p class="lede">You can test your own phone and contact form. What you can't see is whether ChatGPT and Google recommend you, what your customers are asking, and why a competitor gets named instead. The AI Growth Audit shows you, then tells you exactly what to fix.</p>
     <div class="btns"><a class="btn btn-prime" href="/book-a-call?src=ai-growth-audit">Start with a free AI check</a><a class="btn" href="/pricing#audit">Audit prices</a></div>
   </div>
 </section>
@@ -143,9 +144,9 @@ audit_body = f"""
   <div class="wrap">
     <div class="head"><span class="eyebrow">What we check</span><h2>Three parts, one plan</h2></div>
     <div class="num">
-      <div class="panel"><h3>Found: Google and AI search visibility</h3><p>What ChatGPT, Gemini, Perplexity and Google's AI Overviews say when someone asks for a business like yours, and whether you are named or your competitors are. We also check your Google Business Profile, reviews, service pages and the information AI tools read about you.</p></div>
-      <div class="panel"><h3>Enquiries: from first contact to booking</h3><p>We trace every way a customer reaches you (phone, website form, email, WhatsApp, social messages) and test how fast each gets a reply, what gets missed, and how often a quote turns into a booking.</p></div>
-      <div class="panel"><h3>Admin: where the hours go</h3><p>We interview you and your team, list the repetitive jobs and score each by hours saved and effort, so you only automate what pays back.</p></div>
+      <div class="panel"><h3>Found: do Google and AI recommend you?</h3><p>We ask ChatGPT, Gemini, Perplexity and Google's AI Overviews the questions your customers ask, and record who they name and how they describe you. We also check your Google Business Profile, reviews and the information AI tools read about you.</p></div>
+      <div class="panel"><h3>Asked: what customers want to know</h3><p>We find the questions people ask most about your kind of business on Google and AI tools, with how often they're searched, then check whether your website and Google profile answer them. AI tools quote the businesses that do.</p></div>
+      <div class="panel"><h3>Compared: why competitors get picked</h3><p>We put you side by side with the businesses that get recommended instead: reviews, Google profile, the questions they answer, their service pages and where they're listed. You see exactly where the gap is.</p></div>
     </div>
   </div>
 </section>
@@ -153,8 +154,8 @@ audit_body = f"""
   <div class="wrap grid2" style="align-items:start">
     <div><div class="head"><span class="eyebrow">What you get</span><h2>A plan you can act on</h2></div>
     {ticks(["<b>AI visibility scorecard:</b> you against three local competitors in ChatGPT, Gemini, Perplexity and Google",
-            "<b>Enquiry map:</b> every route in, the gaps and the fixes",
-            "<b>Admin scorecard:</b> every task ranked by hours saved and effort",
+            "<b>Question map:</b> the questions customers ask most, and which ones you answer",
+            "<b>Competitor comparison:</b> reviews, Google profile, listings and pages, side by side",
             "<b>90-day plan</b> with fixed prices for each step, whether you build it with us or not",
             "<b>A walkthrough call</b> to go through it together"])}</div>
     <div class="panel"><h3 style="margin-bottom:10px">Price</h3>
@@ -166,11 +167,11 @@ audit_body = f"""
 """
 audit_faqs = [
     ("What is an AI visibility audit?", "An AI visibility audit checks whether AI tools such as ChatGPT, Gemini, Perplexity and Google's AI Overviews mention or recommend your business when people ask for what you sell, how they describe you, and which competitors they name instead. It then sets out what to fix."),
-    ("How is this different from a marketing audit?", "A marketing audit looks at how you attract customers. The AI Growth Audit does that, adds AI search visibility, and follows every enquiry through to a booking and the admin behind it, so the plan covers getting customers and saving time together."),
+    ("How is this different from a marketing audit?", "A typical marketing audit looks at your website and adverts. The AI Growth Audit looks at what you can't see for yourself: whether AI tools like ChatGPT recommend you, the questions customers ask about your kind of business, and how you compare with the competitors those tools name instead."),
     ("Do you need access to our systems?", "Not for the audit. We work from interviews, your public presence and screenshots you share. Access is only needed later if you choose to build the automations."),
     ("How long does it take?", f"About a week for businesses with up to 10 staff and about two weeks for 11 to 50 staff."),
 ]
-audit_service = {"@context": "https://schema.org", "@type": "Service", "name": "AI Growth Audit", "serviceType": "AI visibility, marketing and automation audit",
+audit_service = {"@context": "https://schema.org", "@type": "Service", "name": "AI Growth Audit", "serviceType": "AI visibility and local search audit",
                  "provider": {"@type": "ProfessionalService", "@id": "https://pdscreative.com/#org", "name": "PDS Creative", "url": "https://pdscreative.com/"}, "areaServed": "United Kingdom",
                  "offers": {"@type": "Offer", "price": str(A['small']['price']), "priceCurrency": "GBP"}}
 
@@ -261,7 +262,7 @@ cost_faqs = [
 
 PAGES = [
     ("ai-growth-audit.html", "AI Growth Audit: AI Visibility & Automation | PDS Creative",
-     "One audit for getting customers and saving time: what ChatGPT and Google say about you, where enquiries go, and what to automate. UK, fixed price.",
+     "See whether ChatGPT and Google recommend you, what customers ask, and why competitors get named instead. A fixed-price AI visibility audit for UK businesses.",
      audit_body, audit_faqs, audit_service),
     ("ai-for-accountants.html", "AI for Accountants UK: Practice Automation | PDS Creative",
      "AI automation for UK accountancy practices: onboarding, records chasing, inbox triage and data capture, built around Xero, QuickBooks and Sage.",

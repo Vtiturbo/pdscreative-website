@@ -117,10 +117,10 @@ PAGE_HTML = f"""<!doctype html>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <ul class="nav-links" id="links">
       <li><a href="/ai-growth-audit">AI Growth Audit</a></li>
-      <li><a href="/#growth-autopilot">Growth Autopilot</a></li>
+      <li><a href="/growth-autopilot">Growth Autopilot</a></li>
       <li><a href="/what-we-can-build">What we can build</a></li>
       <li><a href="/pricing" aria-current="page">Pricing</a></li>
-      <li><a href="/#faq">FAQ</a></li>
+      <li><a href="/faq">FAQ</a></li>
       <li><a href="/client-login">Client login</a></li>
     </ul>
     <a class="btn btn-prime nav-cta" href="/book-a-call?src=pricing">Free AI check</a>
@@ -168,7 +168,7 @@ PAGE_HTML = f"""<!doctype html>
     <div class="panel dash-note">
       <div><span class="eyebrow">Your client dashboard</span><h3>See exactly what you're paying for.</h3>
       <p>Every Growth Autopilot client gets their own private dashboard from day one: where you rank on Google, whether ChatGPT and other AI tools name you, what we checked, fixed and published, and what's next. It's updated every two weeks, and Pedro checks every update before you see it.</p></div>
-      <a class="btn" href="/#dashboard">See an example</a>
+      <a class="btn" href="/growth-autopilot#dashboard">See an example</a>
     </div>
   </div>
 </section>
