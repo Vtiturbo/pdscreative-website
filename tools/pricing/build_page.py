@@ -75,7 +75,7 @@ PAGE_HTML = f"""<!doctype html>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/site.css?v=20261217b">
+<link rel="stylesheet" href="/site.css?v=20261217c">
 <style>
 .p-hero{{padding-block:clamp(48px,7vw,88px) clamp(24px,4vw,40px)}}
 .p-hero h1{{margin:16px 0 18px;font-size:clamp(2.2rem,5vw,4rem)}}
@@ -159,7 +159,7 @@ PAGE_HTML = f"""<!doctype html>
 
 <section class="sec band alt" id="growth-autopilot">
   <div class="wrap">
-    <div class="head"><span class="eyebrow">Then every month</span><h2>3. Growth Autopilot: monthly AI SEO and local SEO</h2><p class="lede">Done for you and checked by a person. You never have to open Google Analytics.</p></div>
+    <div class="head"><span class="eyebrow">Then every month</span><h2>3. Growth Autopilot: monthly AI SEO and local SEO</h2><p class="lede">Done for you, and you never have to open Google Analytics.</p><p class="human-line"><b>A human behind the AI.</b> AI does the heavy lifting, and a real person checks every change before it goes live.</p></div>
     <div class="grid2">
       {card(core)}
       {card(plus)}

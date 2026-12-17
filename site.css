@@ -202,3 +202,6 @@ footer a:hover{color:var(--fg)}
 .dash-note p{color:var(--muted);margin:0;max-width:70ch}
 @media (max-width:860px){.dash{grid-template-columns:1fr}.dash-note{flex-direction:column;align-items:flex-start}}
 @media (max-width:520px){.dash-grid{grid-template-columns:minmax(0,1fr) repeat(4,46px);font-size:.82rem}.dash-grid .dh{font-size:.58rem;letter-spacing:0}.dash-grid>div{padding:9px 5px}.dash-grid .full{display:none}.dash-grid .short{display:inline}}
+
+.human-line{display:inline-block;margin-top:14px;padding:10px 16px;border:1px solid rgba(157,177,255,.3);border-radius:12px;background:var(--mint-soft);color:var(--fg);font-size:.96rem;max-width:62ch}
+.human-line b{color:var(--mint)}

@@ -5,7 +5,7 @@
 PDS Creative is an AI automation agency. It helps UK businesses with up to 50 staff get more customers and save admin time with AI. Its lead product, the AI Growth Audit, checks whether Google and AI tools (ChatGPT, Gemini, Perplexity, Google AI Overviews) recommend the business, which questions customers ask most and whether the business answers them, and how it compares with the competitors those tools name instead. PDS Creative then builds workflow automations, AI assistants and chatbots in the client's own accounts, at fixed, published prices.
 
 ## Growth Autopilot
-- A monthly service: every month PDS Creative checks how the business shows up on Google and AI search (ChatGPT, Gemini, Perplexity, Google AI Overviews), fixes what's weak, publishes updates and sends a plain-English report. Each client also gets a private dashboard, updated every two weeks, showing their Google rankings, which AI tools name them for the questions customers ask, and the work done. No rankings are guaranteed.
+- A monthly service: every month PDS Creative checks how the business shows up on Google and AI search (ChatGPT, Gemini, Perplexity, Google AI Overviews), fixes what's weak, publishes updates and sends a plain-English report. Each client also gets a private dashboard, updated every two weeks, showing their Google rankings, which AI tools name them for the questions customers ask, and the work done. AI does the heavy lifting and a real person checks every change before it goes live. No rankings are guaranteed.
 - Growth Autopilot: £295 a month. Growth Autopilot Plus: £495 a month (adds tracking against up to 3 competitors, two new pieces of content a month and a quarterly call). 3-month minimum, then rolling.
 
 ## What makes PDS Creative different

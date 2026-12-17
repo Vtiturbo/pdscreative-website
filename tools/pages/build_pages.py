@@ -74,7 +74,7 @@ def page(slug, title, desc, body, faqs, schema_extra=None):
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/site.css?v=20261217b">
+<link rel="stylesheet" href="/site.css?v=20261217c">
 <style>{CSS}</style>
 </head>
 <body>
