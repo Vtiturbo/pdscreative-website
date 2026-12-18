@@ -346,16 +346,17 @@ audit_body = f"""
 <section class="sec">
   <div class="wrap">
     <div class="head"><span class="eyebrow">What we check</span><h2>Everything the audit checks, in five parts</h2><p class="lede">We use professional SEO and AI search data tools, and a person checks every finding before it goes in your report.</p></div>
+    <ul aria-label="The audit in numbers" style="list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px"><li style="background:var(--alt);border-radius:16px;padding:14px 18px;min-width:0"><b style="display:block;font-size:1.5rem;font-weight:800;letter-spacing:-.02em;color:var(--fg)">6</b><span style="color:var(--muted);font-size:.9rem">AI tools tested</span></li><li style="background:var(--alt);border-radius:16px;padding:14px 18px;min-width:0"><b style="display:block;font-size:1.5rem;font-weight:800;letter-spacing:-.02em;color:var(--fg)">30+</b><span style="color:var(--muted);font-size:.9rem">real customer questions</span></li><li style="background:var(--alt);border-radius:16px;padding:14px 18px;min-width:0"><b style="display:block;font-size:1.5rem;font-weight:800;letter-spacing:-.02em;color:var(--fg)">25-point</b><span style="color:var(--muted);font-size:.9rem">Google Maps grid</span></li><li style="background:var(--alt);border-radius:16px;padding:14px 18px;min-width:0"><b style="display:block;font-size:1.5rem;font-weight:800;letter-spacing:-.02em;color:var(--fg)">100+</b><span style="color:var(--muted);font-size:.9rem">website checks</span></li><li style="background:var(--alt);border-radius:16px;padding:14px 18px;min-width:0"><b style="display:block;font-size:1.5rem;font-weight:800;letter-spacing:-.02em;color:var(--fg)">Top 5</b><span style="color:var(--muted);font-size:.9rem">competitors compared</span></li><li style="background:var(--alt);border-radius:16px;padding:14px 18px;min-width:0"><b style="display:block;font-size:1.5rem;font-weight:800;letter-spacing:-.02em;color:var(--fg)">5</b><span style="color:var(--muted);font-size:.9rem">working days to deliver</span></li></ul>
     <div class="num">
       <div class="panel"><h3>Found in AI search: do AI tools recommend you?</h3>
-        {ticks(["We ask ChatGPT, Gemini, Claude, Perplexity and Google's AI Overviews the questions your customers ask, and record whether you're named, in what position and how you're described",
+        {ticks(["We ask 6 AI tools (ChatGPT, Gemini, Claude, Perplexity, Google's AI Overviews and AI Mode) 30+ real questions your customers ask, and record whether you're named, in what position and how you're described",
                 "Every website each AI answer quotes, in ranked order, so you know which sources AI tools trust in your area",
                 "The prompts people actually type into AI tools about your kind of business",
                 "Whether AI tools' crawlers (ChatGPT, Claude, Perplexity and Google's AI) are allowed to read your website"])}</div>
       <div class="panel"><h3>Found on Google: where you show up today</h3>
         {ticks(["The search phrases that bring in customers, with monthly searches, how hard each is to rank for and the Google results behind each one",
                 "Where you rank for each phrase today, on mobile and desktop, in your own town",
-                "Where you appear on Google Maps across your area, point by point on a map grid",
+                "Where you appear on Google Maps across your area, point by point on a 25-point map grid",
                 "Your Google Business Profile: categories, completeness, photos, reviews and your replies",
                 "With your read-only permission, your Google Search Console: clicks, impressions, the searches that show you and the pages Google has indexed"])}</div>
       <div class="panel"><h3>Asked: what customers want to know</h3>
@@ -366,7 +367,7 @@ audit_body = f"""
                 "Page speed and experience on mobile and desktop, measured with Google Lighthouse",
                 "A site health score, so you can see it rise once the fixes are done"])}</div>
       <div class="panel"><h3>Compared: why competitors get picked</h3>
-        {ticks(["Up to three competitors side by side: reviews, Google profile, the questions they answer and their service pages",
+        {ticks(["Your top 5 competitors side by side: reviews, Google profile, the questions they answer and their service pages",
                 "Their estimated search traffic, the phrases they rank for that you don't, and their best-performing pages",
                 "Their backlinks, meaning the websites that link to them, and which of those sites don't link to you",
                 "Your own backlinks: who links to you, links won or lost, and any spammy links worth removing"])}</div>
