@@ -97,7 +97,7 @@ PACKAGES = {
 # Growth Autopilot: monthly AI SEO and local SEO (added 17 Dec 2026).
 AUTOPILOT = {
     "core": {"name": "Growth Autopilot", "price": 295, "best": "Most small businesses",
-             "lines": ["A monthly check of how Google, ChatGPT, Gemini and Perplexity answer the questions your customers ask",
+             "lines": ["A check every two weeks of how Google, ChatGPT, Gemini and Perplexity answer the questions your customers ask",
                        "Google Business Profile optimisation: posts, photos and details kept fresh",
                        "Review requests sent and replies drafted for you",
                        "One website or local-page update a month, on the things Google and AI tools read",
