@@ -101,7 +101,7 @@ AUTOPILOT = {
                        "Google Business Profile optimisation: posts, photos and details kept fresh",
                        "Review requests sent and replies drafted for you",
                        "One website or local-page update a month, on the things Google and AI tools read",
-                       "Website built by PDS Creative? Ask for any change in your dashboard and it's live on your site within 24 hours",
+                       "Website built by PDS Creative? Ask for any change in your dashboard and it's live on your site within one working day",
                        "Your own private dashboard, updated every two weeks: where you rank, what AI tools say about you, and what we did",
                        "A one-page, plain-English report each month: what changed and what's next"]},
     "plus": {"name": "Growth Autopilot Plus", "price": 495, "best": "Busy markets with strong competitors", "popular": True,
@@ -118,7 +118,7 @@ WEBSITE = {"name": "Website rebuild", "price": 1495, "from": True, "size": "Smal
                      "Fast on phones, with no broken links and clean code Google and AI tools can read",
                      "Structured data on every page, so AI tools know who you are, where you work and what you do",
                      "Connected to Growth Autopilot, so SEO changes go straight onto your site, in sync",
-                     "Ask for changes in your client dashboard and they're done on your site within 24 hours",
+                     "Ask for changes in your client dashboard and they're done on your site within one working day",
                      "You own the code and the domain"],
            "hosting": 19,
            "hosting_note": "Hosting is included while you're on Growth Autopilot. Without it, we host and look after your site for £19 a month, or you take your code with you."}
