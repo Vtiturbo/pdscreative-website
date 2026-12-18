@@ -125,7 +125,11 @@ footer a{color:var(--muted);text-decoration:none}
       <form id="bookForm" novalidate>
         <div style="display:grid;gap:24px">
           <div>
-            <p class="step-h"><b>1</b>How should we talk?</p>
+            <p class="step-h"><b>1</b>Your website</p>
+            <div class="fields"><label class="f full">We'll check it before the call<input id="fWeb" name="website" inputmode="url" autocomplete="url" placeholder="e.g. yourbusiness.co.uk" required></label></div>
+          </div>
+          <div>
+            <p class="step-h"><b>2</b>How should we talk?</p>
             <div class="seg">
               <label class="opt"><input type="radio" name="call_type" value="Video call" checked><span>Video call</span></label>
               <label class="opt"><input type="radio" name="call_type" value="Phone call"><span>Phone call</span></label>
@@ -133,18 +137,18 @@ footer a{color:var(--muted);text-decoration:none}
           </div>
 
           <div>
-            <p class="step-h"><b>2</b>Pick a day</p>
+            <p class="step-h"><b>3</b>Pick a day</p>
             <div class="days" id="days" role="radiogroup" aria-label="Day"></div>
           </div>
 
           <div>
-            <p class="step-h"><b>3</b>Pick a time <span class="mono" style="color:var(--dim)">UK time</span></p>
+            <p class="step-h"><b>4</b>Pick a time <span class="mono" style="color:var(--dim)">UK time</span></p>
             <div class="times" id="times" role="radiogroup" aria-label="Time"></div>
             <p class="hint" id="timeHint">Choose a day first.</p>
           </div>
 
           <div>
-            <p class="step-h"><b>4</b>Your details</p>
+            <p class="step-h"><b>5</b>Your details</p>
             <div class="fields">
               <label class="f">Your name<input id="fName" name="name" autocomplete="name" required></label>
               <label class="f">Company<input id="fCompany" name="company" autocomplete="organization" required></label>
@@ -256,7 +260,7 @@ footer a{color:var(--muted);text-decoration:none}
   const callType = () => document.querySelector('input[name="call_type"]:checked').value;
   function valid(){
     const email = $('fEmail').value.trim();
-    return day && time && $('fName').value.trim() && $('fCompany').value.trim() && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && $('fPhone').value.replace(/\D/g,'').length >= 7;
+    return day && time && /\S+\.\S+/.test($('fWeb').value.trim()) && $('fName').value.trim() && $('fCompany').value.trim() && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && $('fPhone').value.replace(/\D/g,'').length >= 7;
   }
   function update(){
     if(day && time){
@@ -265,13 +269,14 @@ footer a{color:var(--muted);text-decoration:none}
     } else $('summary').hidden = true;
     $('submit').disabled = !valid();
   }
-  ['fName','fCompany','fEmail','fPhone'].forEach(id=>$(id).addEventListener('input',update));
+  ['fWeb','fName','fCompany','fEmail','fPhone'].forEach(id=>$(id).addEventListener('input',update));
   document.querySelectorAll('input[name="call_type"]').forEach(r=>r.addEventListener('change',update));
 
   /* Prefill from the outreach email link, e.g. ?company=Bright%20Bean%20Coffee%20Ltd&name=Sarah */
   const q = new URLSearchParams(location.search);
   if(q.get('company')) $('fCompany').value = q.get('company').slice(0,120);
   if(q.get('name')) $('fName').value = q.get('name').slice(0,80);
+  if(q.get('website')) $('fWeb').value = q.get('website').slice(0,200);
 
   function icsStamp(d){ return d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,''); }
 
@@ -286,6 +291,8 @@ footer a{color:var(--muted);text-decoration:none}
     fd.append('call_type',callType());
     fd.append('when',when);
     fd.append('start_utc',start.toISOString());
+    let web = $('fWeb').value.trim(); if(!/^https?:\/\//i.test(web)) web = 'https://' + web;
+    fd.append('website',web);
     fd.append('name',name);
     fd.append('company',company);
     fd.append('email',$('fEmail').value.trim());
