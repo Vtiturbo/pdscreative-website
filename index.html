@@ -68,6 +68,22 @@
 .trust-band{padding-block:clamp(36px,5vw,56px)}
 .trust li{display:flex;align-items:center;gap:8px}
 .trust svg{width:18px;height:18px;color:var(--blue)}
+.fc{width:min(580px,calc(100% - 32px));max-height:calc(100dvh - 32px);border:0;border-radius:28px;padding:clamp(24px,4vw,40px);color:var(--fg);background:#fff;box-shadow:0 30px 80px -20px rgba(14,16,21,.45)}
+.fc::backdrop{background:rgba(14,16,21,.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.fc[open]{animation:fc-in .35s var(--ease)}
+@keyframes fc-in{from{opacity:0;transform:translateY(12px) scale(.98)}}
+.fc h2{font-size:clamp(1.7rem,4vw,2.2rem);margin:10px 0 8px}
+.fc-sub{color:var(--muted);margin-bottom:22px}
+.fc label{display:grid;gap:6px;font-size:.92rem;font-weight:600}
+.fc .chips label{display:block}
+.fc-web{margin-bottom:16px;font-size:1rem!important}
+.fc-web input{font-size:1.15rem;padding:16px 18px;border-color:var(--blue);box-shadow:0 0 0 4px rgba(67,86,224,.1)}
+.fc-q{display:block;font-size:.92rem;font-weight:600;margin-bottom:10px}
+.fc-go{margin-top:20px}
+.fc-fine{font-size:.8rem;color:var(--dim);margin-top:12px}
+.fc-x{position:absolute;top:16px;right:16px;width:40px;height:40px;border:0;border-radius:50%;background:var(--alt);color:var(--muted);display:grid;place-items:center;cursor:pointer}
+.fc-x:hover{color:var(--fg)}
+.fc-x svg{width:18px;height:18px}
 </style>
 </head>
 <body>
@@ -208,6 +224,35 @@
 </section>
 </main>
 
+<dialog class="fc" id="fc" aria-labelledby="fc-h">
+  <button class="fc-x" type="button" id="fcClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div id="fcBody">
+    <span class="eyebrow">Free check</span>
+    <h2 id="fc-h">Let's look at your website</h2>
+    <p class="fc-sub">We'll check how Google and AI tools like ChatGPT see your site, then send you three quick fixes to get found more often. Free, with no obligation.</p>
+    <form id="fcForm" novalidate>
+      <input type="hidden" name="_subject" value="New free check request">
+      <input type="hidden" name="form" value="Free check request (homepage pop-up)">
+      <input type="hidden" name="source" id="fcSrc" value="home">
+      <label class="fc-web">Your website<input name="website" id="fcWeb" inputmode="url" autocomplete="url" placeholder="e.g. yourbusiness.co.uk" required></label>
+      <div class="form-grid">
+        <label>Your name<input name="name" autocomplete="name" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        <label class="full">Phone (optional)<input name="phone" type="tel" autocomplete="tel"></label>
+        <div class="full"><span class="fc-q">Would you like a quick call to explain how it works?</span>
+          <div class="chips">
+            <label><input type="radio" name="call" value="Yes, please call me"><span>Yes, please call me</span></label>
+            <label><input type="radio" name="call" value="No, just email me the results"><span>No, just email me</span></label>
+          </div>
+        </div>
+      </div>
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none">
+      <div class="btns fc-go"><button class="btn btn-prime" type="submit">Get my free check</button><span class="status" id="fcStatus" role="status" aria-live="polite"></span></div>
+      <p class="fc-fine">We only use your details for this check, and never share them.</p>
+    </form>
+  </div>
+</dialog>
+
 <footer>
   <div class="wrap">
     <div><b style="color:var(--fg)">PDS Creative</b><p>AI SEO, local SEO and AI automation for UK small businesses. Based in Hertfordshire. Pedro de Sousa · <a href="mailto:hello@pdscreative.com">hello@pdscreative.com</a></p></div>
@@ -240,6 +285,32 @@
       .catch(() => { status.className = 'status err'; status.textContent = 'Sorry, that didn\'t send. Please email hello@pdscreative.com.'; })
       .finally(() => { btn.disabled = false; });
   });
+  // Free check pop-up: the free check buttons open it (without JavaScript they still go to /book-a-call)
+  const fc = $('fc'), fcForm = $('fcForm'), fcStatus = $('fcStatus');
+  if (fc && typeof fc.showModal === 'function') {
+    document.querySelectorAll('a[href^="/book-a-call"]').forEach(a => a.addEventListener('click', e => {
+      if (a.closest('footer') || a.closest('#contact')) return;
+      e.preventDefault();
+      $('fcSrc').value = new URL(a.href, location.href).searchParams.get('src') || (a.classList.contains('nav-cta') ? 'nav' : 'home');
+      fc.showModal(); $('fcWeb').focus();
+    }));
+    $('fcClose').addEventListener('click', () => fc.close());
+    fc.addEventListener('click', e => { if (e.target === fc) fc.close(); });
+    fcForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const f = fcForm.elements;
+      let web = f['website'].value.trim();
+      if (!/\S+\.\S+/.test(web) || !f['name'].value.trim() || !/^\S+@\S+\.\S+$/.test(f['email'].value)) {
+        fcStatus.className = 'status err'; fcStatus.textContent = 'Please add your website, your name and a valid email.'; return;
+      }
+      if (!/^https?:\/\//i.test(web)) { web = 'https://' + web; f['website'].value = web; }
+      const btn = fcForm.querySelector('button[type=submit]'); btn.disabled = true; fcStatus.className = 'status'; fcStatus.textContent = 'Sending…';
+      fetch(FORM_ENDPOINT, {method:'POST', headers:{'Accept':'application/json'}, body:new FormData(fcForm)})
+        .then(r => { if(!r.ok) throw new Error(r.status); })
+        .then(() => { $('fcBody').innerHTML = '<span class="eyebrow">Free check</span><h2 id="fc-h">Thanks, we\'re on it</h2><p class="fc-sub">We\'ll look at your website and be in touch within one working day.</p><div class="btns fc-go"><button class="btn" type="button" onclick="document.getElementById(\'fc\').close()">Close</button></div>'; })
+        .catch(() => { fcStatus.className = 'status err'; fcStatus.textContent = 'Sorry, that didn\'t send. Please email hello@pdscreative.com.'; btn.disabled = false; });
+    });
+  }
 })();
 </script>
 <!-- Chatbot paused until it is fully working. To turn it back on, remove this comment wrapper: <script src="/chat.js?v=20261217b" defer></script> -->
