@@ -14,7 +14,7 @@ PDS Creative is an AI automation agency. It helps UK businesses with up to 50 st
 - The client owns everything built; client data is never used to train AI.
 
 ## Services and prices (excluding VAT)
-- Free AI Opportunity Check: free. A 30-minute video call, a snapshot of what ChatGPT and Google say about your business, and a one-page list of three quick wins.
+- Free AI Audit: free. A 30-minute video call, a snapshot of what ChatGPT and Google say about your business, and a one-page list of three quick wins.
 - AI Growth Audit (Up to 10 staff): £695, about 1 week. Whether Google and AI tools like ChatGPT recommend you, the questions customers ask most, and how you compare with competitors, including the websites that link to them (backlinks). You get a written plan with costs and a 90-day order of work.
 - AI Growth Audit (11 to 50 staff): £1,295, about 2 weeks. The same audit for larger teams, across each service line or location, with a roadmap for each.
 - Quick Win: £795, live in 5 working days. One workflow automated end to end, e.g. enquiry to quote to calendar booking.
@@ -38,7 +38,7 @@ PDS Creative is an AI automation agency. It helps UK businesses with up to 50 st
 - [Full price list (PDF)](https://pdscreative.com/PDS-Pricing-and-Packages.pdf): build prices and care plans
 - [AI automation cost UK](https://pdscreative.com/ai-automation-cost-uk): typical UK prices with sources, and ours
 - [AI for accountants](https://pdscreative.com/ai-for-accountants): automation for UK accountancy practices
-- [Book a free AI check](https://pdscreative.com/book-a-call): free 30-minute call
+- [Book a free AI audit](https://pdscreative.com/book-a-call): free 30-minute call
 
 ## Facts
 - Type: AI automation agency and AI consultancy

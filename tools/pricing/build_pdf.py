@@ -134,7 +134,7 @@ h3{{font:600 11pt 'Instrument Sans';margin:0 0 2.5mm;color:#0E1015}}
     <h1>Get found on Google and ChatGPT. <span>Stay ahead every month.</span></h1>
     <p>AI SEO and local SEO for UK small businesses. We check whether Google and AI tools like ChatGPT recommend you or your competitors, fix what's holding you back, and build the automations and chatbots that save your team time. Fixed, published prices, shown next to what UK agencies charge.</p>
     <div class="tiles">
-      <div><span>Start here</span><b>Free</b><span>30-minute AI check</span></div>
+      <div><span>Start here</span><b>Free</b><span>30-minute AI audit</span></div>
       <div><span>AI Growth Audit</span><b>from {gbp(lo(P.AUDIT))}</b><span>Written plan with costs</span></div>
       <div><span>Workflow automation</span><b>from {gbp(lo(P.AUTOMATION))}</b><span>Live in 5 working days</span></div>
       <div><span>Care plans</span><b>from {gbp(lo(P.CARE))}</b><span>per month</span></div>
@@ -165,7 +165,7 @@ h3{{font:600 11pt 'Instrument Sans';margin:0 0 2.5mm;color:#0E1015}}
   <p class="note">UK agencies' support plans start at £{c0['uk'][0]:,}–£{c0['uk'][1]:,} a month ({e(', '.join(n for n, _ in P.uk_links(c0)))}). 3-month minimum, then 30 days' notice.</p>
   <span class="eb">How it works</span><h2>From first call to AI that pays for itself</h2><p class="sub">The same clear steps for every client.</p>
   <div class="how">
-    <div><i>01</i><b>Free AI check</b>A 30-minute call and three quick wins, whether you work with us or not.</div>
+    <div><i>01</i><b>Free AI audit</b>A 30-minute call and three quick wins, whether you work with us or not.</div>
     <div><i>02</i><b>Audit &amp; roadmap</b>A written plan with fixed prices and the hours each step should save.</div>
     <div><i>03</i><b>Build &amp; test</b>Built, tested on your real work with you, and handed over with a video guide.</div>
     <div><i>04</i><b>Care &amp; grow</b>Monitoring, fast fixes, hours-saved reports and the next automation.</div>
@@ -174,7 +174,7 @@ h3{{font:600 11pt 'Instrument Sans';margin:0 0 2.5mm;color:#0E1015}}
     <div><h3>The small print, in plain English</h3><ul class="sm">{terms}</ul></div>
     <div><h3>Sources for typical UK prices</h3><ul class="src">{sources}</ul></div>
   </div>
-  <div class="end"><div><b>Book your free AI Opportunity Check</b><p>Pedro de Sousa · {P.EMAIL} · UK based, Hertfordshire</p></div><span class="cta">{P.SITE}/book-a-call</span></div>
+  <div class="end"><div><b>Book your free AI audit</b><p>Pedro de Sousa · {P.EMAIL} · UK based, Hertfordshire</p></div><span class="cta">{P.SITE}/book-a-call</span></div>
   {foot(3)}
 </section>
 </body></html>"""

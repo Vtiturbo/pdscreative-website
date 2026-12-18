@@ -10,7 +10,7 @@
   const FORM = 'https://formspree.io/f/mzeewrwl';
   const STORE = 'pds-chat-v1';
   const PROMPTS = ['Will ChatGPT recommend my business?', 'What does the AI Growth Audit cover?', 'Can AI answer my enquiries at night?', 'How does Growth Autopilot work?', 'Can you fix my slow website?'];
-  const CHIPS = ['What do you do?', 'Will AI search find my business?', 'How much does it cost?', 'Book a free AI check'];
+  const CHIPS = ['What do you do?', 'Will AI search find my business?', 'How much does it cost?', 'Book a free AI audit'];
   const WELCOME = "Hi, I'm PDS AI. I can tell you how we help businesses get found on Google and ChatGPT, and save hours with automation. What would you like to know?";
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -293,7 +293,7 @@
       if (!text) {
         if (!demo && location.hostname !== 'localhost' && !location.protocol.startsWith('file') && !/preview/.test(err.message)) {
           // live site and the AI is unavailable: be honest, offer the human route
-          text = "Sorry, I can't answer right now. You can book a free AI check at /book-a-call, or email hello@pdscreative.com and Pedro will reply within one working day.";
+          text = "Sorry, I can't answer right now. You can book a free AI audit at /book-a-call, or email hello@pdscreative.com and Pedro will reply within one working day.";
         } else { demo = true; if (!root.querySelector('.demo')) log.insertAdjacentHTML('afterbegin', '<div class="demo">Preview mode: answers are scripted until the AI key is added.</div>'); text = await fake(q, bub); }
       }
     }
@@ -307,13 +307,13 @@
   async function fake(q, bub){
     const s = q.toLowerCase();
     const A = [
-      [/book|call|check|contact|touch|talk/, "Happy to set that up. The best first step is the free AI Opportunity Check: a 30-minute video call, a snapshot of what ChatGPT and Google say about your business, and three quick wins. Book it at /book-a-call, or leave your details here.\n[[LEAD_FORM]]"],
-      [/cost|price|how much|£/, "It depends on what you need:\n- **Free AI check:** free, 30 minutes\n- **AI Growth Audit:** £695 for up to 10 staff, with your money back if it doesn't find 5 hours a week to save\n- **Growth Autopilot:** £295 or £495 a month\n\nBuilds like chatbots and automations are on /pricing."],
-      [/chatgpt|ai search|recommend|find|google/, "More customers now ask ChatGPT and Google's AI who to call. We check whether those tools name your business, who they name instead, and fix what's holding you back: your Google profile, reviews, and the pages AI tools read. The free AI check shows where you stand today."],
+      [/book|call|check|contact|touch|talk/, "Happy to set that up. The best first step is the free AI audit: a 30-minute video call, a snapshot of what ChatGPT and Google say about your business, and three quick wins. Book it at /book-a-call, or leave your details here.\n[[LEAD_FORM]]"],
+      [/cost|price|how much|£/, "It depends on what you need:\n- **Free AI audit:** free, 30 minutes\n- **AI Growth Audit:** £695 for up to 10 staff, with your money back if it doesn't find 5 hours a week to save\n- **Growth Autopilot:** £295 or £495 a month\n\nBuilds like chatbots and automations are on /pricing."],
+      [/chatgpt|ai search|recommend|find|google/, "More customers now ask ChatGPT and Google's AI who to call. We check whether those tools name your business, who they name instead, and fix what's holding you back: your Google profile, reviews, and the pages AI tools read. The free AI audit shows where you stand today."],
       [/website|slow|broken/, "We can build a fresh website designed for Google and AI search, or keep the design you like and rebuild the code behind it, so broken links and slow pages go away. Websites are quoted after a short call."],
     ];
     const hit = A.find(([r]) => r.test(s));
-    const full = hit ? hit[1] : "We help UK small businesses get found on Google and AI tools like ChatGPT, and save hours with automation: chatbots, workflows and AI assistants. Most people start with a free 30-minute AI check. What does your business do?";
+    const full = hit ? hit[1] : "We help UK small businesses get found on Google and AI tools like ChatGPT, and save hours with automation: chatbots, workflows and AI assistants. Most people start with a free 30-minute AI audit. What does your business do?";
     let out = '';
     await new Promise(r => setTimeout(r, 650));
     for (const w of full.split(/(\s+)/)){ out += w; bub.innerHTML = md(out); scroll(); await new Promise(r => setTimeout(r, 18)); }

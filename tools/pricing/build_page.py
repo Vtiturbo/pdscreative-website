@@ -1,6 +1,6 @@
 """Builds ../../pricing.html from prices.py. Run: python3 build_page.py
 
-Since 17 Dec 2026 the pricing page is deliberately simple: Growth Autopilot (two tiers), the free check and
+Since 17 Dec 2026 the pricing page is deliberately simple: Growth Autopilot (two tiers), the free AI audit and
 the AI Growth Audit, a comparison with hiring a marketer, and a link to the full price list PDF for builds.
 """
 import html, json, pathlib
@@ -23,7 +23,7 @@ save_plus = cost - plus["price"] * 12
 small, team = P.AUDIT["small"], P.AUDIT["team"]
 
 DESC = (f"Growth Autopilot monthly AI SEO and local SEO from {gbp(core['price'])} a month, "
-        f"the AI Growth Audit from {gbp(small['price'])} and a free AI check. Fixed UK prices.")
+        f"the AI Growth Audit from {gbp(small['price'])} and a free AI audit. Fixed UK prices.")
 
 def card(v):
     pop = v.get("popular")
@@ -34,7 +34,7 @@ def card(v):
       <p class="small">{e(v['best'])}</p>
       <p class="pr">{gbp(v['price'])}<span>/month</span></p>
       <ul>{lines}</ul>
-      <a class="btn{' btn-prime' if pop else ''}" href="/book-a-call?src=pricing-{'plus' if pop else 'core'}">Start with a free AI check</a>
+      <a class="btn{' btn-prime' if pop else ''}" href="/book-a-call?src=pricing-{'plus' if pop else 'core'}">Start with a free AI audit</a>
     </article>"""
 
 terms = "".join(f"<li>{e(t)}</li>" for t in P.AUTOPILOT_TERMS)
@@ -52,7 +52,7 @@ LD = json.dumps([
          "itemOffered": {"@type": "Service", "name": plus["name"], "description": "Everything in Growth Autopilot plus competitor tracking, two new pieces of content a month and a quarterly strategy call."}},
         {"@type": "Offer", "name": "AI Growth Audit (up to 10 staff)", "price": small["price"], "priceCurrency": "GBP", "itemOffered": {"@type": "Service", "name": "AI Growth Audit"}},
         {"@type": "Offer", "name": "AI Growth Audit (11 to 50 staff)", "price": team["price"], "priceCurrency": "GBP", "itemOffered": {"@type": "Service", "name": "AI Growth Audit"}},
-        {"@type": "Offer", "name": "Free AI Opportunity Check", "price": 0, "priceCurrency": "GBP", "itemOffered": {"@type": "Service", "name": "Free AI Opportunity Check"}}]},
+        {"@type": "Offer", "name": "Free AI Audit", "price": 0, "priceCurrency": "GBP", "itemOffered": {"@type": "Service", "name": "Free AI Audit"}}]},
     {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "PDS Creative", "item": "https://pdscreative.com/"},
         {"@type": "ListItem", "position": 2, "name": "Pricing", "item": "https://pdscreative.com/pricing"}]},
@@ -132,7 +132,7 @@ PAGE_HTML = f"""<!doctype html>
       <li><a href="/faq">FAQ</a></li>
       <li><a href="/client-login">Client login</a></li>
     </ul>
-    <a class="btn btn-prime nav-cta" href="/book-a-call?src=pricing">Free AI check</a>
+    <a class="btn btn-prime nav-cta" href="/book-a-call?src=pricing">Free AI audit</a>
   </div>
 </header>
 
@@ -141,19 +141,19 @@ PAGE_HTML = f"""<!doctype html>
   <div class="wrap">
     <span class="eyebrow">Pricing</span>
     <h1>Simple pricing. <span class="grad">No marketer's salary.</span></h1>
-    <p class="lede">Start with a free check. If it's worth it, the AI Growth Audit finds what's holding you back. Then Growth Autopilot keeps you climbing on Google and AI search, every month. Prices exclude VAT.</p>
+    <p class="lede">Start with a free AI audit. If it's worth it, the AI Growth Audit finds what's holding you back. Then Growth Autopilot keeps you climbing on Google and AI search, every month. Prices exclude VAT.</p>
   </div>
 </section>
 
 <section class="sec" id="audit" style="padding-top:0">
   <div class="wrap">
-    <div class="head"><span class="eyebrow">Start here</span><h2>1. Free AI check, then 2. the AI Growth Audit</h2></div>
+    <div class="head"><span class="eyebrow">Start here</span><h2>1. Free AI audit, then 2. the full AI Growth Audit</h2></div>
     <div class="steps2">
       <article class="panel">
-        <h3>Free AI check</h3>
+        <h3>Free AI audit</h3>
         <p class="pr">Free</p>
         <p class="small">{e(P.FREE_CHECK['desc'])}</p>
-        <a class="btn btn-prime" style="margin-top:auto;width:fit-content" href="/book-a-call?src=pricing-check">Book your free AI check</a>
+        <a class="btn btn-prime" style="margin-top:auto;width:fit-content" href="/book-a-call?src=pricing-check">Book your free AI audit</a>
       </article>
       <article class="panel">
         <h3>AI Growth Audit</h3>
@@ -204,7 +204,7 @@ PAGE_HTML = f"""<!doctype html>
 <footer>
   <div class="wrap">
     <div><b style="color:var(--fg);font-family:var(--f-display)">PDS Creative</b><p style="margin-top:6px">AI SEO, local SEO and AI automation for UK small businesses. Based in Hertfordshire.<br>Pedro de Sousa · <a href="mailto:{P.EMAIL}">{P.EMAIL}</a></p></div>
-    <nav aria-label="Footer"><a href="/">Home</a><a href="/what-we-can-build">What we can build</a><a href="{P.PDF}">Price list PDF</a><a href="/book-a-call">Book a free AI check</a><a href="/client-login">Client login</a></nav>
+    <nav aria-label="Footer"><a href="/">Home</a><a href="/what-we-can-build">What we can build</a><a href="{P.PDF}">Price list PDF</a><a href="/book-a-call">Book a free AI audit</a><a href="/client-login">Client login</a></nav>
   </div>
 </footer>
 
@@ -216,7 +216,7 @@ PAGE_HTML = f"""<!doctype html>
   $('links').addEventListener('click', e => {{ if(e.target.tagName === 'A'){{ nav.classList.remove('open'); burger.setAttribute('aria-expanded', false); }} }});
 }})();
 </script>
-<script src="/freecheck.js?v=20261218a" defer></script>
+<script src="/freecheck.js?v=20261218b" defer></script>
 <!-- Chatbot paused until it is fully working. To turn it back on, remove this comment wrapper: <script src="/chat.js?v=20261217b" defer></script> -->
 </body>
 </html>

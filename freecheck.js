@@ -1,4 +1,4 @@
-/* Free check pop-up, used on every page with the main menu.
+/* Free AI audit pop-up, used on every page with the main menu.
    Any link to /book-a-call opens a short form that starts with the visitor's website.
    Without JavaScript (or without <dialog> support) the links still go to /book-a-call.
    Sends to the same Formspree form as the homepage enquiry form. */
@@ -28,12 +28,12 @@
   var html = '' +
     '<button class="fc-x" type="button" data-fc-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
     '<div class="fc-body">' +
-      '<span class="eyebrow">Free check</span>' +
+      '<span class="eyebrow">Free AI audit</span>' +
       '<h2 id="fc-h">Let\'s look at your website</h2>' +
       '<p class="fc-sub">We\'ll check how Google and AI tools like ChatGPT see your site, then send you three quick fixes to get found more often. Free, with no obligation.</p>' +
       '<form novalidate>' +
-        '<input type="hidden" name="_subject" value="New free check request">' +
-        '<input type="hidden" name="form" value="Free check request (pop-up)">' +
+        '<input type="hidden" name="_subject" value="New free AI audit request">' +
+        '<input type="hidden" name="form" value="Free AI audit request (pop-up)">' +
         '<input type="hidden" name="source" value="">' +
         '<input type="hidden" name="page" value="">' +
         '<label class="fc-web">Your website<input name="website" inputmode="url" autocomplete="url" placeholder="e.g. yourbusiness.co.uk" required></label>' +
@@ -48,7 +48,7 @@
             '</div></div>' +
         '</div>' +
         '<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none">' +
-        '<div class="btns fc-go"><button class="btn btn-prime" type="submit">Get my free check</button><span class="status" role="status" aria-live="polite"></span></div>' +
+        '<div class="btns fc-go"><button class="btn btn-prime" type="submit">Get my free AI audit</button><span class="status" role="status" aria-live="polite"></span></div>' +
         '<p class="fc-fine">We only use your details for this check, and never share them.</p>' +
       '</form>' +
     '</div>';
@@ -92,7 +92,7 @@
         .then(function () {
           var book = '/book-a-call?src=pop-up&website=' + encodeURIComponent(web) + '&name=' + encodeURIComponent(name) + '&nopop=1';
           dlg.querySelector('.fc-body').innerHTML =
-            '<span class="eyebrow">Free check</span><h2 id="fc-h">Thanks, we\'re on it</h2>' +
+            '<span class="eyebrow">Free AI audit</span><h2 id="fc-h">Thanks, we\'re on it</h2>' +
             '<p class="fc-sub">We\'ll look at your website and be in touch within one working day.' + (wantsCall ? ' Want to pick a time for your call now?' : '') + '</p>' +
             '<div class="btns fc-go">' + (wantsCall ? '<a class="btn btn-prime" href="' + book + '">Pick a time</a>' : '') +
             '<button class="btn" type="button" data-fc-done>Close</button></div>';
