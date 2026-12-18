@@ -6,7 +6,9 @@ import html, json, math, pathlib, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools" / "pricing"))
+sys.path.insert(0, str(ROOT / "tools" / "pages"))
 import prices as P  # noqa: E402
+import steps as S  # noqa: E402  (the one set of 4 steps, shared with every page)
 
 e = html.escape
 gbp = lambda v: f"£{v:,}"
@@ -298,7 +300,7 @@ def page(slug, title, desc, body, faqs, schema_extra=None):
 </section>
 <section class="sec">
   <div class="wrap">
-    <div class="cta"><div><b>Book your free 30-minute AI check</b><p>A snapshot of what ChatGPT and Google say about you, and three quick wins. No obligation.</p></div><a class="btn btn-prime" href="/book-a-call?src={slug.split('.')[0]}">Book your free check</a></div>
+    <div class="cta"><div><b>Book your free 30-minute AI check</b><p>A snapshot of what ChatGPT and Google say about you, and three quick fixes to get found more often. No obligation.</p></div><a class="btn btn-prime" href="/book-a-call?src={slug.split('.')[0]}">Book your free check</a></div>
   </div>
 </section>
 </main>
@@ -335,6 +337,7 @@ audit_body = f"""
     <div class="btns"><a class="btn btn-prime" href="/book-a-call?src=ai-growth-audit">Start with a free AI check</a><a class="btn" href="/pricing#audit">Audit prices</a></div>
   </div>
 </section>
+{S.steps_html()}
 {"<style>"+DASH_CSS+"</style>"}{dashboard()}
 <section class="sec">
   <div class="wrap">

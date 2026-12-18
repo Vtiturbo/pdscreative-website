@@ -165,7 +165,7 @@ h3{{font:600 11pt 'Instrument Sans';margin:0 0 2.5mm;color:#0E1015}}
   <p class="note">UK agencies' support plans start at £{c0['uk'][0]:,}–£{c0['uk'][1]:,} a month ({e(', '.join(n for n, _ in P.uk_links(c0)))}). 3-month minimum, then 30 days' notice.</p>
   <span class="eb">How it works</span><h2>From first call to AI that pays for itself</h2><p class="sub">The same clear steps for every client.</p>
   <div class="how">
-    <div><i>01</i><b>Free AI check</b>A 30-minute call and three quick wins, whether you work with us or not.</div>
+    <div><i>01</i><b>Free AI check</b>A 30-minute call and three quick fixes to get found more often, whether you work with us or not.</div>
     <div><i>02</i><b>Audit &amp; roadmap</b>A written plan with fixed prices and the hours each step should save.</div>
     <div><i>03</i><b>Build &amp; test</b>Built, tested on your real work with you, and handed over with a video guide.</div>
     <div><i>04</i><b>Care &amp; grow</b>Monitoring, fast fixes, hours-saved reports and the next automation.</div>

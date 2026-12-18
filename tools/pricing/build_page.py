@@ -5,6 +5,9 @@ the AI Growth Audit, a comparison with hiring a marketer, and a link to the full
 """
 import html, json, pathlib
 import prices as P
+import sys as _sys
+_sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "pages"))
+import steps as S  # the one set of 4 steps, shared with every page
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 PAGE = ROOT / "pricing.html"
@@ -144,9 +147,11 @@ PAGE_HTML = f"""<!doctype html>
   </div>
 </section>
 
-<section class="sec" id="audit" style="padding-top:0">
+{S.steps_html()}
+
+<section class="sec" id="audit">
   <div class="wrap">
-    <div class="head"><span class="eyebrow">Start here</span><h2>1. Free AI check, then 2. the AI Growth Audit</h2></div>
+    <div class="head"><span class="eyebrow">Start here</span><h2>Free check, then the AI Growth Audit</h2></div>
     <div class="steps2">
       <article class="panel">
         <h3>Free AI check</h3>
@@ -167,7 +172,7 @@ PAGE_HTML = f"""<!doctype html>
 
 <section class="sec band alt" id="growth-autopilot">
   <div class="wrap">
-    <div class="head"><span class="eyebrow">Then every month</span><h2>3. Growth Autopilot: monthly AI SEO and local SEO</h2><p class="lede">Done for you, and you never have to open Google Analytics.</p><p class="human-line"><b>A human behind the AI.</b> AI does the heavy lifting, and a real person checks every change before it goes live.</p></div>
+    <div class="head"><span class="eyebrow">Then every month</span><h2>Growth Autopilot: monthly AI SEO and local SEO</h2><p class="lede">Done for you, and you never have to open Google Analytics.</p><p class="human-line"><b>A human behind the AI.</b> AI does the heavy lifting, and a real person checks every change before it goes live.</p></div>
     <div class="grid2">
       {card(core)}
       {card(plus)}

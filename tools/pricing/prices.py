@@ -27,7 +27,7 @@ SRC = {
 
 FREE_CHECK = {
     "name": "Free AI Opportunity Check",
-    "desc": "A 30-minute video call, a snapshot of what ChatGPT and Google say about your business, and a one-page list of three quick wins.",
+    "desc": "A 30-minute video call, a snapshot of what ChatGPT and Google say about your business, and a one-page list of three quick fixes to get found more often.",
 }
 
 AUDIT = {
