@@ -38,6 +38,8 @@ def card(v):
     </article>"""
 
 terms = "".join(f"<li>{e(t)}</li>" for t in P.AUTOPILOT_TERMS)
+W = P.WEBSITE
+web_lines = "".join(f"<li>{e(l)}</li>" for l in W["lines"])
 mx = cost
 bar = lambda v: f"{max(2, round(v / mx * 100))}%"
 
@@ -97,6 +99,11 @@ PAGE_HTML = f"""<!doctype html>
 .ap ul{{margin:6px 0 10px;padding-left:18px;color:var(--muted);display:grid;gap:6px}}
 .ap .btn{{margin-top:auto}}
 .terms{{color:var(--muted);display:grid;gap:8px;padding-left:18px;margin:0}}
+.web{{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,4vw,48px);align-items:start}}
+.web-l{{display:flex;flex-direction:column;gap:12px}}
+.web-l .btn{{align-self:flex-start;margin-top:6px}}
+.web-r ul{{margin:0 0 14px}}
+@media (max-width:760px){{.web{{grid-template-columns:1fr}}}}
 .steps2{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
 @media (max-width:760px){{.steps2{{grid-template-columns:1fr}}}}
 .steps2 .panel{{display:flex;flex-direction:column;gap:10px}}
@@ -179,6 +186,25 @@ PAGE_HTML = f"""<!doctype html>
       <p>Every Growth Autopilot client gets their own private dashboard from day one: where you rank on Google, whether ChatGPT and other AI tools name you, what we checked, fixed and published, and what's next. It's updated every two weeks, and Pedro checks every update before you see it.</p></div>
       <a class="btn" href="/growth-autopilot#dashboard">See an example</a>
     </div>
+  </div>
+</section>
+
+<section class="sec" id="website">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">Website rebuild</span><h2>A website Google and AI can read</h2><p class="lede">{e(W['lede'])}</p></div>
+    <article class="panel ap web">
+      <div class="web-l">
+        <p class="small">{e(W['size'])}</p>
+        <p class="pr">{('from ' if W.get('from') else '')}{gbp(W['price'])}<span>one-off</span></p>
+        <p class="promise">After an AI Growth Audit, the {gbp(P.AUDIT['small']['price'])} comes off: you pay {gbp(W['price'] - P.AUDIT['small']['price'])}.</p>
+        <p class="small">{e(W['larger'])}</p>
+        <a class="btn btn-prime" href="/book-a-call?src=pricing-website">Start with a free AI audit</a>
+      </div>
+      <div class="web-r">
+        <ul>{web_lines}</ul>
+        <p class="small">{e(W['hosting_note'])}</p>
+      </div>
+    </article>
   </div>
 </section>
 

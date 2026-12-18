@@ -37,6 +37,11 @@
 .ap ul{margin:6px 0 10px;padding-left:18px;color:var(--muted);display:grid;gap:6px}
 .ap .btn{margin-top:auto}
 .terms{color:var(--muted);display:grid;gap:8px;padding-left:18px;margin:0}
+.web{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,4vw,48px);align-items:start}
+.web-l{display:flex;flex-direction:column;gap:12px}
+.web-l .btn{align-self:flex-start;margin-top:6px}
+.web-r ul{margin:0 0 14px}
+@media (max-width:760px){.web{grid-template-columns:1fr}}
 .steps2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 @media (max-width:760px){.steps2{grid-template-columns:1fr}}
 .steps2 .panel{display:flex;flex-direction:column;gap:10px}
@@ -131,6 +136,25 @@
       <p>Every Growth Autopilot client gets their own private dashboard from day one: where you rank on Google, whether ChatGPT and other AI tools name you, what we checked, fixed and published, and what's next. It's updated every two weeks, and Pedro checks every update before you see it.</p></div>
       <a class="btn" href="/growth-autopilot#dashboard">See an example</a>
     </div>
+  </div>
+</section>
+
+<section class="sec" id="website">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">Website rebuild</span><h2>A website Google and AI can read</h2><p class="lede">AI tools read your website&#x27;s code, not its design. If the code is a mess, Google and ChatGPT can miss you. We rebuild it from the ground up so they can read every page.</p></div>
+    <article class="panel ap web">
+      <div class="web-l">
+        <p class="small">Small business sites, up to about 8 pages</p>
+        <p class="pr">from £1,495<span>one-off</span></p>
+        <p class="promise">After an AI Growth Audit, the £695 comes off: you pay £800.</p>
+        <p class="small">Bigger sites are quoted after a free call.</p>
+        <a class="btn btn-prime" href="/book-a-call?src=pricing-website">Start with a free AI audit</a>
+      </div>
+      <div class="web-r">
+        <ul><li>A fresh design, or we keep the look you have and rebuild the code behind it</li><li>Fast on phones, with no broken links and clean code Google and AI tools can read</li><li>Structured data on every page, so AI tools know who you are, where you work and what you do</li><li>Connected to Growth Autopilot, so SEO changes go straight onto your site, in sync</li><li>Ask for changes in your client dashboard and they&#x27;re done on your site within 24 hours</li><li>You own the code and the domain</li></ul>
+        <p class="small">Hosting is included while you&#x27;re on Growth Autopilot. Without it, we host and look after your site for £19 a month, or you take your code with you.</p>
+      </div>
+    </article>
   </div>
 </section>
 

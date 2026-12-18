@@ -109,6 +109,19 @@ AUTOPILOT = {
                        "Two new pieces of content a month: service pages, local pages or posts",
                        "A quarterly strategy call"]},
 }
+# Website rebuild (added 18 Dec 2026, Pedro's price). The AI Growth Audit credit (AUDIT_CREDIT) applies.
+WEBSITE = {"name": "Website rebuild", "price": 1495, "from": True, "size": "Small business sites, up to about 8 pages",
+           "larger": "Bigger sites are quoted after a free call.",
+           "lede": "AI tools read your website's code, not its design. If the code is a mess, Google and ChatGPT can miss you. We rebuild it from the ground up so they can read every page.",
+           "lines": ["A fresh design, or we keep the look you have and rebuild the code behind it",
+                     "Fast on phones, with no broken links and clean code Google and AI tools can read",
+                     "Structured data on every page, so AI tools know who you are, where you work and what you do",
+                     "Connected to Growth Autopilot, so SEO changes go straight onto your site, in sync",
+                     "Ask for changes in your client dashboard and they're done on your site within 24 hours",
+                     "You own the code and the domain"],
+           "hosting": 19,
+           "hosting_note": "Hosting is included while you're on Growth Autopilot. Without it, we host and look after your site for £19 a month, or you take your code with you."}
+
 AUTOPILOT_TERMS = [
     "Prices are per month and exclude VAT.",
     "3-month minimum, then rolling. Cancel any time with 30 days' notice.",
