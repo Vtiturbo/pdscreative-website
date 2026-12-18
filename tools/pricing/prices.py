@@ -121,7 +121,7 @@ MARKETER = {"salary": 26173, "label": "Average UK marketing executive salary",
 EMPLOYER_NI = {"rate": 0.15, "threshold": 5000,
                "source": ("GOV.UK, 2026 to 2027", "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027")}
 
-AUDIT_PROMISE = "If your audit doesn't show at least 5 hours a week you could save, you get your £695 back."
+AUDIT_PROMISE = ""  # Removed 18 Dec 2026: the audit is about marketing now, not hours saved. Not shown anywhere.
 AUDIT_CREDIT = "Buy a build within 90 days and the £695 comes off its price."
 
 TERMS = [

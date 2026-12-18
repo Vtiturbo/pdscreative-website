@@ -158,7 +158,7 @@ PAGE_HTML = f"""<!doctype html>
         <h3>AI Growth Audit</h3>
         <p class="pr">{gbp(small['price'])}<small>{e(small['size'].lower())} · {e(small['days'].lower())}</small></p>
         <p class="small">{e(small['desc'])} Teams of 11 to 50: {gbp(team['price'])}, {e(team['days'].lower())}.</p>
-        <p class="promise"><b>Money-back promise:</b> {e(P.AUDIT_PROMISE)} {e(P.AUDIT_CREDIT)}</p>
+        <p class="promise">{e(P.AUDIT_CREDIT)}</p>
         <a href="/ai-growth-audit" style="color:var(--mint);font-size:.92rem;margin-top:auto">What the audit covers →</a>
       </article>
     </div>
