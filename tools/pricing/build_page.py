@@ -71,7 +71,7 @@ PAGE_HTML = f"""<!doctype html>
 <script type="application/ld+json">{LD}</script>
 <meta property="og:type" content="website"><meta property="og:site_name" content="PDS Creative">
 <meta property="og:title" content="PDS Creative pricing"><meta property="og:description" content="{e(DESC)}">
-<meta name="theme-color" content="#0E1015">
+<meta name="theme-color" content="#EEF0F5">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -82,8 +82,8 @@ PAGE_HTML = f"""<!doctype html>
 <meta property="og:image:alt" content="PDS Creative: get found on Google and AI search">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/site.css?v=20261217c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/site.css?v=20261218b">
 <style>
 .p-hero{{padding-block:clamp(48px,7vw,88px) clamp(24px,4vw,40px)}}
 .p-hero h1{{margin:16px 0 18px;font-size:clamp(2.2rem,5vw,4rem)}}
@@ -102,12 +102,12 @@ PAGE_HTML = f"""<!doctype html>
 .steps2 .panel{{display:flex;flex-direction:column;gap:10px}}
 .steps2 .pr{{font:600 1.8rem var(--f-display);letter-spacing:-.02em}}
 .steps2 .pr small{{font:500 .9rem var(--f-body);color:var(--muted);margin-left:6px}}
-.promise{{border:1px solid rgba(157,177,255,.35);border-radius:12px;padding:12px 14px;background:var(--mint-soft);font-size:.93rem}}
+.promise{{border:1px solid rgba(67,86,224,.25);border-radius:12px;padding:12px 14px;background:var(--mint-soft);font-size:.93rem}}
 .vs{{display:grid;gap:14px}}
 .vs-row{{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) 120px;gap:14px;align-items:center}}
 @media (max-width:640px){{.vs-row{{grid-template-columns:1fr 90px}}.vs-row .vs-bar{{grid-column:1/-1;grid-row:2}}}}
 .vs-row b{{text-align:right;font:600 1.15rem var(--f-display)}}
-.vs-bar{{height:14px;border-radius:7px;background:rgba(150,180,240,.08);overflow:hidden}}
+.vs-bar{{height:14px;border-radius:7px;background:#e4e6ef;overflow:hidden}}
 .vs-bar i{{display:block;height:100%;border-radius:7px;background:var(--dim)}}
 .vs-row.us .vs-bar i{{background:var(--mint)}}
 .vs-row.us b{{color:var(--mint)}}

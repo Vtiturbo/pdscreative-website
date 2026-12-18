@@ -35,7 +35,7 @@ CSS = """
 .num .panel::before{content:counter(n);position:absolute;left:20px;top:22px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--mint-soft);color:var(--mint);font:600 .9rem var(--f-mono)}
 .num h3{margin-bottom:6px}
 .num p{color:var(--muted)}
-.cta{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;border:1px solid rgba(157,177,255,.35);border-radius:var(--r);padding:24px 28px;background:var(--mint-soft)}
+.cta{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;border:1px solid rgba(67,86,224,.25);border-radius:var(--r);padding:24px 28px;background:var(--mint-soft)}
 .cta b{font:600 1.2rem var(--f-display)}
 .cta p{color:var(--muted)}
 td.uk{color:var(--muted)}
@@ -44,6 +44,7 @@ td.uk a{color:var(--dim)}
 """
 
 DASH_CSS = """
+.dash{--bg:#0E1015;--panel:#0F1626;--panel-2:#131B2E;--line:rgba(150,180,240,.12);--line-strong:rgba(150,180,240,.24);--fg:#EAF0FA;--muted:#97A3BA;--dim:#5F6B82;--mint:#9DB1FF;--mint-soft:rgba(157,177,255,.12);--blue:#C9B8FF;--warn:#F2B36B;--link:#9DB1FF}
 .dash-sec{padding-block:clamp(28px,4vw,56px)}
 .dash{position:relative;background:radial-gradient(900px 420px at 85% -10%,rgba(157,177,255,.10),transparent 60%),radial-gradient(700px 380px at 0% 110%,rgba(201,184,255,.07),transparent 60%),var(--bg);border:1px solid var(--line-strong);border-radius:28px;padding:clamp(14px,2.4vw,28px);display:grid;grid-template-columns:56px 1fr;gap:clamp(14px,2vw,26px);overflow:hidden;color:var(--fg);font-family:var(--f-display);box-shadow:0 30px 80px rgba(0,0,0,.45)}
 .dash>*{position:relative;min-width:0}
@@ -52,7 +53,7 @@ DASH_CSS = """
 .d-logo svg{width:44px;height:44px;display:block}
 .d-ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:var(--muted)}
 .d-ico svg{width:21px;height:21px}
-.d-ico.on{background:var(--mint-soft);color:var(--mint);box-shadow:inset 0 0 0 1px rgba(157,177,255,.35)}
+.d-ico.on{background:var(--mint-soft);color:var(--mint);box-shadow:inset 0 0 0 1px rgba(67,86,224,.25)}
 .d-main{display:grid;gap:clamp(14px,1.8vw,22px)}
 .d-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .d-top h3{font-size:clamp(1.3rem,2.2vw,1.8rem);font-weight:600;margin-right:auto}
@@ -101,7 +102,7 @@ DASH_CSS = """
 .d-kpi .v strong{font:600 1.35rem/1.1 var(--f-display);white-space:nowrap}
 .d-kpi .v strong.red{color:#FF8F7E}
 .d-kpi .v em{font-style:normal;color:var(--dim);font-size:.75rem;display:block;margin-top:3px}
-.pill{border-radius:999px;padding:3px 10px;font:600 .72rem var(--f-mono);white-space:nowrap;color:var(--mint);background:var(--mint-soft);border:1px solid rgba(157,177,255,.3)}
+.pill{border-radius:999px;padding:3px 10px;font:600 .72rem var(--f-mono);white-space:nowrap;color:var(--mint);background:var(--mint-soft);border:1px solid rgba(67,86,224,.25)}
 .pill.red{color:#FF8F7E;background:rgba(255,143,126,.1);border-color:rgba(255,143,126,.3)}.pill.amb{color:var(--warn);background:rgba(242,179,107,.1);border-color:rgba(242,179,107,.3)}
 .d-grid svg{width:100%;max-width:250px;display:block;margin:0 auto}
 .d-q{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
@@ -125,7 +126,7 @@ DASH_CSS = """
 .d-gap{margin-top:16px;display:grid;gap:8px}
 .d-gap div{display:flex;justify-content:space-between;gap:10px;background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:.86rem;color:var(--muted)}
 .d-gap b{white-space:nowrap;color:#FF8F7E;font-family:var(--f-mono)}
-.dash-note{display:grid;grid-template-columns:auto 1fr auto;gap:16px 22px;align-items:center;margin-top:22px;border:1px solid rgba(157,177,255,.35);background:var(--mint-soft);border-radius:var(--r);padding:20px 24px}
+.dash-note{display:grid;grid-template-columns:auto 1fr auto;gap:16px 22px;align-items:center;margin-top:22px;border:1px solid rgba(67,86,224,.25);background:var(--mint-soft);border-radius:var(--r);padding:20px 24px}
 .dash-note .ic{width:46px;height:46px;border-radius:50%;background:var(--mint);color:#0E1015;display:grid;place-items:center}
 .dash-note .ic svg{width:22px;height:22px}
 .dash-note b{font:600 1.12rem var(--f-display);display:block;margin-bottom:4px}
@@ -149,7 +150,7 @@ def gauge():
         a0, a1 = 180 - i * 36 - 1, 180 - (i + 1) * 36 + 1
         x0, y0 = _pt(150, 150, 118, a0); x1, y1 = _pt(150, 150, 118, a1)
         out.append(f'<path d="M{x0:.1f} {y0:.1f} A118 118 0 0 1 {x1:.1f} {y1:.1f}" stroke="{cols[i]}" stroke-width="40" fill="none" opacity="{.22 + .78 * fills[i]:.2f}"/>')
-    out.append('<path d="M70 150 A80 80 0 0 1 230 150 Z" fill="rgba(157,177,255,.10)" stroke="rgba(157,177,255,.3)"/>')
+    out.append('<path d="M70 150 A80 80 0 0 1 230 150 Z" fill="rgba(157,177,255,.10)" stroke="rgba(67,86,224,.25)"/>')
     svg = (f'<svg viewBox="0 0 300 158" aria-hidden="true">{"".join(out)}'
            '<rect x="92" y="98" width="116" height="48" rx="12" fill="#131B2E" stroke="rgba(150,180,240,.24)"/>'
            '<text x="150" y="119" text-anchor="middle" font-size="15" font-weight="700" fill="#EAF0FA" font-family="Instrument Sans,sans-serif">4 of 12</text>'
@@ -256,7 +257,7 @@ def page(slug, title, desc, body, faqs, schema_extra=None):
 <meta property="og:type" content="article"><meta property="og:site_name" content="PDS Creative">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="https://pdscreative.com/{slug[:-5]}">
-<meta name="theme-color" content="#0E1015">
+<meta name="theme-color" content="#EEF0F5">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -268,8 +269,8 @@ def page(slug, title, desc, body, faqs, schema_extra=None):
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/site.css?v=20261217c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/site.css?v=20261218b">
 <style>{CSS}</style>
 </head>
 <body>
