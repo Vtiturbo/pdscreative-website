@@ -177,14 +177,14 @@
     <div class="check rv">
       <div>
         <span class="eyebrow">Free AI Audit</span>
-        <h2>See what AI says about your business, and where it could save you hours</h2>
-        <p class="lede">Book a 30-minute video call. We'll ask how your week really goes, then send you three quick wins you could automate, with no obligation.</p>
+        <h2>See where you stand on Google and AI, and what to do next</h2>
+        <p class="lede">Book a 30-minute video call. We'll show you what Google and ChatGPT say about you and your competitors, then send you three quick fixes to get found more often, with no obligation.</p>
         <div class="btns"><a class="btn btn-prime" href="/book-a-call?src=home">Book your free AI audit</a><a class="btn" href="#contact">Or send us a message</a></div>
       </div>
       <ul>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span>30 minutes on Google Meet or Teams, at a time that suits you</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span>A snapshot of what ChatGPT and Google say about you and your competitors</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span>A one-page list of three quick wins for your business</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span>A one-page list of three quick fixes to get found more often</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span>Honest advice, including where AI isn't worth it yet</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span>No sales pressure and no obligation</span></li>
       </ul>
@@ -196,7 +196,7 @@
   <div class="wrap contact-grid">
     <aside>
       <span class="eyebrow">Get in touch</span>
-      <h2>Tell us what eats your week</h2>
+      <h2>Want to get found more often?</h2>
       <p class="lede">Send a few lines about your business and we'll reply within one working day with ideas you can use.</p>
       <p class="small">Prefer email? <a href="mailto:hello@pdscreative.com">hello@pdscreative.com</a></p>
       <p class="small">Or <a href="/book-a-call?src=contact">book your free AI audit</a> straight into our calendar.</p>
@@ -218,7 +218,7 @@
             <label><input type="radio" name="team_size" value="50+"><span>50+</span></label>
           </div>
         </div>
-        <label class="full">What takes up most of your week?<textarea name="message" required placeholder="e.g. replying to enquiries, writing quotes, chasing invoices, booking appointments"></textarea></label>
+        <label class="full">What would you like help with?<textarea name="message" required placeholder="e.g. more enquiries from Google, getting recommended by ChatGPT, more reviews"></textarea></label>
         <label class="full">Tools you use (optional)<input name="tools" placeholder="e.g. Gmail, Xero, Google Calendar, HubSpot"></label>
         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none">
         <div class="full btns"><button class="btn btn-prime" type="submit">Send message</button><span class="status" id="status" role="status" aria-live="polite"></span></div>
@@ -256,7 +256,7 @@
     e.preventDefault();
     const f = form.elements;
     if(!f['name'].value.trim() || !/^\S+@\S+\.\S+$/.test(f['email'].value) || !f['message'].value.trim()){
-      status.className = 'status err'; status.textContent = 'Please add your name, a valid email and a few words about your week.'; return;
+      status.className = 'status err'; status.textContent = 'Please add your name, a valid email and a few words about what you need.'; return;
     }
     const btn = form.querySelector('button'); btn.disabled = true; status.className = 'status'; status.textContent = 'Sending…';
     fetch(FORM_ENDPOINT, {method:'POST', headers:{'Accept':'application/json'}, body:new FormData(form)})
