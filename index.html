@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="/site.css?v=20261218b">
 <style>
 /* Homepage: hero on one screen, the 4 steps, the monthly loop, two services, trust row */
-.home-hero{min-height:calc(100svh - 68px);display:grid;align-content:center;padding-block:clamp(40px,8vw,96px)}
+.home-hero{padding-block:clamp(56px,9vw,110px) clamp(40px,5vw,64px)}
 .home-hero h1{max-width:13ch}
 .home-hero .lede{max-width:32ch}
 .loop-row{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;max-width:880px;margin:clamp(40px,6vw,72px) auto 0}
@@ -39,7 +39,8 @@
 .svc .tag{justify-self:start}
 .svc h3{font-size:1.5rem}
 .svc p{color:var(--muted)}
-.trust{list-style:none;margin:clamp(36px,5vw,56px) auto 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px 32px;color:var(--muted);font-weight:600}
+.trust{list-style:none;margin:0 auto;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px 32px;color:var(--muted);font-weight:600}
+.trust-band{padding-block:clamp(36px,5vw,56px)}
 .trust li{display:flex;align-items:center;gap:8px}
 .trust svg{width:18px;height:18px;color:var(--blue)}
 @media (max-width:760px){.loop-row{grid-template-columns:1fr;justify-items:center;text-align:center}.loop-line{max-width:none}.svc{grid-template-columns:1fr}}
@@ -71,6 +72,43 @@
   </div>
 </section>
 
+<section id="services" aria-label="Our two services">
+  <div class="tiles">
+    <article class="tile rv">
+      <span class="eyebrow">One-off · about 1 week</span>
+      <h2>AI Growth Audit</h2>
+      <p class="lede">See why Google and ChatGPT recommend your competitors, and exactly how to fix it.</p>
+      <div class="btns"><a class="btn btn-prime" href="/ai-growth-audit">Learn more</a><a class="btn" href="/book-a-call?src=tile-audit">Start free</a></div>
+      <div class="tile-art"><svg viewBox="0 0 520 300" role="img" aria-label="Illustration: your business compared with competitors on AI recommendations">
+<defs><linearGradient id="ga" x1="0" x2="1"><stop offset="0" stop-color="#4356E0"/><stop offset="1" stop-color="#9DB1FF"/></linearGradient></defs>
+<rect x="20" y="20" width="480" height="300" rx="26" fill="#fff"/>
+<text x="52" y="66" font-size="15" font-weight="600" fill="#0E1015" font-family="Plus Jakarta Sans,Helvetica,Arial,sans-serif">Who AI recommends</text>
+<text x="52" y="88" font-size="12" fill="#8a90a3" font-family="Plus Jakarta Sans,Helvetica,Arial,sans-serif">“Best accountant near me”</text>
+<g font-family="Plus Jakarta Sans,Helvetica,Arial,sans-serif" font-size="13">
+<text x="52" y="128" fill="#3a4054">Competitor A</text><rect x="170" y="116" width="290" height="14" rx="7" fill="#e4e6ef"/><rect x="170" y="116" width="250" height="14" rx="7" fill="url(#ga)"/>
+<text x="52" y="168" fill="#3a4054">Competitor B</text><rect x="170" y="156" width="290" height="14" rx="7" fill="#e4e6ef"/><rect x="170" y="156" width="196" height="14" rx="7" fill="url(#ga)"/>
+<text x="52" y="208" fill="#3a4054">Competitor C</text><rect x="170" y="196" width="290" height="14" rx="7" fill="#e4e6ef"/><rect x="170" y="196" width="150" height="14" rx="7" fill="url(#ga)"/>
+<text x="52" y="248" fill="#b64400" font-weight="600">You</text><rect x="170" y="236" width="290" height="14" rx="7" fill="#e4e6ef"/><rect x="170" y="236" width="22" height="14" rx="7" fill="#F2B36B"/>
+</g></svg></div>
+    </article>
+    <article class="tile ink rv">
+      <span class="eyebrow">Monthly</span>
+      <h2>Growth Autopilot</h2>
+      <p class="lede">AI SEO and local SEO, done for you. Checked, fixed and reported every month.</p>
+      <div class="btns"><a class="btn btn-prime" href="/growth-autopilot">Learn more</a><a class="btn on-dark" href="/pricing">See pricing</a></div>
+      <div class="tile-art"><svg viewBox="0 0 520 340" role="img" aria-label="Illustration: the monthly Growth Autopilot loop of check, fix, publish and report">
+<defs><linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6F80F0"/><stop offset=".5" stop-color="#9DB1FF"/><stop offset="1" stop-color="#F2B36B"/></linearGradient></defs>
+<circle cx="260" cy="190" r="110" fill="none" stroke="#1F2638" stroke-width="22"/>
+<circle class="hiw-orbit" style="transform-origin:260px 190px" cx="260" cy="190" r="110" fill="none" stroke="url(#gb)" stroke-width="22" stroke-linecap="round" stroke-dasharray="520 171"/>
+<g font-family="Plus Jakarta Sans,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#EEF0F5" text-anchor="middle">
+<text x="260" y="70">Check</text><text x="410" y="195">Fix</text><text x="260" y="322">Publish</text><text x="108" y="195">Report</text></g>
+<text x="260" y="186" text-anchor="middle" font-family="Plus Jakarta Sans,Helvetica,Arial,sans-serif" font-size="34" font-weight="700" fill="#EEF0F5">Monthly</text>
+<text x="260" y="212" text-anchor="middle" font-family="Plus Jakarta Sans,Helvetica,Arial,sans-serif" font-size="13" fill="#8a90a3">checked by a real person</text>
+</svg></div>
+    </article>
+  </div>
+</section>
+
 <section class="band alt" id="how">
   <div class="wrap wide">
     <div class="head rv"><span class="eyebrow">How it works</span><h2>Four clear steps</h2></div>
@@ -90,13 +128,8 @@
   </div>
 </section>
 
-<section class="band">
+<section class="trust-band">
   <div class="wrap">
-    <div class="head rv"><span class="eyebrow">Our services</span><h2>Two ways we help</h2></div>
-    <div class="svc">
-      <article class="panel rv"><span class="tag mint">One-off</span><h3>AI Growth Audit</h3><p>See where you stand against your competitors, and get a clear 90-day plan.</p><a class="more" href="/ai-growth-audit">Learn more</a></article>
-      <article class="panel rv"><span class="tag mint">Monthly</span><h3>Growth Autopilot</h3><p>We do the work every month and send you a plain-English report.</p><a class="more" href="/growth-autopilot">Learn more</a></article>
-    </div>
     <ul class="trust rv" aria-label="Why owners trust us">
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>A person checks everything</li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>You own it all</li>
