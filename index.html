@@ -59,18 +59,6 @@
       <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>Plain-English monthly reports</span>
       <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>You own every account</span>
     </div>
-    <div class="stage-shot rv">
-    <div class="flow" aria-label="A typical client journey, from free check to monthly Growth Autopilot">
-      <div class="flow-top"><b>Your path to being found</b><span class="live">Example</span></div>
-      <ol class="steps" id="steps">
-        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></i><span><b>Free AI check</b><small>Do Google and ChatGPT recommend you? 30 minutes</small></span><em>Free</em></li>
-        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z"/></svg></i><span><b>AI Growth Audit</b><small>How you're found, every enquiry, where hours go</small></span><em>1 week</em></li>
-        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg></i><span><b>Your 90-day plan</b><small>Fixes ranked by how fast they pay back</small></span><em>Plan</em></li>
-        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></i><span><b>Fixes go live</b><small>Google profile, reviews, the pages AI reads, faster replies</small></span><em>Weeks</em></li>
-        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></i><span><b>Growth Autopilot</b><small>Check, fix, publish, report. Every month.</small></span><em>Monthly</em></li>
-      </ol>
-      <div class="flow-foot"><span>One audit, then steady growth every month.</span><span class="small">Typical client journey</span></div>
-    </div>
   </div>
 </section>
 
@@ -277,15 +265,6 @@
   const nav = $('nav'), burger = $('burger');
   burger.addEventListener('click', () => { const o = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', o); });
   $('links').addEventListener('click', e => { if(e.target.tagName === 'A'){ nav.classList.remove('open'); burger.setAttribute('aria-expanded', false); } });
-  // Workflow demo: light up each step in turn
-  const items = [...$('steps').children];
-  let i = 0;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function tick(){
-    items.forEach((li, n) => { li.classList.toggle('on', n === i); li.classList.toggle('done', n < i); });
-    i = (i + 1) % (items.length + 1);
-  }
-  if(reduce){ items.forEach(li => li.classList.add('done')); } else { tick(); setInterval(tick, 1600); }
   // Sector tabs
   const tabs = [...document.querySelectorAll('[role=tab]')];
   tabs.forEach(t => t.addEventListener('click', () => {
