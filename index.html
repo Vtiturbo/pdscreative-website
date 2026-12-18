@@ -30,10 +30,12 @@
 /* Homepage (clarity): one headline, one line, one button, then the monthly loop and four steps */
 .home-hero h1{max-width:17ch;font-size:clamp(2.5rem,6.2vw,5rem)}
 .home-hero .lede{max-width:46ch}
-.loop-card{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:center;background:var(--ink);color:#EEF0F5;border-radius:32px;padding:clamp(28px,5vw,56px);text-align:left;box-shadow:0 1px 2px rgba(14,16,21,.04),0 30px 60px -40px rgba(14,16,21,.25)}
-.loop{width:100%;max-width:480px;justify-self:center;display:block}
-.loop-line{font:800 clamp(1.6rem,3vw,2.3rem)/1.12 var(--f-display);letter-spacing:-.03em;margin-bottom:14px}
-.loop-txt p:not(.loop-line){color:#a7afc4;font-size:1.1rem;max-width:34ch}
+.hero-loop{width:100%;display:grid;justify-items:center;text-align:center;margin-top:clamp(28px,4vw,48px)}
+.hero-loop .loop{width:100%;max-width:676px;display:block}
+.loop-title{margin-top:clamp(8px,2vw,20px)}
+.loop-line{font:700 clamp(1.2rem,2.2vw,1.5rem)/1.25 var(--f-display);letter-spacing:-.02em;color:var(--blue);margin-top:12px}
+.loop-sub{color:var(--muted);font-size:1.1rem;max-width:44ch;margin-top:10px}
+.hero-loop .loop-btns{justify-content:center;margin-top:24px}
 .how .say{margin-top:16px;padding:12px 14px;border-radius:14px;background:var(--mint-soft);color:var(--fg);font-size:.95rem;font-weight:600}
 .start{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:900px;margin:0 auto}
 .start a{display:grid;gap:10px;align-content:start;color:var(--fg);text-decoration:none;transition:transform .3s var(--ease)}
@@ -41,7 +43,7 @@
 .start a .tag{justify-self:start}
 .start a p{color:var(--muted)}
 .start h3{font-size:1.5rem}
-@media (max-width:760px){.loop-card{grid-template-columns:1fr;text-align:center}.loop-txt p{margin-inline:auto}.start{grid-template-columns:1fr}}
+@media (max-width:760px){.start{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -67,22 +69,20 @@
     <h1>Know exactly what to do next with your marketing.</h1>
     <p class="lede">We compare you with your top 5 competitors on Google and AI tools like ChatGPT, then give you a clear plan, step by step, in plain English.</p>
     <div class="btns"><a class="btn btn-prime" href="/book-a-call?src=home">Book your free check</a></div>
-    <div class="stage-shot rv">
-      <div class="loop-card">
-        <svg class="loop" viewBox="0 0 520 340" role="img" aria-label="Illustration: the monthly Growth Autopilot loop of check, fix, publish and report">
+    <div class="hero-loop">
+      <svg class="loop" viewBox="0 46 520 294" role="img" aria-label="Illustration: the monthly Growth Autopilot loop of check, fix, publish and report">
 <defs><linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6F80F0"/><stop offset=".5" stop-color="#9DB1FF"/><stop offset="1" stop-color="#F2B36B"/></linearGradient></defs>
-<circle cx="260" cy="190" r="110" fill="none" stroke="#1F2638" stroke-width="22"/>
+<circle cx="260" cy="190" r="110" fill="none" stroke="#e4e6ef" stroke-width="22"/>
 <circle class="hiw-orbit" style="transform-origin:260px 190px" cx="260" cy="190" r="110" fill="none" stroke="url(#gb)" stroke-width="22" stroke-linecap="round" stroke-dasharray="520 171"/>
-<g font-family="Plus Jakarta Sans,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#EEF0F5" text-anchor="middle">
+<g font-family="Plus Jakarta Sans,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#0E1015" text-anchor="middle">
 <text x="260" y="70">Check</text><text x="410" y="195">Fix</text><text x="260" y="322">Publish</text><text x="108" y="195">Report</text></g>
-<text x="260" y="186" text-anchor="middle" font-family="Plus Jakarta Sans,Helvetica,Arial,sans-serif" font-size="34" font-weight="700" fill="#EEF0F5">Monthly</text>
-<text x="260" y="212" text-anchor="middle" font-family="Plus Jakarta Sans,Helvetica,Arial,sans-serif" font-size="13" fill="#8a90a3">checked by a real person</text>
+<text x="260" y="186" text-anchor="middle" font-family="Plus Jakarta Sans,Helvetica,Arial,sans-serif" font-size="34" font-weight="700" fill="#0E1015">Monthly</text>
+<text x="260" y="212" text-anchor="middle" font-family="Plus Jakarta Sans,Helvetica,Arial,sans-serif" font-size="13" fill="#5d6479">checked by a real person</text>
 </svg>
-        <div class="loop-txt">
-          <p class="loop-line">A little clearer. A little better. Every month.</p>
-          <p>We check what's working, fix what isn't, publish what helps you get found, and report back in plain English.</p>
-        </div>
-      </div>
+      <h2 class="loop-title">Growth Autopilot</h2>
+      <p class="loop-line">A little clearer. A little better. Every month.</p>
+      <p class="loop-sub">We check what's working, fix what isn't, publish what helps you get found, and report back in plain English.</p>
+      <div class="btns loop-btns"><a class="btn btn-prime" href="/growth-autopilot">Learn more</a><a class="btn" href="/pricing">See pricing</a></div>
     </div>
   </div>
 </section>
