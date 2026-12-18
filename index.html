@@ -32,9 +32,6 @@
 .home-hero .lede{max-width:46ch}
 .loop-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;background:#fff;border-radius:32px;padding:clamp(28px,5vw,56px);text-align:left;box-shadow:0 1px 2px rgba(14,16,21,.04),0 30px 60px -40px rgba(14,16,21,.25)}
 .loop{width:100%;max-width:360px;justify-self:center;display:block}
-.loop .ln{fill:#0E1015;animation:ln 8s infinite}
-.loop .ln:nth-of-type(2){animation-delay:2s}.loop .ln:nth-of-type(3){animation-delay:4s}.loop .ln:nth-of-type(4){animation-delay:6s}
-@keyframes ln{0%,22%{fill:#4356E0}26%,100%{fill:#0E1015}}
 .loop-line{font:800 clamp(1.6rem,3vw,2.3rem)/1.12 var(--f-display);letter-spacing:-.03em;margin-bottom:14px}
 .loop-txt p:not(.loop-line){color:var(--muted);font-size:1.1rem;max-width:34ch}
 .how .say{margin-top:16px;padding:12px 14px;border-radius:14px;background:var(--mint-soft);color:var(--fg);font-size:.95rem;font-weight:600}
@@ -45,7 +42,6 @@
 .start a p{color:var(--muted)}
 .start h3{font-size:1.5rem}
 @media (max-width:760px){.loop-card{grid-template-columns:1fr;text-align:center}.loop-txt p{margin-inline:auto}.start{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.loop .ln{animation:none}}
 </style>
 </head>
 <body>
@@ -74,16 +70,16 @@
     <div class="stage-shot rv">
       <div class="loop-card">
         <svg class="loop" viewBox="0 0 340 340" role="img" aria-label="A monthly loop: check, fix, publish, report">
-          <circle cx="170" cy="170" r="120" fill="none" stroke="#d3d6e3" stroke-width="2" stroke-dasharray="4 8"/>
-          <g class="hiw-orbit"><circle cx="170" cy="50" r="9" fill="#9DB1FF"/></g>
-          <g text-anchor="middle" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-weight="700" font-size="15">
-            <circle class="ln" cx="170" cy="50" r="38"/><text x="170" y="55" fill="#fff">Check</text>
-            <circle class="ln" cx="290" cy="170" r="38"/><text x="290" y="175" fill="#fff">Fix</text>
-            <circle class="ln" cx="170" cy="290" r="38"/><text x="170" y="295" fill="#fff">Publish</text>
-            <circle class="ln" cx="50" cy="170" r="38"/><text x="50" y="175" fill="#fff">Report</text>
-          </g>
-          <g text-anchor="middle" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="13" fill="#5d6479"><text x="170" y="165">Google + AI search</text><text x="170" y="185">every month</text></g>
-        </svg>
+            <circle cx="170" cy="170" r="120" fill="none" stroke="rgba(150,180,240,.24)" stroke-width="2" stroke-dasharray="4 8"/>
+            <g class="hiw-orbit"><circle cx="170" cy="50" r="9" fill="#9DB1FF"/></g>
+            <g text-anchor="middle" font-family="Hanken Grotesk, system-ui, sans-serif">
+              <circle cx="170" cy="50" r="36" fill="#0E1015" stroke="none"/><text x="170" y="55" fill="#EEF0F5" font-size="15" font-weight="600">Check</text>
+              <circle cx="290" cy="170" r="36" fill="#0E1015" stroke="none"/><text x="290" y="175" fill="#EEF0F5" font-size="15" font-weight="600">Fix</text>
+              <circle cx="170" cy="290" r="36" fill="#0E1015" stroke="none"/><text x="170" y="295" fill="#EEF0F5" font-size="15" font-weight="600">Publish</text>
+              <circle cx="50" cy="170" r="36" fill="#0E1015" stroke="none"/><text x="50" y="175" fill="#EEF0F5" font-size="15" font-weight="600">Report</text>
+              <text x="170" y="164" fill="#97A3BA" font-size="12">Google + AI search</text><text x="170" y="184" fill="#97A3BA" font-size="12">every month</text>
+            </g>
+          </svg>
         <div class="loop-txt">
           <p class="loop-line">A little clearer. A little better. Every month.</p>
           <p>We check what's working, fix what isn't, publish what helps you get found, and report back in plain English.</p>
