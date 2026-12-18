@@ -162,7 +162,7 @@ h3{{font:600 11pt 'Instrument Sans';margin:0 0 2.5mm;color:#0E1015}}
   <div class="top"><div class="brand">{LOGO}<span class="bt"><span>PDS Creative</span><span class="tag">AI Search &amp; Growth</span></span></div><span class="ed">Care plans &amp; terms</span></div>
   <span class="eb">Step 4</span><h2>Care plans</h2><p class="sub">We watch over everything we build, fix problems fast and keep adding automations as you grow.</p>
   <table><thead><tr><th>Monthly</th>{care_head}</tr></thead><tbody>{care_body}</tbody></table>
-  <p class="note">UK agencies' support plans start at £{c0['uk'][0]:,}–£{c0['uk'][1]:,} a month ({e(', '.join(n for n, _ in P.uk_links(c0)))}). 3-month minimum, then 30 days' notice.</p>
+  <p class="note">UK agencies' support plans start at £{c0['uk'][0]:,}–£{c0['uk'][1]:,} a month ({e(', '.join(n for n, _ in P.uk_links(c0)))}). Ours have no contract and no minimum term.</p>
   <span class="eb">How it works</span><h2>From first call to AI that pays for itself</h2><p class="sub">The same clear steps for every client.</p>
   <div class="how">
     <div><i>01</i><b>Free AI audit</b>A 30-minute call and three quick wins, whether you work with us or not.</div>

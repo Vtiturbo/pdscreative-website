@@ -27,7 +27,7 @@ A 30-minute video call, a snapshot of what ChatGPT and Google say about the busi
 ## Growth Autopilot (monthly AI SEO and local SEO)
 - Growth Autopilot, £295 a month: a check every two weeks of how Google, ChatGPT, Gemini and Perplexity answer the questions their customers ask; Google Business Profile kept fresh (posts, photos, details); review requests sent and replies drafted; one website or local-page update a month; a one-page plain-English report.
 - Growth Autopilot Plus, £495 a month: everything above, plus monthly tracking against up to 3 named competitors, two new pieces of content a month, and a quarterly strategy call.
-- 3-month minimum, then rolling with 30 days' notice. Prices exclude VAT.
+- No contract or minimum term: billed monthly, cancel any time before the next payment. Prices exclude VAT.
 - Clients get a private online dashboard showing whether AI tools recommend them, their Google rankings and reviews, before-and-after results, and every month's work.
 
 ## What we build (details at /what-we-can-build; full price list at /pricing)

@@ -125,7 +125,7 @@ WEBSITE = {"name": "Website rebuild", "price": 1495, "from": True, "size": "Smal
 
 AUTOPILOT_TERMS = [
     "Prices are per month and exclude VAT.",
-    "3-month minimum, then rolling. Cancel any time with 30 days' notice.",
+    "No contract and no minimum term. Pay monthly and cancel any time before your next payment.",
     "No one can guarantee a Google ranking, and we never will. We guarantee the work, and show you the real numbers every month.",
 ]
 
@@ -141,7 +141,7 @@ AUDIT_CREDIT = "Buy a build within 90 days and the £695 comes off its price."
 TERMS = [
     "Prices exclude VAT where applicable.",
     "Projects: 50% to start, 50% when it goes live.",
-    "Care plans: billed monthly, 3-month minimum, then cancel any time with 30 days' notice.",
+    "Care plans: billed monthly, no contract and no minimum term. Cancel any time before your next payment.",
     "Software and AI usage (e.g. n8n, Make, Zapier, OpenAI) are paid by you at cost, on your own accounts. Most small businesses spend £30 to £500 a month; your audit gives you an estimate.",
     "You own everything we build. We keep access only while you're on a care plan.",
     "Every client signs a data-processing agreement. We never use your data to train AI models.",
