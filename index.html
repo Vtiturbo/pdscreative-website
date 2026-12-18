@@ -31,9 +31,32 @@
 .home-hero{padding-block:clamp(56px,9vw,110px) clamp(40px,5vw,64px)}
 .home-hero h1{max-width:13ch}
 .home-hero .lede{max-width:32ch}
-.loop-row{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;max-width:880px;margin:clamp(40px,6vw,72px) auto 0}
-.loop{width:100%;max-width:420px;display:block}
+.clarity{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;margin-top:clamp(48px,6vw,80px)}
+.cl-vis{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:stretch}
+.cl-lab{display:block;font:700 .78rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+.cl-before{position:relative;min-height:270px;border:1.5px dashed var(--line-strong);border-radius:var(--r-sm);padding:18px;overflow:hidden}
+.cl-before span{position:absolute;transform:rotate(var(--r));white-space:nowrap;font-size:.86rem;font-weight:600;color:#8a90a3;background:#fff;border-radius:8px;padding:4px 9px;box-shadow:0 1px 2px rgba(14,16,21,.06);animation:cl-drift 6s ease-in-out infinite alternate}
+.cl-before span:nth-child(odd){animation-duration:7.5s;opacity:.75}
+.cl-before .cl-lab{position:relative;z-index:1}
+@keyframes cl-drift{to{transform:rotate(calc(var(--r) * -1)) translateY(-4px)}}
+.cl-arrow{display:grid;place-items:center;color:var(--blue)}
+.cl-arrow svg{width:28px;height:28px}
+.cl-after{background:#fff;border-radius:var(--r-sm);padding:18px;box-shadow:0 1px 2px rgba(14,16,21,.04),0 20px 40px -28px rgba(14,16,21,.25)}
+.cl-after ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.cl-after li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:.92rem;font-weight:600;line-height:1.3}
+.cl-after li i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 .78rem var(--f-display);font-style:normal;background:var(--mint-soft);color:var(--blue)}
+.cl-after li.done i{background:var(--blue);color:#fff}
+.cl-after li i svg{width:14px;height:14px}
+.cl-after li small{font-size:.75rem;color:var(--dim);font-weight:500;white-space:nowrap}
+.cl-after li.next span{color:var(--muted)}
+.reveal-ready .clarity.rv li{opacity:0;transform:translateX(-8px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.reveal-ready .clarity.rv.in li{opacity:1;transform:none}
+.reveal-ready .clarity.rv.in li:nth-child(2){transition-delay:.25s}.reveal-ready .clarity.rv.in li:nth-child(3){transition-delay:.5s}.reveal-ready .clarity.rv.in li:nth-child(4){transition-delay:.75s}
+.cl-txt p:not(.loop-line){color:var(--muted);font-size:1.1rem;margin-top:14px;max-width:38ch}
 .loop-line{font:800 clamp(1.6rem,3.4vw,2.6rem)/1.12 var(--f-display);letter-spacing:-.03em;max-width:14ch}
+@media (max-width:900px){.clarity{grid-template-columns:1fr}.cl-txt{text-align:center}.cl-txt p{margin-inline:auto}.loop-line{max-width:none}}
+@media (max-width:600px){.cl-vis{grid-template-columns:1fr}.cl-arrow svg{transform:rotate(90deg)}.cl-before{min-height:230px}}
+@media (prefers-reduced-motion:reduce){.cl-before span{animation:none}}
 .svc{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:900px;margin:0 auto}
 .svc article{display:grid;gap:10px;align-content:start}
 .svc .tag{justify-self:start}
@@ -43,7 +66,6 @@
 .trust-band{padding-block:clamp(36px,5vw,56px)}
 .trust li{display:flex;align-items:center;gap:8px}
 .trust svg{width:18px;height:18px;color:var(--blue)}
-@media (max-width:760px){.loop-row{grid-template-columns:1fr;justify-items:center;text-align:center}.loop-line{max-width:none}.svc{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -113,17 +135,16 @@
   <div class="wrap wide">
     <div class="head rv"><span class="eyebrow">How it works</span><h2>Four clear steps</h2></div>
     <!-- steps:start --><div class="how"><div class="rv"><h3>Your competitors</h3><p>We look at your top 5 competitors and what's working for them.</p></div><div class="rv"><h3>Where you stand</h3><p>Plain-English findings, one simple sentence each.</p></div><div class="rv"><h3>Your 90-day plan</h3><p>Clear steps, each backed by what a competitor already achieved.</p></div><div class="rv"><h3>A little better every month</h3><p>We check, fix, publish and report.</p></div></div><!-- steps:end -->
-    <div class="loop-row rv">
-      <svg class="loop" viewBox="0 46 520 294" role="img" aria-label="Illustration: the monthly Growth Autopilot loop of check, fix, publish and report">
-<defs><linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6F80F0"/><stop offset=".5" stop-color="#9DB1FF"/><stop offset="1" stop-color="#F2B36B"/></linearGradient></defs>
-<circle cx="260" cy="190" r="110" fill="none" stroke="#e4e6ef" stroke-width="22"/>
-<circle class="hiw-orbit" style="transform-origin:260px 190px" cx="260" cy="190" r="110" fill="none" stroke="url(#gb)" stroke-width="22" stroke-linecap="round" stroke-dasharray="520 171"/>
-<g font-family="Plus Jakarta Sans,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#0E1015" text-anchor="middle">
-<text x="260" y="70">Check</text><text x="410" y="195">Fix</text><text x="260" y="322">Publish</text><text x="108" y="195">Report</text></g>
-<text x="260" y="186" text-anchor="middle" font-family="Plus Jakarta Sans,Helvetica,Arial,sans-serif" font-size="34" font-weight="700" fill="#0E1015">Monthly</text>
-<text x="260" y="212" text-anchor="middle" font-family="Plus Jakarta Sans,Helvetica,Arial,sans-serif" font-size="13" fill="#5d6479">checked by a real person</text>
-</svg>
-      <p class="loop-line">A little clearer. A little better. Every month.</p>
+    <div class="clarity rv">
+      <div class="cl-vis" role="img" aria-label="Before: marketing jargon and questions scattered everywhere. After: a short list of clear steps, in order, with the first three done.">
+        <div class="cl-before"><b class="cl-lab">Before</b><span style="left:6%;top:20%;--r:-6deg">Keywords</span><span style="left:52%;top:12%;--r:5deg">Backlinks?</span><span style="left:10%;top:36%;--r:3deg">Algorithm updates</span><span style="left:40%;top:50%;--r:-4deg">Should I post more?</span><span style="left:4%;top:64%;--r:-3deg">Domain authority</span><span style="left:64%;top:84%;--r:6deg">Analytics</span><span style="left:34%;top:82%;--r:-5deg">Meta tags</span><span style="left:4%;top:86%;--r:4deg">Bounce rate</span><span style="left:74%;top:32%;--r:-8deg">Reels?</span><span style="left:58%;top:67%;--r:7deg">SEO tools</span></div>
+        <div class="cl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="cl-after"><b class="cl-lab">With us</b><ol><li class="done"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></i><span>Answer the questions customers ask</span><small>Week 1</small></li><li class="done"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></i><span>Complete your Google profile</span><small>Week 2</small></li><li class="done"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></i><span>Ask every customer for a review</span><small>Week 3</small></li><li class="next"><i>4</i><span>Get listed where AI tools look</span><small>Month 2</small></li></ol></div>
+      </div>
+      <div class="cl-txt">
+        <p class="loop-line">A little clearer. A little better. Every month.</p>
+        <p>No more guessing. We turn the noise into a simple structure: one clear step at a time, in the right order, so you always know what comes next.</p>
+      </div>
     </div>
   </div>
 </section>
