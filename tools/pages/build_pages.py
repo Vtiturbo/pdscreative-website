@@ -126,13 +126,25 @@ DASH_CSS = """
 .d-gap{margin-top:16px;display:grid;gap:8px}
 .d-gap div{display:flex;justify-content:space-between;gap:10px;background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:.86rem;color:var(--muted)}
 .d-gap b{white-space:nowrap;color:#FF8F7E;font-family:var(--f-mono)}
+.d-row2{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+.d-find{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.d-find li{display:flex;gap:12px;align-items:flex-start;background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.98rem;line-height:1.4}
+.d-find .pill{flex:none;min-width:62px;text-align:center;margin-top:1px}
+.d-vs{margin-top:12px;font-size:.9rem;color:var(--muted)}
+.d-next{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:dn}
+.d-next li{counter-increment:dn;background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:6px;align-content:start}
+.d-next b{font:600 .72rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mint)}
+.d-next b::before{content:counter(dn) " · "}
+.d-next p{font-weight:600;line-height:1.35}
+.d-next small{color:var(--muted);font-size:.84rem;line-height:1.4}
+.d-next small i{font-style:normal;color:var(--fg)}
 .dash-note{display:grid;grid-template-columns:auto 1fr auto;gap:16px 22px;align-items:center;margin-top:22px;border:1px solid rgba(67,86,224,.25);background:var(--mint-soft);border-radius:var(--r);padding:20px 24px}
 .dash-note .ic{width:46px;height:46px;border-radius:50%;background:var(--mint);color:#0E1015;display:grid;place-items:center}
 .dash-note .ic svg{width:22px;height:22px}
 .dash-note b{font:600 1.12rem var(--f-display);display:block;margin-bottom:4px}
 .dash-note p{color:var(--muted);margin:0}
 .dash-cap{margin-top:10px;text-align:center}
-@media (max-width:980px){.d-row{grid-template-columns:1fr 1fr}.d-row .wide{grid-column:1/-1}}
+@media (max-width:980px){.d-row{grid-template-columns:1fr 1fr}.d-row .wide{grid-column:1/-1}.d-row2{grid-template-columns:1fr}.d-next{grid-template-columns:1fr}}
 @media (max-width:720px){.dash{grid-template-columns:1fr}.d-side,.d-search,.d-date{display:none}.d-row{grid-template-columns:1fr}.d-plan{grid-template-columns:1fr}.dash-note{grid-template-columns:1fr}.d-kpis{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(200px,72%);overflow-x:auto;scrollbar-width:none}.d-kpis::-webkit-scrollbar{display:none}.d-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.d-tabs::-webkit-scrollbar{display:none}}
 """
 
@@ -184,44 +196,32 @@ def kpi(title, sub, val, prev, pill, cls="", vcls=""):
     return f'<div class="d-kpi"><b>{title}</b><small>{sub}</small><div class="v"><div><strong class="{vcls}">{val}</strong><em>{prev}</em></div><span class="pill {cls}">{pill}</span></div></div>'
 
 def dashboard():
-    side = "".join(f'<span class="d-ico{" on" if k == "grid" else ""}">{I[k]}</span>' for k in ["grid", "ai", "pin", "q", "health", "vs", "plan"])
-    tabs = "".join(f'<span class="d-tab{" on" if n == 1 else ""}"><i>0{n}</i>{t}</span>' for n, t in enumerate(["Overview", "AI search", "Google", "Questions", "Website", "Competitors"], 1))
-    qs = [("Teeth whitening cost?", "880/mo", "No", "red"), ("Saturday emergency dentist?", "590/mo", "No", "red"),
-          ("NHS patients?", "480/mo", "Yes", ""), ("Is Invisalign worth it?", "390/mo", "Part", "amb"), ("How long is a crown?", "260/mo", "Yes", "")]
-    qhtml = "".join(f'<div><span>{q}</span><em>{n}</em><span class="pill {c}" style="flex:none">{a}</span></div>' for q, n, a, c in qs)
+    side = "".join(f'<span class="d-ico{" on" if k == "grid" else ""}">{I[k]}</span>' for k in ["grid", "ai", "pin", "q", "plan"])
+    tabs = "".join(f'<span class="d-tab{" on" if n == 1 else ""}"><i>0{n}</i>{t}</span>' for n, t in enumerate(["Where you stand", "Your plan", "Monthly progress"], 1))
+    finds = [("red", "Behind", "ChatGPT recommends 3 dentists in your town. You're not one of them."),
+             ("amb", "Close", "On Google Maps, you show up in the town centre, but not in the villages around it."),
+             ("amb", "Close", "Your top competitor has 212 Google reviews. You have 63."),
+             ("red", "Behind", "11 questions your customers often ask aren't answered on your website."),
+             ("", "Good", "Google and AI tools can read your website without problems.")]
+    fhtml = "".join(f'<li><span class="pill {c}">{t}</span><span>{x}</span></li>' for c, t, x in finds)
+    steps = [("Weeks 1–2", "Answer the 11 missing questions on your website.", "Competitor A answers them, and ChatGPT names it first."),
+             ("Weeks 3–6", "Ask every patient for a review, and reply to every review.", "Competitor B does this and is in Google's top 3 on the map."),
+             ("Weeks 7–12", "Get listed on 8 local websites that already list your competitors.", "All of your top 3 competitors are on them.")]
+    shtml = "".join(f'<li><b>{w}</b><p>{d}</p><small><i>Backed by data:</i> {why}</small></li>' for w, d, why in steps)
     return f"""
 <section class="dash-sec" aria-labelledby="dash-h">
   <div class="wrap">
-    <div class="head" style="margin-bottom:22px"><span class="eyebrow">Your results</span><h2 id="dash-h">Every finding, in one dashboard</h2><p class="lede">All five parts of the audit come back as one clear dashboard, not a 60-page PDF. Here's what yours looks like.</p></div>
-    <div class="dash" role="img" aria-label="Example AI Growth Audit dashboard showing a summary, an AI visibility score, a competitor comparison, Google rankings, backlinks and a 90-day plan">
+    <div class="head" style="margin-bottom:22px"><span class="eyebrow">Your results</span><h2 id="dash-h">Every finding, in one dashboard</h2><p class="lede">All five parts of the audit come back as one clear dashboard, not a 60-page PDF. Each finding is one plain sentence, and every next step shows the data behind it.</p></div>
+    <div class="dash" role="img" aria-label="Example AI Growth Audit dashboard: five plain-English findings, an AI visibility score of 38 out of 100, and a 90-day plan with three steps, each backed by what a competitor already does">
       <div class="d-side"><span class="d-logo">{LOGO}</span>{side}</div>
       <div class="d-main">
         <div class="d-top"><h3>Audit dashboard</h3><span class="d-search">{I['search']}Search your audit</span><span class="d-av">YB</span></div>
         <div class="d-tabs">{tabs}<span class="d-date">Audit · 17 Dec 2026</span></div>
-        <div class="d-row">
-          <div class="d-card"><h4>Summary</h4><div class="d-sum">
-            <div class="p1"><span>AI answers naming you</span><b>4 / 12</b></div>
-            <div class="p2"><span>Google phrases tracked</span><b>48</b></div>
-            <div class="p3"><span>Questions you answer</span><b>9 / 20</b></div>
-            <div class="p4"><span>Website issues</span><b>27</b></div>
-            <div class="p5"><span>Backlink gap</span><b>42 sites</b></div></div></div>
-          <div class="d-card glow d-score"><h4>AI visibility <small>5 AI tools</small></h4><div class="lab">Your score</div><div class="big">38<span>/100</span></div>{gauge()}</div>
-          <div class="d-card wide"><h4>Competitors <small>side by side</small></h4>
-            <table class="d-tbl"><thead><tr><th>Business</th><th>AI</th><th>Reviews</th><th>Links</th></tr></thead><tbody>
-              <tr class="you"><td><i>You</i>Your business</td><td class="bad">4</td><td>63</td><td class="bad">6</td></tr>
-              <tr><td><i>A</i>Competitor A</td><td>10</td><td>212</td><td>48</td></tr>
-              <tr><td><i>B</i>Competitor B</td><td>7</td><td>154</td><td>31</td></tr>
-              <tr><td><i>C</i>Competitor C</td><td>5</td><td>88</td><td>19</td></tr></tbody></table>
-            <div class="d-gap"><div><span>Phrases they rank for, you don't</span><b>23</b></div><div><span>Sites linking to them, not you</span><b>42</b></div></div></div>
+        <div class="d-row d-row2">
+          <div class="d-card"><h4>Where you stand <small>in plain English</small></h4><ul class="d-find">{fhtml}</ul></div>
+          <div class="d-card glow d-score"><h4>AI visibility <small>5 AI tools</small></h4><div class="lab">Your score</div><div class="big">38<span>/100</span></div>{gauge()}<p class="d-vs">Your top competitor scores 71.</p></div>
         </div>
-        <div class="d-kpis">
-          {kpi("Average AI position", "when you're named", "3rd", "Competitor A: 1st", "Behind", "red", "red")}
-          {kpi("Top 10 on Google", "phrases on page one", "11 / 48", "mobile, in your town", "+3 easy wins", "amb")}
-          {kpi("Search Console clicks", "last 90 days", "1,240", "38,900 impressions", "+12%")}
-          {kpi("Google profile", "completeness", "71%", "no replies to 9 reviews", "Fix", "amb")}
-          {kpi("Sites linking to you", "backlinks", "6", "Competitor A: 48", "−42", "red", "red")}
-          {kpi("Your 90-day plan", "ranked by payback", "6 steps", "first: fix 4 critical issues", "Ready")}
-        </div>
+        <div class="d-card"><h4>What to do next <small>your 90-day plan · ranked by payback</small></h4><ol class="d-next">{shtml}</ol></div>
       </div>
     </div>
     <p class="src dash-cap">Example data for an imaginary dental practice. Your dashboard shows your own business, your town and your real competitors.</p>
@@ -229,7 +229,6 @@ def dashboard():
   </div>
 </section>
 """
-
 
 def page(slug, title, desc, body, faqs, schema_extra=None):
     ld = [{"@context": "https://schema.org", "@type": "FAQPage",
@@ -360,7 +359,7 @@ audit_body = f"""
                 "Page speed and experience on mobile and desktop, measured with Google Lighthouse",
                 "A site health score, so you can see it rise once the fixes are done"])}</div>
       <div class="panel"><h3>Compared: why competitors get picked</h3>
-        {ticks(["Up to three competitors side by side: reviews, Google profile, the questions they answer and their service pages",
+        {ticks(["Your top 5 competitors side by side: what they do that works, their reviews, Google profile, the questions they answer and their service pages",
                 "Their estimated search traffic, the phrases they rank for that you don't, and their best-performing pages",
                 "Their backlinks, meaning the websites that link to them, and which of those sites don't link to you",
                 "Your own backlinks: who links to you, links won or lost, and any spammy links worth removing"])}</div>
