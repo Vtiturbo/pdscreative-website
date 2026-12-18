@@ -70,7 +70,7 @@ p{margin:0}
 .nav-links a:hover,.nav-links a[aria-current]{color:var(--fg);background:var(--alt)}
 .nav .btn{min-height:40px;padding:0 16px;font-size:.88rem}
 .burger{display:none;margin-left:auto;width:44px;height:44px;border:0;background:none;color:var(--fg);cursor:pointer}
-@media (max-width:900px){
+@media (max-width:960px){
   .burger{display:grid;place-items:center}
   .nav-links{display:none;position:absolute;left:0;right:0;top:68px;flex-direction:column;background:rgba(255,255,255,.98);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding:12px var(--pad) 28px;margin:0;min-height:calc(100vh - 68px)}
   .nav.open .nav-links{display:flex}

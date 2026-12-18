@@ -270,7 +270,7 @@ def page(slug, title, desc, body, faqs, schema_extra=None):
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/site.css?v=20261218b">
+<link rel="stylesheet" href="/site.css?v=20261218c">
 <style>{CSS}</style>
 </head>
 <body>
@@ -279,6 +279,7 @@ def page(slug, title, desc, body, faqs, schema_extra=None):
     <a class="logo" href="/" aria-label="PDS Creative home">{LOGO}<span class="logo-text"><span class="logo-name">PDS&nbsp;<span style="color:var(--muted);font-weight:500">Creative</span></span><span class="logo-tag">AI Search &amp; Growth</span></span></a>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <ul class="nav-links" id="links">
+      <li><a href="/">Home</a></li>
       <li><a href="/ai-growth-audit"{' aria-current="page"' if slug == 'ai-growth-audit.html' else ''}>AI Growth Audit</a></li>
       <li><a href="/growth-autopilot">Growth Autopilot</a></li>
       <li><a href="/what-we-can-build">What we can build</a></li>

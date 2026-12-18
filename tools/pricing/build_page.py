@@ -83,7 +83,7 @@ PAGE_HTML = f"""<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/site.css?v=20261218b">
+<link rel="stylesheet" href="/site.css?v=20261218c">
 <style>
 .p-hero{{padding-block:clamp(48px,7vw,88px) clamp(24px,4vw,40px)}}
 .p-hero h1{{margin:16px 0 18px;font-size:clamp(2.2rem,5vw,4rem)}}
@@ -124,6 +124,7 @@ PAGE_HTML = f"""<!doctype html>
     <a class="logo" href="/" aria-label="PDS Creative home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0E1015"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="#9DB1FF" stroke-width="2.4" d="M4.5 10V7.5a3 3 0 0 1 3-3H10M22 4.5h2.5a3 3 0 0 1 3 3V10M27.5 22v2.5a3 3 0 0 1-3 3H22M10 27.5H7.5a3 3 0 0 1-3-3V22"/><path stroke="#EEF0F5" stroke-width="2.8" d="M12 22.5v-13h4.6a4.1 4.1 0 0 1 0 8.2H12"/></g><circle cx="21" cy="21.5" r="1.9" fill="#9DB1FF"/></svg><span class="logo-text"><span class="logo-name">PDS&nbsp;<span style="color:var(--muted);font-weight:500">Creative</span></span><span class="logo-tag">AI Search &amp; Growth</span></span></a>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <ul class="nav-links" id="links">
+      <li><a href="/">Home</a></li>
       <li><a href="/ai-growth-audit">AI Growth Audit</a></li>
       <li><a href="/growth-autopilot">Growth Autopilot</a></li>
       <li><a href="/what-we-can-build">What we can build</a></li>
