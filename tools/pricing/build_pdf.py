@@ -129,7 +129,7 @@ h3{{font:600 11pt 'Instrument Sans';margin:0 0 2.5mm;color:#0E1015}}
 </style></head><body>
 
 <section class="page">
-  <div class="top"><div class="brand">{LOGO}<span class="bt"><span>PDS Creative</span><span class="tag">AI Search &amp; Growth</span></span></div><span class="ed">Pricing &amp; packages · {e(P.EDITION)}</span></div>
+  <div class="top"><div class="brand">{LOGO}<span class="bt"><span>PDS Creative</span><span class="tag">AI SEO, made clear</span></span></div><span class="ed">Pricing &amp; packages · {e(P.EDITION)}</span></div>
   <div class="hero">
     <h1>Get found on Google and ChatGPT. <span>Stay ahead every month.</span></h1>
     <p>AI SEO and local SEO for UK small businesses. We check whether Google and AI tools like ChatGPT recommend you or your competitors, fix what's holding you back, and build the automations and chatbots that save your team time. Fixed, published prices, shown next to what UK agencies charge.</p>
@@ -147,7 +147,7 @@ h3{{font:600 11pt 'Instrument Sans';margin:0 0 2.5mm;color:#0E1015}}
 </section>
 
 <section class="page">
-  <div class="top"><div class="brand">{LOGO}<span class="bt"><span>PDS Creative</span><span class="tag">AI Search &amp; Growth</span></span></div><span class="ed">Services</span></div>
+  <div class="top"><div class="brand">{LOGO}<span class="bt"><span>PDS Creative</span><span class="tag">AI SEO, made clear</span></span></div><span class="ed">Services</span></div>
   <span class="eb">Step 1</span><h2>AI Growth Audit</h2><p class="sub">Whether Google and AI tools recommend you, what customers ask, and why competitors get picked instead.</p>
   {table(P.AUDIT)}
   <span class="eb">Step 2</span><h2>Workflow automation</h2><p class="sub">We connect the tools you already use so repetitive work runs on its own.</p>
@@ -159,7 +159,7 @@ h3{{font:600 11pt 'Instrument Sans';margin:0 0 2.5mm;color:#0E1015}}
 </section>
 
 <section class="page">
-  <div class="top"><div class="brand">{LOGO}<span class="bt"><span>PDS Creative</span><span class="tag">AI Search &amp; Growth</span></span></div><span class="ed">Care plans &amp; terms</span></div>
+  <div class="top"><div class="brand">{LOGO}<span class="bt"><span>PDS Creative</span><span class="tag">AI SEO, made clear</span></span></div><span class="ed">Care plans &amp; terms</span></div>
   <span class="eb">Step 4</span><h2>Care plans</h2><p class="sub">We watch over everything we build, fix problems fast and keep adding automations as you grow.</p>
   <table><thead><tr><th>Monthly</th>{care_head}</tr></thead><tbody>{care_body}</tbody></table>
   <p class="note">UK agencies' support plans start at £{c0['uk'][0]:,}–£{c0['uk'][1]:,} a month ({e(', '.join(n for n, _ in P.uk_links(c0)))}). Ours have no contract and no minimum term.</p>
