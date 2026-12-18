@@ -22,7 +22,6 @@ A 30-minute video call, a snapshot of what ChatGPT and Google say about the busi
 ## AI Growth Audit
 - Up to 10 staff: £695, about 1 week. 11 to 50 staff: £1,295, about 2 weeks.
 - One audit covering how customers find the business (Google, AI answers like ChatGPT, every enquiry) and where admin hours leak. They get a written plan with costs and a 90-day order of work.
-- Promise: if the audit doesn't show at least 5 hours a week they could save, they get their £695 back.
 - If they buy a build within 90 days, the £695 comes off its price.
 
 ## Growth Autopilot (monthly AI SEO and local SEO)

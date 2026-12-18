@@ -308,7 +308,7 @@
     const s = q.toLowerCase();
     const A = [
       [/book|call|check|contact|touch|talk/, "Happy to set that up. The best first step is the free AI audit: a 30-minute video call, a snapshot of what ChatGPT and Google say about your business, and three quick wins. Book it at /book-a-call, or leave your details here.\n[[LEAD_FORM]]"],
-      [/cost|price|how much|£/, "It depends on what you need:\n- **Free AI audit:** free, 30 minutes\n- **AI Growth Audit:** £695 for up to 10 staff, with your money back if it doesn't find 5 hours a week to save\n- **Growth Autopilot:** £295 or £495 a month\n\nBuilds like chatbots and automations are on /pricing."],
+      [/cost|price|how much|£/, "It depends on what you need:\n- **Free AI audit:** free, 30 minutes\n- **AI Growth Audit:** £695 for up to 10 staff\n- **Growth Autopilot:** £295 or £495 a month\n\nBuilds like chatbots and automations are on /pricing."],
       [/chatgpt|ai search|recommend|find|google/, "More customers now ask ChatGPT and Google's AI who to call. We check whether those tools name your business, who they name instead, and fix what's holding you back: your Google profile, reviews, and the pages AI tools read. The free AI audit shows where you stand today."],
       [/website|slow|broken/, "We can build a fresh website designed for Google and AI search, or keep the design you like and rebuild the code behind it, so broken links and slow pages go away. Websites are quoted after a short call."],
     ];
