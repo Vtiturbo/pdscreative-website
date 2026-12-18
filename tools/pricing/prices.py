@@ -101,6 +101,7 @@ AUTOPILOT = {
                        "Google Business Profile optimisation: posts, photos and details kept fresh",
                        "Review requests sent and replies drafted for you",
                        "One website or local-page update a month, on the things Google and AI tools read",
+                       "Website built by PDS Creative? Ask for any change in your dashboard and it's live on your site within 24 hours",
                        "Your own private dashboard, updated every two weeks: where you rank, what AI tools say about you, and what we did",
                        "A one-page, plain-English report each month: what changed and what's next"]},
     "plus": {"name": "Growth Autopilot Plus", "price": 495, "best": "Busy markets with strong competitors", "popular": True,
