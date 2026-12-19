@@ -126,7 +126,7 @@
     <div class="foot">
       <form class="bar"><textarea class="in" rows="1" maxlength="1200" placeholder="Ask PDS AI anything…" aria-label="Your message"></textarea>
         <button class="send" type="submit" aria-label="Send" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
-      <div class="note">AI assistant · it can make mistakes · <a href="mailto:hello@pdscreative.com">talk to Pedro</a></div>
+      <div class="note">AI assistant · it can make mistakes · <a href="mailto:hello@pdscreative.com">talk to a person</a></div>
     </div>
   </section>`;
   const $ = s => root.querySelector(s);
@@ -248,11 +248,11 @@
 
   function leadForm(){
     const f = document.createElement('form'); f.className = 'lead';
-    f.innerHTML = `<b>Leave your details and Pedro will be in touch within one working day.</b>
+    f.innerHTML = `<b>Leave your details and we'll be in touch within one working day.</b>
       <input name="name" placeholder="Your name" autocomplete="name" required>
       <input name="email" type="email" placeholder="Email" autocomplete="email" required>
       <input name="business" placeholder="Business name (optional)" autocomplete="organization">
-      <button class="go" type="submit">Send to Pedro</button><span class="st" aria-live="polite"></span>`;
+      <button class="go" type="submit">Send</button><span class="st" aria-live="polite"></span>`;
     f.onsubmit = async e => {
       e.preventDefault();
       const st = f.querySelector('.st');
@@ -268,7 +268,7 @@
       try {
         const r = await fetch(FORM, {method: 'POST', headers: {Accept: 'application/json'}, body: fd});
         if (!r.ok) throw 0;
-        f.innerHTML = '<b style="color:#7FD3A6">Thanks! Pedro will reply within one working day.</b>';
+        f.innerHTML = '<b style="color:#7FD3A6">Thanks! We\'ll reply within one working day.</b>';
       } catch (_) { st.className = 'st err'; st.innerHTML = 'That didn\'t send. Please email <a style="color:#9DB1FF" href="mailto:hello@pdscreative.com">hello@pdscreative.com</a>.'; }
     };
     log.appendChild(f); scroll();
@@ -293,7 +293,7 @@
       if (!text) {
         if (!demo && location.hostname !== 'localhost' && !location.protocol.startsWith('file') && !/preview/.test(err.message)) {
           // live site and the AI is unavailable: be honest, offer the human route
-          text = "Sorry, I can't answer right now. You can book a free AI audit at /book-a-call, or email hello@pdscreative.com and Pedro will reply within one working day.";
+          text = "Sorry, I can't answer right now. You can book a free AI audit at /book-a-call, or email hello@pdscreative.com and we'll reply within one working day.";
         } else { demo = true; if (!root.querySelector('.demo')) log.insertAdjacentHTML('afterbegin', '<div class="demo">Preview mode: answers are scripted until the AI key is added.</div>'); text = await fake(q, bub); }
       }
     }

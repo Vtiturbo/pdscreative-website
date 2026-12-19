@@ -110,7 +110,7 @@ AUTOPILOT = {
                        "Two new pieces of content a month: service pages, local pages or posts",
                        "A quarterly strategy call"]},
 }
-# Website rebuild (added 18 Dec 2026, Pedro's price). The AI Growth Audit credit (AUDIT_CREDIT) applies.
+# Website rebuild (added 18 Dec 2026). The AI Growth Audit credit (AUDIT_CREDIT) applies.
 WEBSITE = {"name": "Website rebuild", "price": 1495, "from": True, "size": "Small business sites, up to about 8 pages",
            "larger": "Bigger sites are quoted after a free call.",
            "lede": "AI tools read your website's code, not its design. If the code is a mess, Google and ChatGPT can miss you. We rebuild it from the ground up so they can read every page.",

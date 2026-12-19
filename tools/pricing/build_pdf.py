@@ -174,7 +174,7 @@ h3{{font:600 11pt 'Instrument Sans';margin:0 0 2.5mm;color:#0E1015}}
     <div><h3>The small print, in plain English</h3><ul class="sm">{terms}</ul></div>
     <div><h3>Sources for typical UK prices</h3><ul class="src">{sources}</ul></div>
   </div>
-  <div class="end"><div><b>Book your free AI audit</b><p>Pedro de Sousa · {P.EMAIL} · UK based, Hertfordshire</p></div><span class="cta">{P.SITE}/book-a-call</span></div>
+  <div class="end"><div><b>Book your free AI audit</b><p>{P.EMAIL} · UK based, Hertfordshire</p></div><span class="cta">{P.SITE}/book-a-call</span></div>
   {foot(3)}
 </section>
 </body></html>"""

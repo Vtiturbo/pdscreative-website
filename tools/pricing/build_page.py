@@ -183,7 +183,7 @@ PAGE_HTML = f"""<!doctype html>
     <ul class="terms" style="margin-top:18px">{terms}</ul>
     <div class="panel dash-note">
       <div><span class="eyebrow">Your client dashboard</span><h3>See exactly what you're paying for.</h3>
-      <p>Every Growth Autopilot client gets their own private dashboard from day one: where you rank on Google, whether ChatGPT and other AI tools name you, what we checked, fixed and published, and what's next. It's updated every two weeks, and Pedro checks every update before you see it.</p></div>
+      <p>Every Growth Autopilot client gets their own private dashboard from day one: where you rank on Google, whether ChatGPT and other AI tools name you, what we checked, fixed and published, and what's next. It's updated every two weeks, and a real person checks every update before you see it.</p></div>
       <a class="btn" href="/growth-autopilot#dashboard">See an example</a>
     </div>
   </div>
@@ -229,7 +229,7 @@ PAGE_HTML = f"""<!doctype html>
 
 <footer>
   <div class="wrap">
-    <div><b style="color:var(--fg);font-family:var(--f-display)">PDS Creative</b><p style="margin-top:6px">AI SEO, local SEO and AI automation for UK small businesses. Based in Hertfordshire.<br>Pedro de Sousa · <a href="mailto:{P.EMAIL}">{P.EMAIL}</a></p></div>
+    <div><b style="color:var(--fg);font-family:var(--f-display)">PDS Creative</b><p style="margin-top:6px">AI SEO, local SEO and AI automation for UK small businesses. Based in Hertfordshire.<br><a href="mailto:{P.EMAIL}">{P.EMAIL}</a></p></div>
     <nav aria-label="Footer"><a href="/">Home</a><a href="/what-we-can-build">What we can build</a><a href="{P.PDF}">Price list PDF</a><a href="/book-a-call">Book a free AI audit</a><a href="/client-login">Client login</a></nav>
   </div>
 </footer>

@@ -24,7 +24,7 @@ html.demo-protected img,html.demo-protected svg{-webkit-user-drag:none}
 <script>
 /* PDS Creative free demo guard. Locks 48 hours after it was shared. Set DEMO.enabled=false once the client has paid. */
 (function(){
-  var DEMO={enabled:true,client:'Knifeline',studio:'PDS Creative',sharedAt:'2026-11-18T18:15:00Z',expiresAt:'2026-11-20T18:15:00Z',email:'pedro.de.sousa@hotmail.co.uk',phone:'07356 203744'};
+  var DEMO={enabled:true,client:'Knifeline',studio:'PDS Creative',sharedAt:'2026-11-18T18:15:00Z',expiresAt:'2026-11-20T18:15:00Z',email:'hello@pdscreative.com',phone:'07356 203744'};
   if(!DEMO.enabled) return;
   var end=Date.parse(DEMO.expiresAt);
   function expired(){return Date.now()>=end}

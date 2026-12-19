@@ -244,7 +244,7 @@ def page(slug, title, desc, body, faqs, schema_extra=None):
                "url": f"https://pdscreative.com/{slug[:-5]}", "dateModified": MODIFIED, "inLanguage": "en-GB",
                "isPartOf": {"@type": "WebSite", "@id": "https://pdscreative.com/#website", "url": "https://pdscreative.com/"},
                "publisher": {"@type": "ProfessionalService", "@id": "https://pdscreative.com/#org", "name": "PDS Creative", "url": "https://pdscreative.com/"},
-               "author": {"@type": "Person", "@id": "https://pdscreative.com/#pedro", "name": "Pedro de Sousa"}})
+               "author": {"@type": "Organization", "@id": "https://pdscreative.com/#org", "name": "PDS Creative"}})
     if schema_extra:
         ld.append(schema_extra)
     faq_html = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in faqs)
@@ -309,7 +309,7 @@ def page(slug, title, desc, body, faqs, schema_extra=None):
 </main>
 <footer>
   <div class="wrap">
-    <div><b style="color:var(--fg);font-family:var(--f-display)">PDS Creative</b><p style="margin-top:6px">AI SEO agency, local SEO and AI automation for UK small businesses. Based in Hertfordshire.<br>Pedro de Sousa · <a href="mailto:{P.EMAIL}">{P.EMAIL}</a></p></div>
+    <div><b style="color:var(--fg);font-family:var(--f-display)">PDS Creative</b><p style="margin-top:6px">AI SEO agency, local SEO and AI automation for UK small businesses. Based in Hertfordshire.<br><a href="mailto:{P.EMAIL}">{P.EMAIL}</a></p></div>
     <nav aria-label="Footer"><a href="/">Home</a><a href="/ai-growth-audit">AI Growth Audit</a><a href="/ai-for-accountants">AI for accountants</a><a href="/ai-automation-cost-uk">AI automation costs UK</a><a href="/pricing">Pricing</a><a href="/book-a-call">Book a free AI audit</a></nav>
   </div>
 </footer>
